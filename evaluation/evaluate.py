@@ -9,8 +9,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from gamematch.agent import GameMatchAgent  # noqa: E402
-from gamematch.text import norm_title  # noqa: E402
+from gamematch.agent import GameMatchAgent
+from gamematch.text import norm_title
 
 TARGETS = {"precision@5": 0.85, "faithfulness": 0.90, "latency_p95_s": 5.0}
 
@@ -42,6 +42,7 @@ def run(testset_path: Path) -> dict:
     agent = GameMatchAgent()
     cases = json.loads(testset_path.read_text(encoding="utf-8"))
     rows, latencies = [], []
+    unique_dialogues = len({tuple(case.get("messages", [])) for case in cases})
     for case in cases:
         sid = f"eval-{case['id']}"
         reply = None
@@ -52,13 +53,24 @@ def run(testset_path: Path) -> dict:
         rel = [is_relevant(g, case["relevant_tags"]) for g in reply.results]
         rows.append({
             "id": case["id"], "scenario": case["scenario"],
-            "precision": sum(rel) / len(rel) if rel else 0.0,
+
+            "precision": sum(rel[:5]) / 5.0,
             "faithfulness": faithful(agent, reply, agent.sessions[sid].ref_ids),
             "latency_s": reply.latency_ms / 1000,
             "titles": [g["title"] for g in reply.results],
         })
     p95 = sorted(latencies)[max(0, int(len(latencies) * 0.95) - 1)]
     summary = {
+        "evaluation_definition": {
+            "precision_at_5": "число результатов с хотя бы одним relevant_tag / 5; отсутствующие позиции считаются промахами",
+            "relevance_rule": "хотя бы один relevant_tag; для экспертного benchmark нужна более строгая разметка релевантности по каждому запросу",
+            "faithfulness": "эвристическая локальная проверка; не заменяет независимую экспертную или RAGAS-оценку"
+        },
+        "testset_quality": {
+            "total_cases": len(cases),
+            "unique_dialogues": unique_dialogues,
+            "duplicate_dialogues": len(cases) - unique_dialogues
+        },
         "mode": {"engine": agent.engine, "llm": agent.llm.available, "embedder": agent.catalog.embedder.name,
                  "index": agent.catalog.index.backend, "games": len(agent.catalog.games)},
         "precision@5": round(statistics.mean(r["precision"] for r in rows), 3),

@@ -1,6 +1,6 @@
 import unittest
 
-import tests  # noqa: F401  (включает офлайн-режим)
+import tests
 from gamematch.profile import extract_rules, split_reference, wants_more
 
 

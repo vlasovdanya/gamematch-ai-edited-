@@ -1,0 +1,92 @@
+from __future__ import annotations
+
+import re
+from typing import Any
+
+PLAN_SYSTEM = (
+    "Ты — модуль понимания запросов поисковой системы по видеоиграм (все платформы). Пользователь пишет свободно, "
+    "на любом языке, иногда расплывчато или с юмором. Верни ТОЛЬКО JSON с ключами:\n"
+    '"intent": "search" (подбор игр) | "game_info" (вопрос про конкретную игру) | "compare" (сравнить игры) | '
+    '"chat" (приветствие, вопрос не про игры, вопрос о тебе);\n'
+    '"reply": короткий дружелюбный ответ по-русски — ТОЛЬКО для intent=chat, иначе null;\n'
+    '"games": названия игр, которые упомянуты (для game_info/compare — о ком вопрос, для search — «как X»), по-английски как в Steam;\n'
+    '"include_tags": до 10 тегов ИЗ СПИСКА ниже, которые описывают желаемое (жанр, настроение, сеттинг, режим);\n'
+    '"exclude_tags": теги ИЗ СПИСКА, которых пользователь НЕ хочет;\n'
+    '"platform": "PC"|"PlayStation"|"Xbox"|"Switch"|"Mobile"|null; "difficulty": "easy"|"medium"|"hard"|null; '
+    '"budget": "free"|"low"|"mid"|"high"|null; "coop": true|false|null; "max_hours": число|null; "shorter": true|false;\n'
+    '"query_en": 1–2 предложения по-английски: какая игра идеально подойдёт (для семантического поиска), '
+    "с учётом ВСЕГО диалога; пустая строка, если intent не search.\n"
+    "Учитывай историю: «а попроще», «не про зомби», «что-нибудь ещё» относятся к предыдущему подбору. "
+    "Ничего не выдумывай: если чего-то нет в сообщении — null или пустой список.\n"
+    "Допустимые теги: {vocab}"
+)
+
+GREETING = re.compile(r"^\s*(привет|здравствуй|здарова|хай|добрый\s+(день|вечер|утро)|hello|hi|hey|салют)\b[\s!.,?]*$", re.I)
+THANKS = re.compile(r"^\s*(спасибо|благодарю|спс|thanks|thank you|круто|класс|отлично)\b[\s!.,?]*", re.I)
+HELP = re.compile(r"(что\s+ты\s+(умеешь|можешь)|как\s+(тобой\s+)?пользоваться|помощь|help|кто\s+ты)", re.I)
+INFO = re.compile(r"(?:расскажи|опиши|что\s+(?:за\s+игра|такое)|инфо|информация|подробнее|о\s+чём|про\s+что)\s*(?:мне\s+)?(?:про|об|о|об\s+игре|игру)?\s*[:\-]?\s*(.{2,60}?)\s*[?!.]*$", re.I)
+COMPARE = re.compile(r"(?:сравни|compare)\s+(.{2,40}?)\s+(?:и|с|vs\.?|или|and|versus)\s+(.{2,40}?)\s*[?!.]*$|^(.{2,40}?)\s+(?:vs\.?|versus)\s+(.{2,40}?)\s*[?!.]*$", re.I)
+
+HELP_TEXT = (
+    "Я помогаю подобрать видеоигры на любые платформы — ПК, PlayStation, Xbox, Switch и телефоны. Опишите, что хочется, "
+    "как вам удобно: жанр, настроение, с кем играете, на что похоже, что не нравится. Например: «что-то уютное на вечер, "
+    "но без стрельбы», «как Hades, только попроще», «страшная игра для двоих на PS5». Можно спросить про конкретную игру "
+    "(«расскажи про Hades»), сравнить две («сравни Hades и Dead Cells») или попросить «ещё варианты»."
+)
+
+
+def rule_intent(text: str, find_title) -> dict[str, Any] | None:
+
+    t = text.strip()
+    if GREETING.match(t):
+        return {"intent": "chat", "reply": "Привет! Расскажите, какую игру ищете — по-своему, как другу. " + "Например: «что-нибудь уютное и несложное на вечер» или «как Hollow Knight, но короче»."}
+    if THANKS.match(t) and len(t.split()) <= 4:
+        return {"intent": "chat", "reply": "Пожалуйста! Если хочется ещё варианты — просто напишите «ещё» или опишите, что поменять."}
+    if HELP.search(t) and len(t.split()) <= 8:
+        return {"intent": "chat", "reply": HELP_TEXT}
+    m = COMPARE.search(t)
+    if m:
+        a, b = (m.group(1), m.group(2)) if m.group(1) else (m.group(3), m.group(4))
+        ga, gb = find_title(a.strip()), find_title(b.strip())
+        if ga and gb and ga.id != gb.id:
+            return {"intent": "compare", "games": [ga, gb]}
+    m = INFO.search(t)
+    if m:
+        game = find_title(m.group(1).strip())
+        if game:
+            return {"intent": "game_info", "games": [game]}
+    return None
+
+
+def clean_plan(data: dict | None, all_tags: dict[str, str]) -> dict[str, Any]:
+
+    if not isinstance(data, dict):
+        return {}
+    out: dict[str, Any] = {}
+    intent = data.get("intent")
+    if intent in {"search", "game_info", "compare", "chat"}:
+        out["intent"] = intent
+    if isinstance(data.get("reply"), str) and data["reply"].strip():
+        out["reply"] = data["reply"].strip()[:1200]
+    for key in ("include_tags", "exclude_tags"):
+        tags = data.get(key)
+        if isinstance(tags, list):
+            out[key] = list(dict.fromkeys(all_tags[x.strip().lower()] for x in tags if isinstance(x, str) and x.strip().lower() in all_tags))[:10]
+    games = data.get("games")
+    if isinstance(games, list):
+        out["games"] = [g.strip() for g in games if isinstance(g, str) and 2 <= len(g.strip()) <= 80][:3]
+    if isinstance(data.get("query_en"), str):
+        out["query_en"] = data["query_en"].strip()[:400]
+    allowed = {"platform": {"PC", "PlayStation", "Xbox", "Switch", "Mobile"}, "difficulty": {"easy", "medium", "hard"},
+               "budget": {"free", "low", "mid", "high"}}
+    for key, values in allowed.items():
+        if data.get(key) in values:
+            out[key] = data[key]
+    if isinstance(data.get("coop"), bool):
+        out["coop"] = data["coop"]
+    mh = data.get("max_hours")
+    if isinstance(mh, (int, float)) and not isinstance(mh, bool) and 0 < mh < 1000:
+        out["max_hours"] = float(mh)
+    if data.get("shorter") is True:
+        out["shorter"] = True
+    return out

@@ -1,0 +1,1429 @@
+{
+  "evaluation_definition": {
+    "precision_at_5": "число результатов с хотя бы одним relevant_tag / 5; отсутствующие позиции считаются промахами",
+    "relevance_rule": "хотя бы один relevant_tag; для экспертного benchmark нужна более строгая разметка релевантности по каждому запросу",
+    "faithfulness": "эвристическая локальная проверка; не заменяет независимую экспертную или RAGAS-оценку"
+  },
+  "testset_quality": {
+    "total_cases": 100,
+    "unique_dialogues": 58,
+    "duplicate_dialogues": 42
+  },
+  "mode": {
+    "engine": "builtin",
+    "llm": false,
+    "embedder": "local-tfidf",
+    "index": "numpy",
+    "games": 6065
+  },
+  "precision@5": 0.592,
+  "faithfulness": 1.0,
+  "latency_p95_s": 0.162,
+  "cases": [
+    {
+      "id": "auto-0",
+      "scenario": "жанр",
+      "precision": 0.2,
+      "faithfulness": 1.0,
+      "latency_s": 0.079,
+      "titles": [
+        "Half-Life 2",
+        "Portal",
+        "Marvel's Guardians of the Galaxy",
+        "System Shock 2",
+        "Half-Life 2: Episode Two"
+      ]
+    },
+    {
+      "id": "auto-1",
+      "scenario": "кооператив",
+      "precision": 1.0,
+      "faithfulness": 1.0,
+      "latency_s": 0.037,
+      "titles": [
+        "It Takes Two",
+        "Overcooked! 2",
+        "Left 4 Dead 2",
+        "Stardew Valley",
+        "Minecraft"
+      ]
+    },
+    {
+      "id": "auto-2",
+      "scenario": "опытный игрок",
+      "precision": 0.2,
+      "faithfulness": 1.0,
+      "latency_s": 0.082,
+      "titles": [
+        "Persona 5 Royal",
+        "Reverse Collapse: Code Name Bakery",
+        "The Legend of Heroes: Trails in the Sky",
+        "GRANDIA II HD Remaster",
+        "Super Robot Wars 30"
+      ]
+    },
+    {
+      "id": "auto-3",
+      "scenario": "новичок",
+      "precision": 0.8,
+      "faithfulness": 1.0,
+      "latency_s": 0.074,
+      "titles": [
+        "Gris",
+        "Journey",
+        "Stray",
+        "Firewatch",
+        "Assemble with Care"
+      ]
+    },
+    {
+      "id": "auto-4",
+      "scenario": "кооператив",
+      "precision": 1.0,
+      "faithfulness": 1.0,
+      "latency_s": 0.033,
+      "titles": [
+        "It Takes Two",
+        "Overcooked! 2",
+        "Left 4 Dead 2",
+        "Stardew Valley",
+        "Minecraft"
+      ]
+    },
+    {
+      "id": "auto-5",
+      "scenario": "кооператив",
+      "precision": 1.0,
+      "faithfulness": 1.0,
+      "latency_s": 0.043,
+      "titles": [
+        "It Takes Two",
+        "Overcooked! 2",
+        "Left 4 Dead 2",
+        "Stardew Valley",
+        "Minecraft"
+      ]
+    },
+    {
+      "id": "auto-6",
+      "scenario": "жанр",
+      "precision": 0.4,
+      "faithfulness": 1.0,
+      "latency_s": 0.082,
+      "titles": [
+        "Dark Souls III",
+        "Hollow Knight",
+        "DARK SOULS™ II",
+        "Lies of P",
+        "DARK SOULS™: REMASTERED"
+      ]
+    },
+    {
+      "id": "auto-7",
+      "scenario": "опытный игрок",
+      "precision": 0.6,
+      "faithfulness": 1.0,
+      "latency_s": 0.099,
+      "titles": [
+        "Firewatch",
+        "What Remains of Edith Finch",
+        "Disco Elysium",
+        "Kentucky Route Zero: PC Edition",
+        "Somerville"
+      ]
+    },
+    {
+      "id": "auto-8",
+      "scenario": "жанр",
+      "precision": 0.2,
+      "faithfulness": 1.0,
+      "latency_s": 0.115,
+      "titles": [
+        "Red Dead Redemption 2",
+        "Fallout: New Vegas",
+        "West of Loathing",
+        "Red Dead Online",
+        "GUN™"
+      ]
+    },
+    {
+      "id": "auto-9",
+      "scenario": "как X, но Y",
+      "precision": 0.2,
+      "faithfulness": 1.0,
+      "latency_s": 0.086,
+      "titles": [
+        "Across the Obelisk",
+        "召唤之王 (Supreme Summoner)",
+        "Vampire Survivors",
+        "HELLCARD",
+        "攻城与召唤 Siege and Summons 【5分钟一局 策略竞技 】"
+      ]
+    },
+    {
+      "id": "auto-10",
+      "scenario": "как X, но Y",
+      "precision": 0.8,
+      "faithfulness": 1.0,
+      "latency_s": 0.237,
+      "titles": [
+        "The Witcher 3: Wild Hunt",
+        "Elden Ring",
+        "Stray",
+        "Cyberpunk 2077",
+        "Ori and the Will of the Wisps"
+      ]
+    },
+    {
+      "id": "auto-11",
+      "scenario": "кооператив",
+      "precision": 1.0,
+      "faithfulness": 1.0,
+      "latency_s": 0.103,
+      "titles": [
+        "It Takes Two",
+        "Overcooked! 2",
+        "Left 4 Dead 2",
+        "Stardew Valley",
+        "Minecraft"
+      ]
+    },
+    {
+      "id": "auto-12",
+      "scenario": "новичок",
+      "precision": 0.6,
+      "faithfulness": 1.0,
+      "latency_s": 0.162,
+      "titles": [
+        "Terraria",
+        "Minecraft",
+        "Valheim",
+        "Project Zomboid",
+        "Satisfactory"
+      ]
+    },
+    {
+      "id": "auto-13",
+      "scenario": "жанр",
+      "precision": 0.2,
+      "faithfulness": 1.0,
+      "latency_s": 0.158,
+      "titles": [
+        "Stardew Valley",
+        "Lemon Cake",
+        "Luna's Fishing Garden",
+        "Summer in Mara",
+        "Cattails: Wildwood Story"
+      ]
+    },
+    {
+      "id": "auto-14",
+      "scenario": "кооператив",
+      "precision": 1.0,
+      "faithfulness": 1.0,
+      "latency_s": 0.067,
+      "titles": [
+        "It Takes Two",
+        "Overcooked! 2",
+        "Left 4 Dead 2",
+        "Stardew Valley",
+        "Minecraft"
+      ]
+    },
+    {
+      "id": "auto-15",
+      "scenario": "опытный игрок",
+      "precision": 0.6,
+      "faithfulness": 1.0,
+      "latency_s": 0.128,
+      "titles": [
+        "Firewatch",
+        "What Remains of Edith Finch",
+        "Disco Elysium",
+        "Kentucky Route Zero: PC Edition",
+        "Somerville"
+      ]
+    },
+    {
+      "id": "auto-16",
+      "scenario": "новичок",
+      "precision": 0.2,
+      "faithfulness": 1.0,
+      "latency_s": 0.122,
+      "titles": [
+        "Factorio",
+        "SimplePlanes",
+        "Dyson Sphere Program",
+        "Satisfactory",
+        "The Crust"
+      ]
+    },
+    {
+      "id": "auto-17",
+      "scenario": "опытный игрок",
+      "precision": 0.2,
+      "faithfulness": 1.0,
+      "latency_s": 0.107,
+      "titles": [
+        "Into the Breach",
+        "Tactical Breach Wizards",
+        "SteamWorld Heist II",
+        "Unity of Command II",
+        "ATOM RPG: Post-apocalyptic indie game"
+      ]
+    },
+    {
+      "id": "auto-18",
+      "scenario": "кооператив",
+      "precision": 1.0,
+      "faithfulness": 1.0,
+      "latency_s": 0.052,
+      "titles": [
+        "It Takes Two",
+        "Overcooked! 2",
+        "Left 4 Dead 2",
+        "Stardew Valley",
+        "Minecraft"
+      ]
+    },
+    {
+      "id": "auto-19",
+      "scenario": "как X, но Y",
+      "precision": 0.8,
+      "faithfulness": 1.0,
+      "latency_s": 0.069,
+      "titles": [
+        "Elden Ring",
+        "Dark Souls III",
+        "Divinity: Original Sin 2",
+        "Baldur's Gate 3",
+        "Ys VIII: Lacrimosa of DANA"
+      ]
+    },
+    {
+      "id": "auto-20",
+      "scenario": "опытный игрок",
+      "precision": 0.4,
+      "faithfulness": 1.0,
+      "latency_s": 0.117,
+      "titles": [
+        "Dark Souls III",
+        "Hollow Knight",
+        "DARK SOULS™ II",
+        "Lies of P",
+        "DARK SOULS™: REMASTERED"
+      ]
+    },
+    {
+      "id": "auto-21",
+      "scenario": "как X, но Y",
+      "precision": 0.6,
+      "faithfulness": 1.0,
+      "latency_s": 0.072,
+      "titles": [
+        "Journey",
+        "Spiritfarer",
+        "Portal 2",
+        "Assassin's Creed® Unity",
+        "Halo: The Master Chief Collection"
+      ]
+    },
+    {
+      "id": "auto-22",
+      "scenario": "жанр",
+      "precision": 0.6,
+      "faithfulness": 1.0,
+      "latency_s": 0.122,
+      "titles": [
+        "Terraria",
+        "Minecraft",
+        "Valheim",
+        "Project Zomboid",
+        "Satisfactory"
+      ]
+    },
+    {
+      "id": "auto-23",
+      "scenario": "новичок",
+      "precision": 0.4,
+      "faithfulness": 1.0,
+      "latency_s": 0.124,
+      "titles": [
+        "Limbo",
+        "Inside",
+        "DARQ: Complete Edition",
+        "In Silence",
+        "BONELAB"
+      ]
+    },
+    {
+      "id": "auto-24",
+      "scenario": "опытный игрок",
+      "precision": 0.4,
+      "faithfulness": 1.0,
+      "latency_s": 0.126,
+      "titles": [
+        "Tunic",
+        "Outer Wilds",
+        "The Killing Antidote",
+        "Hedon Bloodrite",
+        "Crow Country"
+      ]
+    },
+    {
+      "id": "auto-25",
+      "scenario": "новичок",
+      "precision": 1.0,
+      "faithfulness": 1.0,
+      "latency_s": 0.13,
+      "titles": [
+        "Sekiro: Shadows Die Twice",
+        "Dark Souls III",
+        "Hollow Knight",
+        "Elden Ring",
+        "Cuphead"
+      ]
+    },
+    {
+      "id": "auto-26",
+      "scenario": "как X, но Y",
+      "precision": 0.6,
+      "faithfulness": 1.0,
+      "latency_s": 0.137,
+      "titles": [
+        "Elden Ring",
+        "Red Dead Redemption 2",
+        "Dark Souls III",
+        "Sacred Gold",
+        "Force of Nature 2: Ghost Keeper"
+      ]
+    },
+    {
+      "id": "auto-27",
+      "scenario": "новичок",
+      "precision": 0.2,
+      "faithfulness": 1.0,
+      "latency_s": 0.058,
+      "titles": [
+        "Don't Starve Together",
+        "Yet Another Zombie Defense",
+        "Ultimate Zombie Defense",
+        "The Escapists",
+        "Magicite"
+      ]
+    },
+    {
+      "id": "auto-28",
+      "scenario": "кооператив",
+      "precision": 1.0,
+      "faithfulness": 1.0,
+      "latency_s": 0.055,
+      "titles": [
+        "It Takes Two",
+        "Overcooked! 2",
+        "Left 4 Dead 2",
+        "Stardew Valley",
+        "Minecraft"
+      ]
+    },
+    {
+      "id": "auto-29",
+      "scenario": "жанр",
+      "precision": 0.2,
+      "faithfulness": 1.0,
+      "latency_s": 0.061,
+      "titles": [
+        "It Takes Two",
+        "Rocketbirds: Hardboiled Chicken",
+        "Little Nightmares II",
+        "Timespinner",
+        "HARDCORE MECHA"
+      ]
+    },
+    {
+      "id": "auto-30",
+      "scenario": "как X, но Y",
+      "precision": 1.0,
+      "faithfulness": 1.0,
+      "latency_s": 0.17,
+      "titles": [
+        "Terraria",
+        "Minecraft",
+        "Subnautica",
+        "Elden Ring",
+        "Don't Starve Together"
+      ]
+    },
+    {
+      "id": "auto-31",
+      "scenario": "жанр",
+      "precision": 1.0,
+      "faithfulness": 1.0,
+      "latency_s": 0.058,
+      "titles": [
+        "Rocket League",
+        "Left 4 Dead 2",
+        "Overcooked! 2",
+        "Among Us",
+        "Valheim"
+      ]
+    },
+    {
+      "id": "auto-32",
+      "scenario": "кооператив",
+      "precision": 1.0,
+      "faithfulness": 1.0,
+      "latency_s": 0.056,
+      "titles": [
+        "It Takes Two",
+        "Overcooked! 2",
+        "Left 4 Dead 2",
+        "Stardew Valley",
+        "Minecraft"
+      ]
+    },
+    {
+      "id": "auto-33",
+      "scenario": "как X, но Y",
+      "precision": 0.0,
+      "faithfulness": 1.0,
+      "latency_s": 0.045,
+      "titles": [
+        "Painkiller Hell & Damnation",
+        "Cold Fear™",
+        "Painkiller: Black Edition",
+        "Splatter - Zombiecalypse Now",
+        "Endoparasitic"
+      ]
+    },
+    {
+      "id": "auto-34",
+      "scenario": "новичок",
+      "precision": 0.2,
+      "faithfulness": 1.0,
+      "latency_s": 0.149,
+      "titles": [
+        "Hotline Miami",
+        "Pizza Tower",
+        "Katana ZERO",
+        "64.0",
+        "Devil Daggers"
+      ]
+    },
+    {
+      "id": "auto-35",
+      "scenario": "новичок",
+      "precision": 0.2,
+      "faithfulness": 1.0,
+      "latency_s": 0.144,
+      "titles": [
+        "Elden Ring",
+        "LIZARDS MUST DIE",
+        "Rain World",
+        "DARK SOULS™ II",
+        "Monster Hunter: World"
+      ]
+    },
+    {
+      "id": "auto-36",
+      "scenario": "как X, но Y",
+      "precision": 1.0,
+      "faithfulness": 1.0,
+      "latency_s": 0.179,
+      "titles": [
+        "Divinity: Original Sin 2",
+        "The Witcher 3: Wild Hunt",
+        "Dark Souls III",
+        "Persona 5 Royal",
+        "Cyberpunk 2077"
+      ]
+    },
+    {
+      "id": "auto-37",
+      "scenario": "опытный игрок",
+      "precision": 0.2,
+      "faithfulness": 1.0,
+      "latency_s": 0.081,
+      "titles": [
+        "Rocket League",
+        "NBA 2K Playgrounds 2",
+        "PRO EVOLUTION SOCCER 2018",
+        "Super Mega Baseball 3",
+        "Nidhogg"
+      ]
+    },
+    {
+      "id": "auto-38",
+      "scenario": "опытный игрок",
+      "precision": 0.2,
+      "faithfulness": 1.0,
+      "latency_s": 0.15,
+      "titles": [
+        "Hotline Miami",
+        "Pizza Tower",
+        "Katana ZERO",
+        "64.0",
+        "Devil Daggers"
+      ]
+    },
+    {
+      "id": "auto-39",
+      "scenario": "новичок",
+      "precision": 0.4,
+      "faithfulness": 1.0,
+      "latency_s": 0.142,
+      "titles": [
+        "Baldur's Gate 3",
+        "Divinity: Original Sin 2",
+        "The Legend of Heroes: Trails in the Sky",
+        "Shadowrun: Dragonfall - Director's Cut",
+        "FINAL FANTASY X/X-2 HD Remaster"
+      ]
+    },
+    {
+      "id": "auto-40",
+      "scenario": "опытный игрок",
+      "precision": 0.2,
+      "faithfulness": 1.0,
+      "latency_s": 0.149,
+      "titles": [
+        "Dead Cells",
+        "Vagante",
+        "Dark Devotion",
+        "Rogue Legacy 2",
+        "ScourgeBringer"
+      ]
+    },
+    {
+      "id": "auto-41",
+      "scenario": "как X, но Y",
+      "precision": 0.6,
+      "faithfulness": 1.0,
+      "latency_s": 0.083,
+      "titles": [
+        "Among Us",
+        "Left 4 Dead 2",
+        "Overcooked! 2",
+        "SpeedRunners",
+        "Gas Guzzlers Extreme"
+      ]
+    },
+    {
+      "id": "auto-42",
+      "scenario": "опытный игрок",
+      "precision": 0.2,
+      "faithfulness": 1.0,
+      "latency_s": 0.124,
+      "titles": [
+        "Hades",
+        "Noita",
+        "Hades II",
+        "GetsuFumaDen: Undying Moon",
+        "Cultivation Story: Reincarnation"
+      ]
+    },
+    {
+      "id": "auto-43",
+      "scenario": "кооператив",
+      "precision": 1.0,
+      "faithfulness": 1.0,
+      "latency_s": 0.058,
+      "titles": [
+        "It Takes Two",
+        "Overcooked! 2",
+        "Left 4 Dead 2",
+        "Stardew Valley",
+        "Minecraft"
+      ]
+    },
+    {
+      "id": "auto-44",
+      "scenario": "кооператив",
+      "precision": 1.0,
+      "faithfulness": 1.0,
+      "latency_s": 0.058,
+      "titles": [
+        "It Takes Two",
+        "Overcooked! 2",
+        "Left 4 Dead 2",
+        "Stardew Valley",
+        "Minecraft"
+      ]
+    },
+    {
+      "id": "auto-45",
+      "scenario": "опытный игрок",
+      "precision": 0.2,
+      "faithfulness": 1.0,
+      "latency_s": 0.119,
+      "titles": [
+        "Cyberpunk 2077",
+        "Tower of Fantasy",
+        "FINAL FANTASY VII",
+        "3030 Deathwar Redux - A Space Odyssey",
+        "Mars: War Logs"
+      ]
+    },
+    {
+      "id": "auto-46",
+      "scenario": "как X, но Y",
+      "precision": 1.0,
+      "faithfulness": 1.0,
+      "latency_s": 0.04,
+      "titles": [
+        "Gris",
+        "Journey",
+        "What Remains of Edith Finch",
+        "Limbo",
+        "Inside"
+      ]
+    },
+    {
+      "id": "auto-47",
+      "scenario": "новичок",
+      "precision": 0.2,
+      "faithfulness": 1.0,
+      "latency_s": 0.133,
+      "titles": [
+        "Hades",
+        "Noita",
+        "Hades II",
+        "GetsuFumaDen: Undying Moon",
+        "Cultivation Story: Reincarnation"
+      ]
+    },
+    {
+      "id": "auto-48",
+      "scenario": "жанр",
+      "precision": 1.0,
+      "faithfulness": 1.0,
+      "latency_s": 0.116,
+      "titles": [
+        "Disco Elysium",
+        "Firewatch",
+        "Return of the Obra Dinn",
+        "What Remains of Edith Finch",
+        "Baldur's Gate 3"
+      ]
+    },
+    {
+      "id": "auto-49",
+      "scenario": "кооператив",
+      "precision": 1.0,
+      "faithfulness": 1.0,
+      "latency_s": 0.06,
+      "titles": [
+        "It Takes Two",
+        "Overcooked! 2",
+        "Left 4 Dead 2",
+        "Stardew Valley",
+        "Minecraft"
+      ]
+    },
+    {
+      "id": "auto-50",
+      "scenario": "как X, но Y",
+      "precision": 0.2,
+      "faithfulness": 1.0,
+      "latency_s": 0.148,
+      "titles": [
+        "Dark Souls III",
+        "Songs of Conquest",
+        "Total War: WARHAMMER",
+        "King's Bounty II",
+        "Heroes of Might & Magic V"
+      ]
+    },
+    {
+      "id": "auto-51",
+      "scenario": "кооператив",
+      "precision": 1.0,
+      "faithfulness": 1.0,
+      "latency_s": 0.07,
+      "titles": [
+        "It Takes Two",
+        "Overcooked! 2",
+        "Left 4 Dead 2",
+        "Stardew Valley",
+        "Minecraft"
+      ]
+    },
+    {
+      "id": "auto-52",
+      "scenario": "кооператив",
+      "precision": 1.0,
+      "faithfulness": 1.0,
+      "latency_s": 0.062,
+      "titles": [
+        "It Takes Two",
+        "Overcooked! 2",
+        "Left 4 Dead 2",
+        "Stardew Valley",
+        "Minecraft"
+      ]
+    },
+    {
+      "id": "auto-53",
+      "scenario": "новичок",
+      "precision": 0.2,
+      "faithfulness": 1.0,
+      "latency_s": 0.142,
+      "titles": [
+        "Outer Wilds",
+        "Genesis Noir",
+        "Waking Mars",
+        "Deliver Us The Moon",
+        "The Station"
+      ]
+    },
+    {
+      "id": "auto-54",
+      "scenario": "жанр",
+      "precision": 0.2,
+      "faithfulness": 1.0,
+      "latency_s": 0.114,
+      "titles": [
+        "Into the Breach",
+        "Tactical Breach Wizards",
+        "SteamWorld Heist II",
+        "Unity of Command II",
+        "ATOM RPG: Post-apocalyptic indie game"
+      ]
+    },
+    {
+      "id": "auto-55",
+      "scenario": "как X, но Y",
+      "precision": 0.4,
+      "faithfulness": 1.0,
+      "latency_s": 0.141,
+      "titles": [
+        "Overcooked! 2",
+        "Rocket League",
+        "West Hunt",
+        "Cube Escape: Paradox",
+        "Ghost Exorcism INC."
+      ]
+    },
+    {
+      "id": "auto-56",
+      "scenario": "новичок",
+      "precision": 1.0,
+      "faithfulness": 1.0,
+      "latency_s": 0.148,
+      "titles": [
+        "Resident Evil 2 (2019)",
+        "Alien: Isolation",
+        "Limbo",
+        "Left 4 Dead 2",
+        "Subnautica"
+      ]
+    },
+    {
+      "id": "auto-57",
+      "scenario": "новичок",
+      "precision": 0.2,
+      "faithfulness": 1.0,
+      "latency_s": 0.114,
+      "titles": [
+        "Spiritfarer",
+        "Wylde Flowers",
+        "Kind Words (lo fi chill beats to write to)",
+        "LOST EMBER",
+        "Beacon Pines"
+      ]
+    },
+    {
+      "id": "auto-58",
+      "scenario": "опытный игрок",
+      "precision": 0.4,
+      "faithfulness": 1.0,
+      "latency_s": 0.112,
+      "titles": [
+        "Limbo",
+        "Inside",
+        "DARQ: Complete Edition",
+        "In Silence",
+        "BONELAB"
+      ]
+    },
+    {
+      "id": "auto-59",
+      "scenario": "новичок",
+      "precision": 0.2,
+      "faithfulness": 1.0,
+      "latency_s": 0.114,
+      "titles": [
+        "Red Dead Redemption 2",
+        "Fallout: New Vegas",
+        "West of Loathing",
+        "Red Dead Online",
+        "GUN™"
+      ]
+    },
+    {
+      "id": "auto-60",
+      "scenario": "кооператив",
+      "precision": 1.0,
+      "faithfulness": 1.0,
+      "latency_s": 0.062,
+      "titles": [
+        "It Takes Two",
+        "Overcooked! 2",
+        "Left 4 Dead 2",
+        "Stardew Valley",
+        "Minecraft"
+      ]
+    },
+    {
+      "id": "auto-61",
+      "scenario": "кооператив",
+      "precision": 1.0,
+      "faithfulness": 1.0,
+      "latency_s": 0.057,
+      "titles": [
+        "It Takes Two",
+        "Overcooked! 2",
+        "Left 4 Dead 2",
+        "Stardew Valley",
+        "Minecraft"
+      ]
+    },
+    {
+      "id": "auto-62",
+      "scenario": "новичок",
+      "precision": 0.2,
+      "faithfulness": 1.0,
+      "latency_s": 0.061,
+      "titles": [
+        "It Takes Two",
+        "Rocketbirds: Hardboiled Chicken",
+        "Little Nightmares II",
+        "Timespinner",
+        "HARDCORE MECHA"
+      ]
+    },
+    {
+      "id": "auto-63",
+      "scenario": "опытный игрок",
+      "precision": 0.2,
+      "faithfulness": 1.0,
+      "latency_s": 0.06,
+      "titles": [
+        "Rocket League",
+        "NBA 2K Playgrounds 2",
+        "PRO EVOLUTION SOCCER 2018",
+        "Super Mega Baseball 3",
+        "Nidhogg"
+      ]
+    },
+    {
+      "id": "auto-64",
+      "scenario": "опытный игрок",
+      "precision": 1.0,
+      "faithfulness": 1.0,
+      "latency_s": 0.127,
+      "titles": [
+        "Disco Elysium",
+        "Firewatch",
+        "Return of the Obra Dinn",
+        "What Remains of Edith Finch",
+        "Baldur's Gate 3"
+      ]
+    },
+    {
+      "id": "auto-65",
+      "scenario": "новичок",
+      "precision": 0.4,
+      "faithfulness": 1.0,
+      "latency_s": 0.117,
+      "titles": [
+        "Slay the Spire",
+        "Balatro",
+        "Roguebook",
+        "One Step From Eden",
+        "Tower Tactics: Liberation"
+      ]
+    },
+    {
+      "id": "auto-66",
+      "scenario": "как X, но Y",
+      "precision": 0.4,
+      "faithfulness": 1.0,
+      "latency_s": 0.156,
+      "titles": [
+        "Sid Meier's Civilization VI",
+        "Cities: Skylines",
+        "Cosmoteer: Starship Architect & Commander",
+        "Satisfactory",
+        "Ocean World: Eden Crafters Prologue"
+      ]
+    },
+    {
+      "id": "auto-67",
+      "scenario": "как X, но Y",
+      "precision": 0.6,
+      "faithfulness": 1.0,
+      "latency_s": 0.061,
+      "titles": [
+        "Vampire Survivors",
+        "Dead Cells",
+        "Into the Breach",
+        "Pilgrims",
+        "Cat in the Box"
+      ]
+    },
+    {
+      "id": "auto-68",
+      "scenario": "новичок",
+      "precision": 0.2,
+      "faithfulness": 1.0,
+      "latency_s": 0.128,
+      "titles": [
+        "Outer Wilds",
+        "Genesis Noir",
+        "Waking Mars",
+        "Deliver Us The Moon",
+        "The Station"
+      ]
+    },
+    {
+      "id": "auto-69",
+      "scenario": "как X, но Y",
+      "precision": 0.6,
+      "faithfulness": 1.0,
+      "latency_s": 0.162,
+      "titles": [
+        "Slay the Spire",
+        "Ring of Pain",
+        "Knock on the Coffin Lid",
+        "Hades",
+        "Vampire Survivors"
+      ]
+    },
+    {
+      "id": "auto-70",
+      "scenario": "жанр",
+      "precision": 0.2,
+      "faithfulness": 1.0,
+      "latency_s": 0.058,
+      "titles": [
+        "Left 4 Dead 2",
+        "Deceit",
+        "Splatter - Zombiecalypse Now",
+        "Contagion",
+        "DayZ"
+      ]
+    },
+    {
+      "id": "auto-71",
+      "scenario": "жанр",
+      "precision": 0.4,
+      "faithfulness": 1.0,
+      "latency_s": 0.118,
+      "titles": [
+        "Slay the Spire",
+        "Balatro",
+        "Roguebook",
+        "One Step From Eden",
+        "Tower Tactics: Liberation"
+      ]
+    },
+    {
+      "id": "auto-72",
+      "scenario": "опытный игрок",
+      "precision": 1.0,
+      "faithfulness": 1.0,
+      "latency_s": 0.059,
+      "titles": [
+        "Dark Souls III",
+        "Cuphead",
+        "Elden Ring",
+        "Valheim",
+        "Terraria"
+      ]
+    },
+    {
+      "id": "auto-73",
+      "scenario": "жанр",
+      "precision": 1.0,
+      "faithfulness": 1.0,
+      "latency_s": 0.107,
+      "titles": [
+        "Journey",
+        "Subnautica",
+        "Ori and the Blind Forest",
+        "Red Dead Redemption 2",
+        "Stray"
+      ]
+    },
+    {
+      "id": "auto-74",
+      "scenario": "как X, но Y",
+      "precision": 0.6,
+      "faithfulness": 1.0,
+      "latency_s": 0.149,
+      "titles": [
+        "Among Us",
+        "Trials® Rising",
+        "Left 4 Dead 2",
+        "Overcooked! 2",
+        "SpeedRunners"
+      ]
+    },
+    {
+      "id": "auto-75",
+      "scenario": "новичок",
+      "precision": 0.2,
+      "faithfulness": 1.0,
+      "latency_s": 0.131,
+      "titles": [
+        "Monument Valley",
+        "Assemble with Care",
+        "The Witness",
+        "Windosill",
+        "KAMI"
+      ]
+    },
+    {
+      "id": "auto-76",
+      "scenario": "новичок",
+      "precision": 0.4,
+      "faithfulness": 1.0,
+      "latency_s": 0.22,
+      "titles": [
+        "Limbo",
+        "Inside",
+        "DARQ: Complete Edition",
+        "In Silence",
+        "BONELAB"
+      ]
+    },
+    {
+      "id": "auto-77",
+      "scenario": "кооператив",
+      "precision": 1.0,
+      "faithfulness": 1.0,
+      "latency_s": 0.065,
+      "titles": [
+        "It Takes Two",
+        "Overcooked! 2",
+        "Left 4 Dead 2",
+        "Stardew Valley",
+        "Minecraft"
+      ]
+    },
+    {
+      "id": "auto-78",
+      "scenario": "жанр",
+      "precision": 0.4,
+      "faithfulness": 1.0,
+      "latency_s": 0.067,
+      "titles": [
+        "Stardew Valley",
+        "Spiritfarer",
+        "PowerWash Simulator",
+        "Palia",
+        "Roots of Pacha"
+      ]
+    },
+    {
+      "id": "auto-79",
+      "scenario": "новичок",
+      "precision": 0.4,
+      "faithfulness": 1.0,
+      "latency_s": 0.125,
+      "titles": [
+        "Limbo",
+        "Inside",
+        "DARQ: Complete Edition",
+        "In Silence",
+        "BONELAB"
+      ]
+    },
+    {
+      "id": "auto-80",
+      "scenario": "новичок",
+      "precision": 1.0,
+      "faithfulness": 1.0,
+      "latency_s": 0.15,
+      "titles": [
+        "Vampire Survivors",
+        "Balatro",
+        "Slay the Spire",
+        "Hades",
+        "Dead Cells"
+      ]
+    },
+    {
+      "id": "auto-81",
+      "scenario": "жанр",
+      "precision": 1.0,
+      "faithfulness": 1.0,
+      "latency_s": 0.063,
+      "titles": [
+        "Overcooked! 2",
+        "Among Us",
+        "Left 4 Dead 2",
+        "Rocket League",
+        "Baldur's Gate 3"
+      ]
+    },
+    {
+      "id": "auto-82",
+      "scenario": "как X, но Y",
+      "precision": 0.6,
+      "faithfulness": 1.0,
+      "latency_s": 0.156,
+      "titles": [
+        "Valheim",
+        "Terraria",
+        "Don't Starve Together",
+        "Starbound",
+        "Arctico"
+      ]
+    },
+    {
+      "id": "auto-83",
+      "scenario": "кооператив",
+      "precision": 1.0,
+      "faithfulness": 1.0,
+      "latency_s": 0.055,
+      "titles": [
+        "It Takes Two",
+        "Overcooked! 2",
+        "Left 4 Dead 2",
+        "Stardew Valley",
+        "Minecraft"
+      ]
+    },
+    {
+      "id": "auto-84",
+      "scenario": "кооператив",
+      "precision": 1.0,
+      "faithfulness": 1.0,
+      "latency_s": 0.058,
+      "titles": [
+        "It Takes Two",
+        "Overcooked! 2",
+        "Left 4 Dead 2",
+        "Stardew Valley",
+        "Minecraft"
+      ]
+    },
+    {
+      "id": "auto-85",
+      "scenario": "жанр",
+      "precision": 0.2,
+      "faithfulness": 1.0,
+      "latency_s": 0.112,
+      "titles": [
+        "Stardew Valley",
+        "Lemon Cake",
+        "Luna's Fishing Garden",
+        "Summer in Mara",
+        "Cattails: Wildwood Story"
+      ]
+    },
+    {
+      "id": "auto-86",
+      "scenario": "новичок",
+      "precision": 0.6,
+      "faithfulness": 1.0,
+      "latency_s": 0.113,
+      "titles": [
+        "Papers, Please",
+        "The Case of the Golden Idol",
+        "The Pale Beyond",
+        "Firewatch",
+        "What Remains of Edith Finch"
+      ]
+    },
+    {
+      "id": "auto-87",
+      "scenario": "новичок",
+      "precision": 1.0,
+      "faithfulness": 1.0,
+      "latency_s": 0.124,
+      "titles": [
+        "Alien: Isolation",
+        "Resident Evil 2 (2019)",
+        "Subnautica",
+        "Limbo",
+        "Sekiro: Shadows Die Twice"
+      ]
+    },
+    {
+      "id": "auto-88",
+      "scenario": "жанр",
+      "precision": 0.2,
+      "faithfulness": 1.0,
+      "latency_s": 0.125,
+      "titles": [
+        "Undertale",
+        "A Guidebook of Babel",
+        "Shadows Over Loathing",
+        "West of Loathing",
+        "Tangle Tower"
+      ]
+    },
+    {
+      "id": "auto-89",
+      "scenario": "кооператив",
+      "precision": 1.0,
+      "faithfulness": 1.0,
+      "latency_s": 0.084,
+      "titles": [
+        "It Takes Two",
+        "Overcooked! 2",
+        "Left 4 Dead 2",
+        "Stardew Valley",
+        "Minecraft"
+      ]
+    },
+    {
+      "id": "auto-90",
+      "scenario": "новичок",
+      "precision": 0.2,
+      "faithfulness": 1.0,
+      "latency_s": 0.066,
+      "titles": [
+        "It Takes Two",
+        "Rocketbirds: Hardboiled Chicken",
+        "Little Nightmares II",
+        "Timespinner",
+        "HARDCORE MECHA"
+      ]
+    },
+    {
+      "id": "auto-91",
+      "scenario": "опытный игрок",
+      "precision": 1.0,
+      "faithfulness": 1.0,
+      "latency_s": 0.118,
+      "titles": [
+        "Journey",
+        "Subnautica",
+        "Ori and the Blind Forest",
+        "Red Dead Redemption 2",
+        "Stray"
+      ]
+    },
+    {
+      "id": "auto-92",
+      "scenario": "жанр",
+      "precision": 0.2,
+      "faithfulness": 1.0,
+      "latency_s": 0.065,
+      "titles": [
+        "Rocket League",
+        "NBA 2K Playgrounds 2",
+        "PRO EVOLUTION SOCCER 2018",
+        "Super Mega Baseball 3",
+        "Nidhogg"
+      ]
+    },
+    {
+      "id": "auto-93",
+      "scenario": "опытный игрок",
+      "precision": 0.6,
+      "faithfulness": 1.0,
+      "latency_s": 0.121,
+      "titles": [
+        "Firewatch",
+        "What Remains of Edith Finch",
+        "Disco Elysium",
+        "Kentucky Route Zero: PC Edition",
+        "Somerville"
+      ]
+    },
+    {
+      "id": "auto-94",
+      "scenario": "кооператив",
+      "precision": 1.0,
+      "faithfulness": 1.0,
+      "latency_s": 0.063,
+      "titles": [
+        "It Takes Two",
+        "Overcooked! 2",
+        "Left 4 Dead 2",
+        "Stardew Valley",
+        "Minecraft"
+      ]
+    },
+    {
+      "id": "auto-95",
+      "scenario": "жанр",
+      "precision": 0.2,
+      "faithfulness": 1.0,
+      "latency_s": 0.062,
+      "titles": [
+        "Portal 2",
+        "Gravitas",
+        "Rocketbirds: Hardboiled Chicken",
+        "The Escapists",
+        "The Cave"
+      ]
+    },
+    {
+      "id": "auto-96",
+      "scenario": "кооператив",
+      "precision": 1.0,
+      "faithfulness": 1.0,
+      "latency_s": 0.076,
+      "titles": [
+        "It Takes Two",
+        "Overcooked! 2",
+        "Left 4 Dead 2",
+        "Stardew Valley",
+        "Minecraft"
+      ]
+    },
+    {
+      "id": "auto-97",
+      "scenario": "кооператив",
+      "precision": 1.0,
+      "faithfulness": 1.0,
+      "latency_s": 0.12,
+      "titles": [
+        "It Takes Two",
+        "Overcooked! 2",
+        "Left 4 Dead 2",
+        "Stardew Valley",
+        "Minecraft"
+      ]
+    },
+    {
+      "id": "auto-98",
+      "scenario": "опытный игрок",
+      "precision": 0.4,
+      "faithfulness": 1.0,
+      "latency_s": 0.112,
+      "titles": [
+        "Baldur's Gate 3",
+        "Divinity: Original Sin 2",
+        "The Legend of Heroes: Trails in the Sky",
+        "Shadowrun: Dragonfall - Director's Cut",
+        "FINAL FANTASY X/X-2 HD Remaster"
+      ]
+    },
+    {
+      "id": "auto-99",
+      "scenario": "как X, но Y",
+      "precision": 1.0,
+      "faithfulness": 1.0,
+      "latency_s": 0.143,
+      "titles": [
+        "Firewatch",
+        "What Remains of Edith Finch",
+        "Journey",
+        "Gris",
+        "Red Dead Redemption 2"
+      ]
+    }
+  ],
+  "passed": {
+    "precision@5": false,
+    "faithfulness": true,
+    "latency_p95_s": true
+  }
+}

@@ -12,24 +12,25 @@ PLATFORM_KEYWORDS: dict[str, list[str]] = {
 }
 PLATFORM_LABEL = {"PC": "ПК", "PlayStation": "PlayStation", "Xbox": "Xbox", "Switch": "Nintendo Switch", "Mobile": "телефон"}
 
-EASY_WORDS = ["легк", "прост", "расслаб", "спокойн", "казуал", "уютн", "без стресс", "новичк", "проще", "легче", "полегче", "попроще", "не напряг"]
-HARD_WORDS = ["сложн", "хардкор", "челлендж", "хард", "трудн", "испытан", "сложнее", "труднее", "посложн", "потрудн", "вызов"]
+EASY_WORDS = ["easier", "легк", "прост", "расслаб", "спокойн", "казуал", "уютн", "без стресс", "новичк", "проще", "легче", "полегче", "попроще", "не напряг"]
+HARD_WORDS = ["harder", "сложн", "хардкор", "челлендж", "хард", "трудн", "испытан", "сложнее", "труднее", "посложн", "потрудн", "вызов"]
 MEDIUM_WORDS = ["средн", "умеренн", "нормальн"]
 
 FREE_WORDS = ["бесплатн", "free", "f2p", "фри ту плей", "даром"]
 LOW_WORDS = ["дешев", "недорог", "бюджетн", "подешевл", "подешевле", "копейк"]
 HIGH_WORDS = ["без ограничен", "неважно сколько стоит", "дорог", "любой бюджет", "деньги не проблем", "премиум"]
 
-COOP_YES = ["кооп", "вдвоем", "вдвоём", "с друг", "с друз", "с подруг", "с приятел", "с компани", "с девушк", "с парн", "с жен", "с муж", "с сестр", "с брат",
+COOP_YES = ["для двоих", "кооп", "вдвоем", "вдвоём", "с друг", "с друз", "с подруг", "с приятел", "с компани", "с девушк", "с парн", "с жен", "с муж", "с сестр", "с брат",
             "мультиплеер", "co-op", "coop", "вместе", "компанией", "с семь", "с ребенк", "с ребёнк"]
 COOP_NO = ["без кооп", "не нужен кооп", "не кооп", "одному", "одиночн", "соло", "сингл", "singleplayer", "single-player", "для себя", "сам по себе", "играю один", "играть один", "в одиночку"]
 
-SHORT_WORDS = ["короче", "покороче", "короткую", "короткая", "короткое", "недолг", "на вечер", "за вечер"]
+SHORT_WORDS = ["shorter", "короче", "покороче", "короткую", "короткая", "короткое", "недолг", "на вечер", "за вечер"]
 MORE_WORDS = ["ещё", "еще", "другие", "другое", "другую", "иные", "ещё варианты", "еще варианты"]
 RESET_WORDS = ["заново", "сначала", "/reset", "/start", "очисти", "сброс"]
 
 REF_RE = re.compile(
-    r"(?:\bкак\b|\bтипа\b|\bвроде\b|\bпохож\w*\s+на\b|\bлайк\b|\blike\b)\s+"
+    r"(?:\bкак\b|\bтипа\b|\bвроде\b|\bпохож\w*\s+на\b|\bлайк\b|\blike\b|\bнаподобие\b|\bв\s+духе\b|"
+    r"\bв\s+стиле\b|\bаналог\w*\b|\bsimilar\s+to\b|\bsomething\s+like\b|\bнравится\b|\bпонравил\w*\b)\s+"
     r"([A-Za-zА-Яа-яЁё0-9'’:!\-\. ]{2,60}?)"
     r"(?:\s*,?\s+(?:но|только|зато|but)\s+(.{2,80}?))?\s*(?:[.!?,;]|$)",
     re.I,
@@ -47,7 +48,7 @@ def _has(text: str, words: list[str]) -> bool:
 
 
 def _budget_from_number(text: str) -> str | None:
-    """«до 1000 рублей», «до 20$» → уровень цены."""
+
     m = re.search(r"(?:до|не больше|максимум|в пределах|around|under)\s*(\d[\d\s]{0,7})\s*(₽|руб|р\b|rub|\$|долл|usd|евро|€)?", text)
     if not m or not m.group(2):
         return None
@@ -64,7 +65,7 @@ def _budget_from_number(text: str) -> str | None:
 
 
 def extract_rules(text: str) -> dict:
-    """Достаёт из текста платформу, сложность, бюджет, кооп, ограничение по часам."""
+
     t = text.lower().replace("ё", "е")
     out: dict = {}
 
@@ -99,7 +100,7 @@ def extract_rules(text: str) -> dict:
     elif re.search(r"(?<!\w)один(?!\w)", t):
         out["coop"] = False
 
-    m = re.search(r"до\s*(\d{1,3})\s*(?:час|ч\b)", t)
+    m = re.search(r"(?:до|максимум|не более|не больше|уложиться (?:в|за)|за)\s*(\d{1,3})\s*(?:час|ч\b)", t)
     if m:
         out["max_hours"] = float(m.group(1))
     if _has(t, SHORT_WORDS):
@@ -108,7 +109,7 @@ def extract_rules(text: str) -> dict:
 
 
 def split_reference(text: str) -> tuple[list[str], str]:
-    """«Хочу атмосферное, как Hollow Knight, но короче» → (["Hollow Knight"], "короче")."""
+
     names: list[str] = []
     modifiers: list[str] = []
     for m in REF_RE.finditer(text):
@@ -137,18 +138,21 @@ QUESTION_TEXT = {
 
 @dataclass
 class Profile:
-    notes: list[str] = field(default_factory=list)     # свободные описания пользователя
+    notes: list[str] = field(default_factory=list)
     platform: str | None = None
     difficulty: str | None = None
     budget: str | None = None
     coop: bool | None = None
     max_hours: float | None = None
     shorter: bool = False
-    ref_ids: list[str] = field(default_factory=list)   # игры-образцы («как X»)
-    pending: list[str] = field(default_factory=list)   # поля, о которых только что спросили
-    skipped: list[str] = field(default_factory=list)   # поля, на которые пользователь не ответил
-    shown: list[str] = field(default_factory=list)     # уже показанные игры
-    clarified: bool = False                            # уточняющий раунд уже был
+    ref_ids: list[str] = field(default_factory=list)
+    pending: list[str] = field(default_factory=list)
+    skipped: list[str] = field(default_factory=list)
+    shown: list[str] = field(default_factory=list)
+    clarified: bool = False
+    keywords: list[str] = field(default_factory=list)
+    exclude: list[str] = field(default_factory=list)
+    query_en: str = ""
 
     def apply(self, data: dict) -> None:
         for key in ("platform", "difficulty", "budget", "coop", "max_hours"):
@@ -161,10 +165,13 @@ class Profile:
         return [f for f in QUESTION_ORDER if getattr(self, f) is None and f not in self.skipped]
 
     def query_text(self) -> str:
-        return " ".join(self.notes)[-700:]
+        text = " ".join(self.notes)[-700:]
+        extra = " ".join([*self.keywords, self.query_en]).strip()
+        return f"{text} {extra}" if extra else text
 
     def summary(self) -> dict:
         return {
             "platform": self.platform, "difficulty": self.difficulty, "budget": self.budget,
             "coop": self.coop, "max_hours": self.max_hours, "refs": list(self.ref_ids),
+            "exclude": list(self.exclude),
         }

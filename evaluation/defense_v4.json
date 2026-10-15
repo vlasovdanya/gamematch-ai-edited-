@@ -1,0 +1,1482 @@
+{
+  "total": {
+    "n": 40,
+    "hits": 190,
+    "p5": 0.95,
+    "hit5": 1,
+    "ceiling": 0.955,
+    "p95_ms": 276.8
+  },
+  "groups": {
+    "Жанры": {
+      "n": 10,
+      "hits": 49,
+      "p5": 0.98,
+      "hit5": 1,
+      "ceiling": 1.0,
+      "p95_ms": 333.8
+    },
+    "Условия": {
+      "n": 10,
+      "hits": 50,
+      "p5": 1.0,
+      "hit5": 1,
+      "ceiling": 1.0,
+      "p95_ms": 376.6
+    },
+    "Платформы": {
+      "n": 6,
+      "hits": 21,
+      "p5": 0.7,
+      "hit5": 1,
+      "ceiling": 0.7,
+      "p95_ms": 27.9
+    },
+    "Диалог": {
+      "n": 7,
+      "hits": 35,
+      "p5": 1.0,
+      "hit5": 1,
+      "ceiling": 1.0,
+      "p95_ms": 259.7
+    },
+    "По образцу": {
+      "n": 7,
+      "hits": 35,
+      "p5": 1.0,
+      "hit5": 1,
+      "ceiling": 1.0,
+      "p95_ms": 276.8
+    }
+  },
+  "hashes": {
+    "games_source.csv": "92c24793aa8329c19d552077a135ca018486004902e16fdc25eb59d8f045dfa4",
+    "defense.tsv": "1fedf21b02da08500bbb1a18a3c81398a611cf8acade0f293d712ecfc6a2dd19",
+    "games_steam.csv": "add9d204c90a9c6742278b76d4e7417c606e2d6352e0e32278d5f69db3a60a00"
+  },
+  "engine": "builtin",
+  "index": "numpy",
+  "embedder": "local-tfidf",
+  "rows": [
+    {
+      "group": "Жанры",
+      "query": "Хочу пошаговую стратегию для ПК",
+      "criteria": "PC;strategy|стратегия;turn-based|пошаговая|turn-based strategy|turn-based tactics",
+      "games": [
+        {
+          "id": "clatter",
+          "title": "Clatter",
+          "failed": []
+        },
+        {
+          "id": "troubleshooter-abandoned-children",
+          "title": "TROUBLESHOOTER: Abandoned Children",
+          "failed": []
+        },
+        {
+          "id": "persona-4-golden",
+          "title": "Persona 4 Golden",
+          "failed": []
+        },
+        {
+          "id": "steamworld-heist-ii",
+          "title": "SteamWorld Heist II",
+          "failed": []
+        },
+        {
+          "id": "xcom-chimera-squad",
+          "title": "XCOM®: Chimera Squad",
+          "failed": []
+        }
+      ],
+      "ms": 333.8,
+      "available": 487,
+      "hits": 5
+    },
+    {
+      "group": "Жанры",
+      "query": "Подберите мрачный платформер с красивой атмосферой",
+      "criteria": "platformer|2d platformer|платформер;dark|мрачная|тёмная;atmospheric|атмосферная",
+      "games": [
+        {
+          "id": "nihilumbra",
+          "title": "Nihilumbra",
+          "failed": []
+        },
+        {
+          "id": "sea-of-solitude",
+          "title": "Sea of Solitude",
+          "failed": []
+        },
+        {
+          "id": "inside",
+          "title": "Inside",
+          "failed": []
+        },
+        {
+          "id": "limbo",
+          "title": "Limbo",
+          "failed": []
+        },
+        {
+          "id": "gris",
+          "title": "Gris",
+          "failed": [
+            "dark|мрачная|тёмная"
+          ]
+        }
+      ],
+      "ms": 178.4,
+      "available": 35,
+      "hits": 4
+    },
+    {
+      "group": "Жанры",
+      "query": "Посоветуй шутер про космос",
+      "criteria": "shooter|fps|шутер;space|космос",
+      "games": [
+        {
+          "id": "system-shock",
+          "title": "System Shock",
+          "failed": []
+        },
+        {
+          "id": "star-wars-jedi-knight-dark-forces-ii",
+          "title": "STAR WARS™ Jedi Knight: Dark Forces II",
+          "failed": []
+        },
+        {
+          "id": "aliens-fireteam-elite",
+          "title": "Aliens: Fireteam Elite",
+          "failed": []
+        },
+        {
+          "id": "star-wars-jedi-knight-ii-jedi-outcast",
+          "title": "STAR WARS™ Jedi Knight II - Jedi Outcast™",
+          "failed": []
+        },
+        {
+          "id": "deep-rock-galactic",
+          "title": "Deep Rock Galactic",
+          "failed": []
+        }
+      ],
+      "ms": 177.0,
+      "available": 113,
+      "hits": 5
+    },
+    {
+      "group": "Жанры",
+      "query": "В этот раз я бы поиграл в фэнтезийную ролевую игру",
+      "criteria": "fantasy|фэнтези;rpg|ролевая",
+      "games": [
+        {
+          "id": "weird-rpg",
+          "title": "Weird RPG",
+          "failed": []
+        },
+        {
+          "id": "stranger-of-paradise-final-fantasy-origin",
+          "title": "STRANGER OF PARADISE FINAL FANTASY ORIGIN",
+          "failed": []
+        },
+        {
+          "id": "chrono-trigger",
+          "title": "CHRONO TRIGGER®",
+          "failed": []
+        },
+        {
+          "id": "visions-of-mana",
+          "title": "Visions of Mana",
+          "failed": []
+        },
+        {
+          "id": "crisis-core-final-fantasy-vii-reunion",
+          "title": "CRISIS CORE –FINAL FANTASY VII– REUNION",
+          "failed": []
+        }
+      ],
+      "ms": 188.0,
+      "available": 714,
+      "hits": 5
+    },
+    {
+      "group": "Жанры",
+      "query": "Мне бы игру с открытым миром и выживанием",
+      "criteria": "open world|открытый мир;survival|выживание",
+      "games": [
+        {
+          "id": "the-infected",
+          "title": "The Infected",
+          "failed": []
+        },
+        {
+          "id": "breathedge",
+          "title": "Breathedge",
+          "failed": []
+        },
+        {
+          "id": "hurtworld",
+          "title": "Hurtworld",
+          "failed": []
+        },
+        {
+          "id": "stars-end",
+          "title": "Stars End",
+          "failed": []
+        },
+        {
+          "id": "terratech",
+          "title": "TerraTech",
+          "failed": []
+        }
+      ],
+      "ms": 175.4,
+      "available": 434,
+      "hits": 5
+    },
+    {
+      "group": "Жанры",
+      "query": "Ищу карточный рогалик",
+      "criteria": "card game|карточная|deckbuilding;roguelike|roguelite|рогалик",
+      "games": [
+        {
+          "id": "slay-the-spire",
+          "title": "Slay the Spire",
+          "failed": []
+        },
+        {
+          "id": "balatro",
+          "title": "Balatro",
+          "failed": []
+        },
+        {
+          "id": "night-of-full-moon",
+          "title": "月圆之夜 (Night of Full Moon)",
+          "failed": []
+        },
+        {
+          "id": "tower-tactics-liberation",
+          "title": "Tower Tactics: Liberation",
+          "failed": []
+        },
+        {
+          "id": "hellcard",
+          "title": "HELLCARD",
+          "failed": []
+        }
+      ],
+      "ms": 180.6,
+      "available": 87,
+      "hits": 5
+    },
+    {
+      "group": "Жанры",
+      "query": "Хочется головоломку с интересным сюжетом",
+      "criteria": "puzzle|головоломки|головоломка;story rich|история|сюжет",
+      "games": [
+        {
+          "id": "underground-blossom",
+          "title": "Underground Blossom",
+          "failed": []
+        },
+        {
+          "id": "the-witness",
+          "title": "The Witness",
+          "failed": []
+        },
+        {
+          "id": "mandagon",
+          "title": "MANDAGON",
+          "failed": []
+        },
+        {
+          "id": "myst",
+          "title": "Myst",
+          "failed": []
+        },
+        {
+          "id": "tsioque",
+          "title": "TSIOQUE",
+          "failed": []
+        }
+      ],
+      "ms": 184.0,
+      "available": 495,
+      "hits": 5
+    },
+    {
+      "group": "Жанры",
+      "query": "Люблю строить города, нужна стратегия",
+      "criteria": "strategy|стратегия;city builder|градостроительный",
+      "games": [
+        {
+          "id": "zeus-poseidon",
+          "title": "Zeus + Poseidon",
+          "failed": []
+        },
+        {
+          "id": "frostpunk",
+          "title": "Frostpunk",
+          "failed": []
+        },
+        {
+          "id": "infraspace",
+          "title": "InfraSpace",
+          "failed": []
+        },
+        {
+          "id": "minami-lane",
+          "title": "Minami Lane",
+          "failed": []
+        },
+        {
+          "id": "academia-school-simulator",
+          "title": "Academia : School Simulator",
+          "failed": []
+        }
+      ],
+      "ms": 187.3,
+      "available": 251,
+      "hits": 5
+    },
+    {
+      "group": "Жанры",
+      "query": "Хочу гонки в открытом мире",
+      "criteria": "racing|гонки;open world|открытый мир",
+      "games": [
+        {
+          "id": "wreckfest",
+          "title": "Wreckfest",
+          "failed": []
+        },
+        {
+          "id": "beamng-drive",
+          "title": "BeamNG.drive",
+          "failed": []
+        },
+        {
+          "id": "tower-unite",
+          "title": "Tower Unite",
+          "failed": []
+        },
+        {
+          "id": "the-crew-motorfest",
+          "title": "The Crew Motorfest",
+          "failed": []
+        },
+        {
+          "id": "metal-war-online-retribution",
+          "title": "Metal War Online: Retribution",
+          "failed": []
+        }
+      ],
+      "ms": 202.9,
+      "available": 117,
+      "hits": 5
+    },
+    {
+      "group": "Жанры",
+      "query": "В поисках атмосферной метроидвании",
+      "criteria": "metroidvania|метроидвания;atmospheric|атмосферная",
+      "games": [
+        {
+          "id": "ori-blind-forest",
+          "title": "Ori and the Blind Forest",
+          "failed": []
+        },
+        {
+          "id": "rain-world",
+          "title": "Rain World",
+          "failed": []
+        },
+        {
+          "id": "aquaria",
+          "title": "Aquaria",
+          "failed": []
+        },
+        {
+          "id": "waking-mars",
+          "title": "Waking Mars",
+          "failed": []
+        },
+        {
+          "id": "mo-astray",
+          "title": "MO:Astray",
+          "failed": []
+        }
+      ],
+      "ms": 169.7,
+      "available": 63,
+      "hits": 5
+    },
+    {
+      "group": "Условия",
+      "query": "Во что поиграть вдвоём на ПК без хоррора?",
+      "criteria": "PC;coop;!horror|хоррор|ужасы",
+      "games": [
+        {
+          "id": "left-4-dead-2",
+          "title": "Left 4 Dead 2",
+          "failed": []
+        },
+        {
+          "id": "overcooked-2",
+          "title": "Overcooked! 2",
+          "failed": []
+        },
+        {
+          "id": "rhythm-doctor",
+          "title": "Rhythm Doctor",
+          "failed": []
+        },
+        {
+          "id": "echo-point-nova",
+          "title": "Echo Point Nova",
+          "failed": []
+        },
+        {
+          "id": "harry-potter-quidditch-champions",
+          "title": "Harry Potter: Quidditch Champions",
+          "failed": []
+        }
+      ],
+      "ms": 139.0,
+      "available": 1683,
+      "hits": 5
+    },
+    {
+      "group": "Условия",
+      "query": "Есть бесплатные шутеры для компьютера?",
+      "criteria": "PC;free;shooter|fps|шутер",
+      "games": [
+        {
+          "id": "lost-light",
+          "title": "Lost Light",
+          "failed": []
+        },
+        {
+          "id": "stalcraft-x",
+          "title": "STALCRAFT: X",
+          "failed": []
+        },
+        {
+          "id": "gunz-2-the-second-duel",
+          "title": "GunZ 2: The Second Duel",
+          "failed": []
+        },
+        {
+          "id": "block-n-load",
+          "title": "Block N Load",
+          "failed": []
+        },
+        {
+          "id": "strike-is-the-game",
+          "title": "Strike.is: The Game",
+          "failed": []
+        }
+      ],
+      "ms": 69.8,
+      "available": 295,
+      "hits": 5
+    },
+    {
+      "group": "Условия",
+      "query": "Нужен короткий детектив до 10 часов",
+      "criteria": "h10;detective|детектив",
+      "games": [
+        {
+          "id": "return-of-the-obra-dinn",
+          "title": "Return of the Obra Dinn",
+          "failed": []
+        },
+        {
+          "id": "frog-detective-3-corruption-at-cowboy-county",
+          "title": "Frog Detective 3: Corruption at Cowboy County",
+          "failed": []
+        },
+        {
+          "id": "firewatch",
+          "title": "Firewatch",
+          "failed": []
+        },
+        {
+          "id": "frog-detective-2-the-case-of-the-invisible-wizard",
+          "title": "Frog Detective 2: The Case of the Invisible Wizard",
+          "failed": []
+        },
+        {
+          "id": "bad-dream-fever",
+          "title": "Bad Dream: Fever",
+          "failed": []
+        }
+      ],
+      "ms": 61.0,
+      "available": 24,
+      "hits": 5
+    },
+    {
+      "group": "Условия",
+      "query": "Нужна головоломка на ПК до 6 часов",
+      "criteria": "PC;h6;puzzle|головоломка|головоломки",
+      "games": [
+        {
+          "id": "limbo",
+          "title": "Limbo",
+          "failed": []
+        },
+        {
+          "id": "inside",
+          "title": "Inside",
+          "failed": []
+        },
+        {
+          "id": "monument-valley",
+          "title": "Monument Valley",
+          "failed": []
+        },
+        {
+          "id": "chuzzle-deluxe",
+          "title": "Chuzzle Deluxe",
+          "failed": []
+        },
+        {
+          "id": "katamari-damacy-reroll",
+          "title": "Katamari Damacy REROLL",
+          "failed": []
+        }
+      ],
+      "ms": 77.2,
+      "available": 147,
+      "hits": 5
+    },
+    {
+      "group": "Условия",
+      "query": "Люблю ужасы, но без зомби",
+      "criteria": "horror|хоррор|ужасы;!zombies|зомби",
+      "games": [
+        {
+          "id": "the-classrooms",
+          "title": "The Classrooms",
+          "failed": []
+        },
+        {
+          "id": "grimm-s-hollow",
+          "title": "Grimm's Hollow",
+          "failed": []
+        },
+        {
+          "id": "forewarned",
+          "title": "FOREWARNED",
+          "failed": []
+        },
+        {
+          "id": "trick-treat",
+          "title": "Trick & Treat",
+          "failed": []
+        },
+        {
+          "id": "narcosis",
+          "title": "Narcosis",
+          "failed": []
+        }
+      ],
+      "ms": 247.1,
+      "available": 773,
+      "hits": 5
+    },
+    {
+      "group": "Условия",
+      "query": "Хотим с друзьями играть в выживание",
+      "criteria": "coop;survival|выживание",
+      "games": [
+        {
+          "id": "minecraft",
+          "title": "Minecraft",
+          "failed": []
+        },
+        {
+          "id": "valheim",
+          "title": "Valheim",
+          "failed": []
+        },
+        {
+          "id": "dont-starve-together",
+          "title": "Don't Starve Together",
+          "failed": []
+        },
+        {
+          "id": "portal-knights",
+          "title": "Portal Knights",
+          "failed": []
+        },
+        {
+          "id": "vade-retro-exorcist",
+          "title": "Vade Retro : Exorcist",
+          "failed": []
+        }
+      ],
+      "ms": 96.7,
+      "available": 427,
+      "hits": 5
+    },
+    {
+      "group": "Условия",
+      "query": "Мне нужны стратегии без пошаговых боёв",
+      "criteria": "strategy|стратегия;!turn-based|пошагов",
+      "games": [
+        {
+          "id": "dungeon-defenders",
+          "title": "Dungeon Defenders",
+          "failed": []
+        },
+        {
+          "id": "airline-manager",
+          "title": "Airline Manager",
+          "failed": []
+        },
+        {
+          "id": "dungeon-defenders-awakened",
+          "title": "Dungeon Defenders: Awakened",
+          "failed": []
+        },
+        {
+          "id": "infraspace",
+          "title": "InfraSpace",
+          "failed": []
+        },
+        {
+          "id": "hack-me",
+          "title": "hack_me",
+          "failed": []
+        }
+      ],
+      "ms": 237.4,
+      "available": 1395,
+      "hits": 5
+    },
+    {
+      "group": "Условия",
+      "query": "Покажи бесплатную ролевую игру без хоррора",
+      "criteria": "free;rpg|ролевая;!horror|хоррор|ужасы",
+      "games": [
+        {
+          "id": "genshin-impact",
+          "title": "Genshin Impact",
+          "failed": []
+        },
+        {
+          "id": "idle-wizard",
+          "title": "Idle Wizard",
+          "failed": []
+        },
+        {
+          "id": "eden-rising",
+          "title": "Eden Rising",
+          "failed": []
+        },
+        {
+          "id": "shakes-and-fidget",
+          "title": "Shakes and Fidget",
+          "failed": []
+        },
+        {
+          "id": "cosmicbreak-universal",
+          "title": "CosmicBreak Universal",
+          "failed": []
+        }
+      ],
+      "ms": 133.2,
+      "available": 250,
+      "hits": 5
+    },
+    {
+      "group": "Условия",
+      "query": "Игра на двоих, чтобы вместе решать головоломки",
+      "criteria": "coop;puzzle|головоломка|головоломки",
+      "games": [
+        {
+          "id": "trine-2-complete-story",
+          "title": "Trine 2: Complete Story",
+          "failed": []
+        },
+        {
+          "id": "trine-4-the-nightmare-prince",
+          "title": "Trine 4: The Nightmare Prince",
+          "failed": []
+        },
+        {
+          "id": "pico-park",
+          "title": "PICO PARK",
+          "failed": []
+        },
+        {
+          "id": "space-farmers",
+          "title": "Space Farmers",
+          "failed": []
+        },
+        {
+          "id": "unravel-two",
+          "title": "Unravel Two",
+          "failed": []
+        }
+      ],
+      "ms": 101.6,
+      "available": 154,
+      "hits": 5
+    },
+    {
+      "group": "Условия",
+      "query": "Посоветуй игру про космос без стрельбы",
+      "criteria": "space|космос;!fps|shooter|шутер",
+      "games": [
+        {
+          "id": "second-galaxy",
+          "title": "Second Galaxy",
+          "failed": []
+        },
+        {
+          "id": "unnamed-space-idle",
+          "title": "Unnamed Space Idle",
+          "failed": []
+        },
+        {
+          "id": "solar-ash",
+          "title": "Solar Ash",
+          "failed": []
+        },
+        {
+          "id": "tacoma",
+          "title": "Tacoma",
+          "failed": []
+        },
+        {
+          "id": "battletech",
+          "title": "BATTLETECH",
+          "failed": []
+        }
+      ],
+      "ms": 376.6,
+      "available": 262,
+      "hits": 5
+    },
+    {
+      "group": "Платформы",
+      "query": "Что есть из платформеров для Свитча?",
+      "criteria": "Switch;platformer|2d platformer|3d platformer|платформер",
+      "games": [
+        {
+          "id": "celeste",
+          "title": "Celeste",
+          "failed": []
+        },
+        {
+          "id": "super-mario-bros-wonder",
+          "title": "Super Mario Bros. Wonder",
+          "failed": []
+        },
+        {
+          "id": "gris",
+          "title": "Gris",
+          "failed": []
+        },
+        {
+          "id": "limbo",
+          "title": "Limbo",
+          "failed": []
+        },
+        {
+          "id": "inside",
+          "title": "Inside",
+          "failed": []
+        }
+      ],
+      "ms": 27.9,
+      "available": 9,
+      "hits": 5
+    },
+    {
+      "group": "Платформы",
+      "query": "На PS5 хочу ролевую игру",
+      "criteria": "PlayStation;rpg|ролевая",
+      "games": [
+        {
+          "id": "undertale",
+          "title": "Undertale",
+          "failed": []
+        },
+        {
+          "id": "baldurs-gate-3",
+          "title": "Baldur's Gate 3",
+          "failed": []
+        },
+        {
+          "id": "divinity-original-sin-2",
+          "title": "Divinity: Original Sin 2",
+          "failed": []
+        },
+        {
+          "id": "the-witcher-3",
+          "title": "The Witcher 3: Wild Hunt",
+          "failed": []
+        },
+        {
+          "id": "persona-5-royal",
+          "title": "Persona 5 Royal",
+          "failed": []
+        }
+      ],
+      "ms": 26.1,
+      "available": 11,
+      "hits": 5
+    },
+    {
+      "group": "Платформы",
+      "query": "Подбери игру для Xbox с кооперативом",
+      "criteria": "Xbox;coop",
+      "games": [
+        {
+          "id": "overcooked-2",
+          "title": "Overcooked! 2",
+          "failed": []
+        },
+        {
+          "id": "baldurs-gate-3",
+          "title": "Baldur's Gate 3",
+          "failed": []
+        },
+        {
+          "id": "forza-horizon-5",
+          "title": "Forza Horizon 5",
+          "failed": []
+        },
+        {
+          "id": "stardew-valley",
+          "title": "Stardew Valley",
+          "failed": []
+        },
+        {
+          "id": "dont-starve-together",
+          "title": "Don't Starve Together",
+          "failed": []
+        }
+      ],
+      "ms": 25.3,
+      "available": 20,
+      "hits": 5
+    },
+    {
+      "group": "Платформы",
+      "query": "Нужна головоломка для телефона",
+      "criteria": "Mobile;puzzle|головоломки|головоломка",
+      "games": [
+        {
+          "id": "limbo",
+          "title": "Limbo",
+          "failed": []
+        },
+        {
+          "id": "monument-valley",
+          "title": "Monument Valley",
+          "failed": []
+        },
+        {
+          "id": "papers-please",
+          "title": "Papers, Please",
+          "failed": []
+        },
+        {
+          "id": "among-us",
+          "title": "Among Us",
+          "failed": [
+            "puzzle|головоломки|головоломка"
+          ]
+        },
+        {
+          "id": "minecraft",
+          "title": "Minecraft",
+          "failed": [
+            "puzzle|головоломки|головоломка"
+          ]
+        }
+      ],
+      "ms": 22.4,
+      "available": 3,
+      "hits": 3
+    },
+    {
+      "group": "Платформы",
+      "query": "Можно на Switch что-нибудь с фермой?",
+      "criteria": "Switch;farm|farming|farming sim|ферма",
+      "games": [
+        {
+          "id": "stardew-valley",
+          "title": "Stardew Valley",
+          "failed": []
+        },
+        {
+          "id": "animal-crossing-nh",
+          "title": "Animal Crossing: New Horizons",
+          "failed": [
+            "farm|farming|farming sim|ферма"
+          ]
+        },
+        {
+          "id": "spiritfarer",
+          "title": "Spiritfarer",
+          "failed": [
+            "farm|farming|farming sim|ферма"
+          ]
+        },
+        {
+          "id": "cities-skylines",
+          "title": "Cities: Skylines",
+          "failed": [
+            "farm|farming|farming sim|ферма"
+          ]
+        },
+        {
+          "id": "a-short-hike",
+          "title": "A Short Hike",
+          "failed": [
+            "farm|farming|farming sim|ферма"
+          ]
+        }
+      ],
+      "ms": 26.9,
+      "available": 1,
+      "hits": 1
+    },
+    {
+      "group": "Платформы",
+      "query": "Есть гонки на PlayStation?",
+      "criteria": "PlayStation;racing|гонки",
+      "games": [
+        {
+          "id": "rocket-league",
+          "title": "Rocket League",
+          "failed": []
+        },
+        {
+          "id": "forza-horizon-5",
+          "title": "Forza Horizon 5",
+          "failed": []
+        },
+        {
+          "id": "civilization-vi",
+          "title": "Sid Meier's Civilization VI",
+          "failed": [
+            "racing|гонки"
+          ]
+        },
+        {
+          "id": "celeste",
+          "title": "Celeste",
+          "failed": [
+            "racing|гонки"
+          ]
+        },
+        {
+          "id": "vampire-survivors",
+          "title": "Vampire Survivors",
+          "failed": [
+            "racing|гонки"
+          ]
+        }
+      ],
+      "ms": 24.1,
+      "available": 2,
+      "hits": 2
+    },
+    {
+      "group": "Диалог",
+      "query": "Ищу шутер для ПК // Только без хорроров",
+      "criteria": "PC;shooter|fps|шутер;!horror|хоррор|ужасы",
+      "games": [
+        {
+          "id": "doom-eternal",
+          "title": "DOOM Eternal",
+          "failed": []
+        },
+        {
+          "id": "half-life-2",
+          "title": "Half-Life 2",
+          "failed": []
+        },
+        {
+          "id": "left-4-dead-2",
+          "title": "Left 4 Dead 2",
+          "failed": []
+        },
+        {
+          "id": "star-wars-jedi-knight-dark-forces-ii",
+          "title": "STAR WARS™ Jedi Knight: Dark Forces II",
+          "failed": []
+        },
+        {
+          "id": "i-am-your-beast",
+          "title": "I Am Your Beast",
+          "failed": []
+        }
+      ],
+      "ms": 259.7,
+      "available": 913,
+      "hits": 5
+    },
+    {
+      "group": "Диалог",
+      "query": "Предложи стратегию // А можно с тактическими боями?",
+      "criteria": "strategy|стратегия;tactical|тактика|turn-based tactics",
+      "games": [
+        {
+          "id": "squad",
+          "title": "Squad",
+          "failed": []
+        },
+        {
+          "id": "popup-dungeon",
+          "title": "Popup Dungeon",
+          "failed": []
+        },
+        {
+          "id": "gloomhaven",
+          "title": "Gloomhaven",
+          "failed": []
+        },
+        {
+          "id": "lost-eidolons",
+          "title": "Lost Eidolons",
+          "failed": []
+        },
+        {
+          "id": "rome-total-war-collection",
+          "title": "Rome: Total War™ - Collection",
+          "failed": []
+        }
+      ],
+      "ms": 221.8,
+      "available": 557,
+      "hits": 5
+    },
+    {
+      "group": "Диалог",
+      "query": "Хочу поиграть в детектив // И чтобы была хорошая история",
+      "criteria": "detective|детектив;story rich|история|сюжет",
+      "games": [
+        {
+          "id": "disco-elysium",
+          "title": "Disco Elysium",
+          "failed": []
+        },
+        {
+          "id": "return-of-the-obra-dinn",
+          "title": "Return of the Obra Dinn",
+          "failed": []
+        },
+        {
+          "id": "firewatch",
+          "title": "Firewatch",
+          "failed": []
+        },
+        {
+          "id": "frog-detective-1-the-haunted-island",
+          "title": "Frog Detective 1: The Haunted Island",
+          "failed": []
+        },
+        {
+          "id": "the-case-of-the-golden-idol",
+          "title": "The Case of the Golden Idol",
+          "failed": []
+        }
+      ],
+      "ms": 221.2,
+      "available": 144,
+      "hits": 5
+    },
+    {
+      "group": "Диалог",
+      "query": "Покажи игры про выживание // Ещё важно, чтобы был крафт",
+      "criteria": "survival|выживание;crafting|крафт",
+      "games": [
+        {
+          "id": "the-forest",
+          "title": "The Forest",
+          "failed": []
+        },
+        {
+          "id": "life-is-feudal-your-own",
+          "title": "Life is Feudal: Your Own",
+          "failed": []
+        },
+        {
+          "id": "the-infected",
+          "title": "The Infected",
+          "failed": []
+        },
+        {
+          "id": "nomad",
+          "title": "Nomad",
+          "failed": []
+        },
+        {
+          "id": "space-haven",
+          "title": "Space Haven",
+          "failed": []
+        }
+      ],
+      "ms": 200.3,
+      "available": 268,
+      "hits": 5
+    },
+    {
+      "group": "Диалог",
+      "query": "Хочу приключение для ПК // Важно уложиться в 8 часов",
+      "criteria": "PC;adventure|приключение;h8",
+      "games": [
+        {
+          "id": "hoa",
+          "title": "Hoa",
+          "failed": []
+        },
+        {
+          "id": "labyrinth-city-pierre-the-maze-detective",
+          "title": "Labyrinth City: Pierre the Maze Detective",
+          "failed": []
+        },
+        {
+          "id": "super-fancy-pants-adventure",
+          "title": "Super Fancy Pants Adventure",
+          "failed": []
+        },
+        {
+          "id": "tomb-raider-i-1996",
+          "title": "Tomb Raider I (1996)",
+          "failed": []
+        },
+        {
+          "id": "fashion-police-squad",
+          "title": "Fashion Police Squad",
+          "failed": []
+        }
+      ],
+      "ms": 56.5,
+      "available": 331,
+      "hits": 5
+    },
+    {
+      "group": "Диалог",
+      "query": "Покажи игры с открытым миром // Желательно поиграть с другом",
+      "criteria": "open world|открытый мир;coop",
+      "games": [
+        {
+          "id": "goat-simulator-3",
+          "title": "Goat Simulator 3",
+          "failed": []
+        },
+        {
+          "id": "cassette-beasts",
+          "title": "Cassette Beasts",
+          "failed": []
+        },
+        {
+          "id": "staxel",
+          "title": "Staxel",
+          "failed": []
+        },
+        {
+          "id": "creativerse",
+          "title": "Creativerse",
+          "failed": []
+        },
+        {
+          "id": "saints-row-the-third",
+          "title": "Saints Row: The Third",
+          "failed": []
+        }
+      ],
+      "ms": 108.8,
+      "available": 645,
+      "hits": 5
+    },
+    {
+      "group": "Диалог",
+      "query": "Ищу игру с атмосферой ужаса // Будем играть вдвоём",
+      "criteria": "horror|хоррор|ужасы;coop",
+      "games": [
+        {
+          "id": "content-warning",
+          "title": "Content Warning",
+          "failed": []
+        },
+        {
+          "id": "resident-evil-revelations-2",
+          "title": "Resident Evil Revelations 2",
+          "failed": []
+        },
+        {
+          "id": "salt-and-sanctuary",
+          "title": "Salt and Sanctuary",
+          "failed": []
+        },
+        {
+          "id": "eronoctosis-put-yourself-together",
+          "title": "Eronoctosis: Put Yourself Together",
+          "failed": []
+        },
+        {
+          "id": "depth",
+          "title": "Depth",
+          "failed": []
+        }
+      ],
+      "ms": 109.7,
+      "available": 268,
+      "hits": 5
+    },
+    {
+      "group": "По образцу",
+      "query": "Что-то как Hollow Knight, но короче",
+      "criteria": "~Hollow Knight;h21;metroidvania|метроидвания|платформер|platformer|2d platformer",
+      "games": [
+        {
+          "id": "the-swapper",
+          "title": "The Swapper",
+          "failed": []
+        },
+        {
+          "id": "environmental-station-alpha",
+          "title": "Environmental Station Alpha",
+          "failed": []
+        },
+        {
+          "id": "axiom-verge",
+          "title": "Axiom Verge",
+          "failed": []
+        },
+        {
+          "id": "teslagrad",
+          "title": "Teslagrad",
+          "failed": []
+        },
+        {
+          "id": "sundered-eldritch-edition",
+          "title": "Sundered®: Eldritch Edition",
+          "failed": []
+        }
+      ],
+      "ms": 116.4,
+      "available": 412,
+      "hits": 5
+    },
+    {
+      "group": "По образцу",
+      "query": "Как Hades, но с кооперативом",
+      "criteria": "~Hades;coop;roguelike|roguelite|рогалик",
+      "games": [
+        {
+          "id": "vampire-survivors",
+          "title": "Vampire Survivors",
+          "failed": []
+        },
+        {
+          "id": "gunfire-reborn",
+          "title": "Gunfire Reborn",
+          "failed": []
+        },
+        {
+          "id": "mothergunship",
+          "title": "MOTHERGUNSHIP",
+          "failed": []
+        },
+        {
+          "id": "astral-ascent",
+          "title": "Astral Ascent",
+          "failed": []
+        },
+        {
+          "id": "fury-unleashed",
+          "title": "Fury Unleashed",
+          "failed": []
+        }
+      ],
+      "ms": 116.6,
+      "available": 140,
+      "hits": 5
+    },
+    {
+      "group": "По образцу",
+      "query": "Хочу что-нибудь как Portal 2, но с головоломками для двоих",
+      "criteria": "~Portal 2;coop;puzzle|головоломка|головоломки",
+      "games": [
+        {
+          "id": "portal-with-rtx",
+          "title": "Portal with RTX",
+          "failed": []
+        },
+        {
+          "id": "superliminal",
+          "title": "Superliminal",
+          "failed": []
+        },
+        {
+          "id": "liar-s-bar",
+          "title": "Liar's Bar",
+          "failed": []
+        },
+        {
+          "id": "gravitas",
+          "title": "Gravitas",
+          "failed": []
+        },
+        {
+          "id": "secret-neighbor-hello-neighbor-multiplayer",
+          "title": "Secret Neighbor: Hello Neighbor Multiplayer",
+          "failed": []
+        }
+      ],
+      "ms": 138.6,
+      "available": 153,
+      "hits": 5
+    },
+    {
+      "group": "По образцу",
+      "query": "Ищу что-то в духе Celeste, но проще",
+      "criteria": "~Celeste;easy;platformer|платформер|2d platformer",
+      "games": [
+        {
+          "id": "outcore-desktop-adventure",
+          "title": "Outcore: Desktop Adventure",
+          "failed": []
+        },
+        {
+          "id": "narita-boy",
+          "title": "Narita Boy",
+          "failed": []
+        },
+        {
+          "id": "mandagon",
+          "title": "MANDAGON",
+          "failed": []
+        },
+        {
+          "id": "evan-s-remains",
+          "title": "Evan's Remains",
+          "failed": []
+        },
+        {
+          "id": "montaro",
+          "title": "Montaro",
+          "failed": []
+        }
+      ],
+      "ms": 110.5,
+      "available": 226,
+      "hits": 5
+    },
+    {
+      "group": "По образцу",
+      "query": "Нравится Stardew Valley, хочу похожую игру про ферму",
+      "criteria": "~Stardew Valley;farming sim|ферма|farming",
+      "games": [
+        {
+          "id": "roots-of-pacha",
+          "title": "Roots of Pacha",
+          "failed": []
+        },
+        {
+          "id": "garden-paws",
+          "title": "Garden Paws",
+          "failed": []
+        },
+        {
+          "id": "palia",
+          "title": "Palia",
+          "failed": []
+        },
+        {
+          "id": "cattails-wildwood-story",
+          "title": "Cattails: Wildwood Story",
+          "failed": []
+        },
+        {
+          "id": "staxel",
+          "title": "Staxel",
+          "failed": []
+        }
+      ],
+      "ms": 252.5,
+      "available": 119,
+      "hits": 5
+    },
+    {
+      "group": "По образцу",
+      "query": "Как DOOM Eternal, только без ужастиков",
+      "criteria": "~DOOM Eternal;shooter|шутер|fps;!horror|ужасы|хоррор",
+      "games": [
+        {
+          "id": "doom-eternal-the-ancient-gods-part-one",
+          "title": "DOOM Eternal: The Ancient Gods - Part One",
+          "failed": []
+        },
+        {
+          "id": "boomerang-x",
+          "title": "Boomerang X",
+          "failed": []
+        },
+        {
+          "id": "mullet-madjack",
+          "title": "MULLET MADJACK",
+          "failed": []
+        },
+        {
+          "id": "aimlabs",
+          "title": "Aimlabs",
+          "failed": []
+        },
+        {
+          "id": "blockpost-legacy",
+          "title": "BLOCKPOST LEGACY",
+          "failed": []
+        }
+      ],
+      "ms": 276.8,
+      "available": 912,
+      "hits": 5
+    },
+    {
+      "group": "По образцу",
+      "query": "Нужна игра как Slay the Spire, но бесплатная",
+      "criteria": "~Slay the Spire;free;card game|карточная|deckbuilding",
+      "games": [
+        {
+          "id": "die-in-the-dungeon-origins",
+          "title": "Die in the Dungeon: Origins",
+          "failed": []
+        },
+        {
+          "id": "supreme-summoner",
+          "title": "召唤之王 (Supreme Summoner)",
+          "failed": []
+        },
+        {
+          "id": "night-of-full-moon",
+          "title": "月圆之夜 (Night of Full Moon)",
+          "failed": []
+        },
+        {
+          "id": "griftlands",
+          "title": "Griftlands",
+          "failed": []
+        },
+        {
+          "id": "mighty-party",
+          "title": "Mighty Party",
+          "failed": []
+        }
+      ],
+      "ms": 98.5,
+      "available": 64,
+      "hits": 5
+    }
+  ]
+}

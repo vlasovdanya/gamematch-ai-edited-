@@ -1,7 +1,7 @@
 import json
 import unittest
 
-import tests  # noqa: F401
+import tests
 from gamematch.agent import GameMatchAgent
 from gamematch.catalog import Catalog
 from gamematch.explain import guard
@@ -9,7 +9,7 @@ from gamematch.llm import NullLLM
 
 
 class FakeLLM:
-    """Поддельная модель: проверяем ветки с LLM без сети."""
+
 
     available = True
 
@@ -19,9 +19,9 @@ class FakeLLM:
 
     def json(self, system, user):
         self.calls.append(system[:20])
-        if system.startswith("Ты извлекаешь"):
-            return {"platform": "PC", "difficulty": "bogus", "coop": None, "max_hours": None,
-                    "reference_games": ["Hades"]}
+        if system.startswith("Ты — модуль понимания"):
+            return {"intent": "search", "platform": "PC", "difficulty": "bogus", "coop": None, "max_hours": None,
+                    "games": ["Hades"], "include_tags": ["Roguelike", "Выдуманный тег"], "exclude_tags": [], "query_en": ""}
         payload = json.loads(user)
         out = {}
         for i, g in enumerate(payload["games"]):
@@ -53,7 +53,7 @@ class AgentTest(unittest.TestCase):
         r1 = a.chat(sid, "Хочу атмосферную метроидванию, как Hollow Knight, но короче")
         self.assertTrue(r1.needs_clarification)
         self.assertEqual(r1.trace, ["understand", "clarify"])
-        self.assertLessEqual(r1.reply.count("\n") , 4)  # заголовок + ≤3 вопроса (+ строка «ориентир»)
+        self.assertLessEqual(r1.reply.count("\n") , 4)
         r2 = a.chat(sid, "ПК, средняя, до 1000 рублей")
         self.assertFalse(r2.needs_clarification)
         self.assertEqual(r2.trace, ["understand", "retrieve", "rank", "explain"])
@@ -61,9 +61,9 @@ class AgentTest(unittest.TestCase):
         for g in r2.results:
             self.assertIn("PC", g["platforms"])
             self.assertIn(g["price_tier"], {"free", "low"})
-            self.assertNotEqual(g["id"], "hollow-knight")      # образец не рекомендуем
-            self.assertLess(g["hours"], 30)                   # «короче» чем Hollow Knight
-            self.assertIn(g["id"], self.catalog.by_id)         # только реальные игры из базы
+            self.assertNotEqual(g["id"], "hollow-knight")
+            self.assertLess(g["hours"], 30)
+            self.assertIn(g["id"], self.catalog.by_id)
 
     def test_unanswered_questions_are_skipped(self):
         a, sid = self.agent, "t2"
@@ -80,8 +80,29 @@ class AgentTest(unittest.TestCase):
 
     def test_greeting_asks_for_description(self):
         r = self.agent.chat("t4", "привет")
-        self.assertTrue(r.needs_clarification)
+        self.assertEqual(r.trace, ["understand", "answer"])
         self.assertEqual(r.results, [])
+        self.assertIn("какую игру", r.reply)
+
+    def test_game_info_and_compare_without_llm(self):
+        info = self.agent.chat("t4a", "расскажи про Hades")
+        self.assertEqual([g["id"] for g in info.results], ["hades"])
+        cmp = self.agent.chat("t4b", "сравни Hades и Dead Cells")
+        self.assertEqual({g["id"] for g in cmp.results}, {"hades", "dead-cells"})
+
+    def test_exclusion_is_hard(self):
+        r = self.agent.chat("t4c", "хочу атмосферную игру без хоррора")
+        for g in r.results:
+            feats = " ".join((*g["tags"], *g["genres"])).lower()
+            self.assertNotIn("хоррор", feats)
+            self.assertNotIn("horror", feats)
+
+    def test_platform_from_interface(self):
+        first = self.agent.chat("t4d", "хочу что-нибудь атмосферное и спокойное", platform="Switch")
+        self.assertNotIn("platform", first.reply.lower().split("вопрос")[-1][:80])
+        r = self.agent.chat("t4d", "любая сложность, любой бюджет, кооп неважно")
+        self.assertTrue(r.results)
+        self.assertTrue(all("Switch" in g["platforms"] for g in r.results))
 
     def test_more_variants_do_not_repeat(self):
         a, sid = self.agent, "t5"
@@ -110,7 +131,7 @@ class AgentTest(unittest.TestCase):
         self.agent.chat("t8", "Хочу хоррор на Switch, бесплатный, кооператив")
         r = self.agent.chat("t8", "неважно")
         self.assertTrue(r.results)
-        self.assertTrue(all("Switch" in g["platforms"] for g in r.results))  # платформу не ослабляем первой
+        self.assertTrue(all("Switch" in g["platforms"] for g in r.results))
         self.assertIn("Игр, подходящих под все условия", r.reply)
 
     def test_direct_search(self):
@@ -134,9 +155,9 @@ class LLMBranchTest(unittest.TestCase):
         llm = FakeLLM()
         a = GameMatchAgent(catalog=self.catalog, llm=llm)
         r = a.chat("l1", "Хочу динамичную игру с красивой графикой на вечер")
-        self.assertEqual(r.profile["platform"], "PC")          # взято из ответа LLM
-        self.assertIsNone(r.profile["difficulty"])             # «bogus» отброшено валидацией
-        self.assertEqual(r.profile["refs"], ["hades"])         # образец найден в базе по названию
+        self.assertEqual(r.profile["platform"], "PC")
+        self.assertIsNone(r.profile["difficulty"])
+        self.assertEqual(r.profile["refs"], ["hades"])
 
     def test_guard_replaces_hallucinated_explanations(self):
         llm = FakeLLM(hallucinate=True)
@@ -146,7 +167,7 @@ class LLMBranchTest(unittest.TestCase):
         self.assertEqual(r.explain_source, "mixed")
         why = [g["why"] for g in r.results]
         self.assertFalse(any("999" in w or "Elden Ring" in w for w in why))
-        self.assertTrue(any("на пару вечеров" in w for w in why))   # нормальные объяснения LLM сохранены
+        self.assertTrue(any("на пару вечеров" in w for w in why))
 
     def test_guard_function(self):
         g = self.catalog.by_id["hades"]

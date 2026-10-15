@@ -1,0 +1,10 @@
+FROM python:3.11-slim
+WORKDIR /app
+ENV PYTHONUNBUFFERED=1 OPENBLAS_NUM_THREADS=1 RAGAS_DO_NOT_TRACK=true
+COPY requirements-local.txt ./
+RUN python -m pip install --no-cache-dir -r requirements-local.txt && python -m pip check
+COPY gamematch/ gamematch/
+COPY evaluation/ evaluation/
+COPY data/ data/
+RUN python -c "from evaluation.local_eval import build_metrics; from ragas import SingleTurnSample; assert len(build_metrics())==4"
+ENTRYPOINT ["python","evaluation/local_eval.py"]

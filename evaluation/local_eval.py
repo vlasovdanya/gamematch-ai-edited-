@@ -1,0 +1,236 @@
+import argparse
+import asyncio
+import csv
+import hashlib
+import json
+import math
+import os
+import sys
+import time
+from dataclasses import replace
+from pathlib import Path
+from statistics import mean
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0,str(HERE))
+os.environ["RAGAS_DO_NOT_TRACK"] = "true"
+os.environ["LANGCHAIN_TRACING_V2"] = "false"
+os.environ["LANGSMITH_TRACING"] = "false"
+from gamematch.config import get_settings
+from gamematch.llm import OllamaLLM
+from gamematch.agent import GameMatchAgent
+from gamematch.planner import clean_plan
+from defense import check
+
+METRICS = ("faithfulness","response_relevancy","context_precision","context_recall")
+AGENT = os.getenv("LOCAL_AGENT","qwen2.5:3b")
+JUDGE = os.getenv("LOCAL_JUDGE","qwen2.5:7b")
+EMBED = os.getenv("LOCAL_EMBED","bge-m3")
+BASE = os.getenv("OLLAMA_URL","http://127.0.0.1:11434").rstrip("/")
+CASES = HERE/"unseen.tsv"
+SOURCE = ROOT/"data/games_source.csv"
+DB = ROOT/"data/games_steam.csv"
+
+
+def reference(case):
+    def describe(rule):
+        if rule.startswith("~"):
+            return "Исключить игру-образец "+rule[1:]
+        if rule.startswith("!"):
+            return "Не допускаются признаки "+rule[1:].replace("|",", ")
+        if rule.startswith("h") and rule[1:].isdigit():
+            return "Длительность до "+rule[1:]+" часов"
+        if rule in ("PC","Xbox","Switch","PlayStation","Mobile"):
+            return "Платформа "+rule
+        return {"free":"Бесплатная игра","coop":"Есть кооператив","easy":"Лёгкая сложность"}.get(
+            rule,"Жанр или свойство игры — "+" или ".join(rule.split("|")))
+    return ". ".join(describe(t) for t in case["criteria"].split(";"))+"."
+
+
+def build_metrics():
+    from langchain_ollama import ChatOllama, OllamaEmbeddings
+    from ragas.metrics import Faithfulness, ResponseRelevancy, LLMContextRecall, LLMContextPrecisionWithReference
+    from ragas.llms import LangchainLLMWrapper
+    from ragas.embeddings import LangchainEmbeddingsWrapper
+    from ragas.run_config import RunConfig
+    cfg=RunConfig(timeout=900,max_retries=2,max_wait=10,max_workers=1)
+    judge=LangchainLLMWrapper(ChatOllama(model=JUDGE,base_url=BASE,temperature=0,seed=42,
+          num_ctx=16384,num_predict=4096,client_kwargs={"timeout":900}),run_config=cfg)
+    emb=LangchainEmbeddingsWrapper(OllamaEmbeddings(model=EMBED,base_url=BASE),run_config=cfg)
+    return dict(zip(METRICS,[Faithfulness(llm=judge),ResponseRelevancy(llm=judge,embeddings=emb),
+           LLMContextPrecisionWithReference(llm=judge),LLMContextRecall(llm=judge)],strict=True))
+
+
+class Recorder:
+    def __init__(self,llm):
+        self.llm=llm
+        self.calls=[]
+
+    @property
+    def available(self):
+        return self.llm.available
+
+    def json(self,system,user):
+        start=time.perf_counter()
+        data=self.llm.json(system,user)
+        request=json.loads(user)
+        self.calls.append(dict(kind="explain" if "games" in request else "plan",
+             request=request,response=data,meta=dict(self.llm.last_meta),
+             seconds=round(time.perf_counter()-start,3),error=self.llm.last_error))
+        return data
+
+
+def collect(agent,case,rec,db):
+    rec.calls.clear()
+    started=time.perf_counter()
+    for msg in case["query"].split(" // "):
+        reply=agent.chat(case["id"],msg)
+    plans=[c for c in rec.calls if c["kind"]=="plan"]
+    expl=[c for c in rec.calls if c["kind"]=="explain"]
+    valid=bool(plans and expl and len(plans)==len(case["query"].split(" // "))
+               and all(c["meta"].get("done") and c["response"] for c in rec.calls)
+               and all(clean_plan(c["response"],agent.catalog.all_tags).get("intent")=="search" for c in plans)
+               and reply.explain_source=="llm" and len({g["id"] for g in reply.results})==5)
+    contexts=[]
+    if expl:
+        for record in expl[-1]["request"]["games"]:
+            game=agent.catalog.by_id[record["id"]]
+            contexts.append(json.dumps(dict(record,year=game.year,platforms=game.platforms,
+                              price_tier=game.price_tier),ensure_ascii=False))
+    ids=[g["id"] for g in reply.results[:5]]
+    hits=sum(all(check(db[gid],cond) for cond in case["criteria"].split(";")) for gid in set(ids))
+    return dict(id=case["id"],user_input=case["query"].replace(" // ","\n"),reference=reference(case),
+        response=reply.reply,retrieved_contexts=contexts,ids=ids,precision_at_5=hits/5,
+        all_llm=valid,explanation_source=reply.explain_source,calls=list(rec.calls),
+        agent_seconds=round(time.perf_counter()-started,3),scores={},errors={})
+
+
+def summarize(rows,expected):
+    completed=[r for r in rows if all(k in r["scores"] and math.isfinite(r["scores"][k]) for k in METRICS)]
+    complete=len(completed)==len(rows)==expected
+    return dict(expected=expected,attempted=len(rows),full_llm=sum(r["all_llm"] for r in rows),
+        scored=len(completed),ragas_complete=complete,
+        precision_at_5=mean(r["precision_at_5"] for r in rows) if len(rows)==expected else None,
+        ragas_mean={k:mean(r["scores"][k] for r in completed) for k in METRICS} if complete else None)
+
+
+def save(path,report):
+    report["summary"]=summarize(report["rows"],report["config"]["n"])
+    tmp=path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(report,ensure_ascii=False,indent=2,allow_nan=False),encoding="utf-8")
+    tmp.replace(path)
+    totals=report["summary"]
+    cfg=report["config"]
+    lines=["GameMatch AI · Локальная проверка", "",
+           f"Модель агента — {cfg['agent']}",f"Модель оценки — {cfg['judge']}",
+           f"Версия RAGAS — {cfg['ragas']}",f"Обработано запросов — {totals['attempted']} из {totals['expected']}",
+           f"Полностью модельные ответы — {totals['full_llm']}",
+           f"Вычислены все четыре метрики — {totals['scored']} из {totals['expected']}"]
+    if totals['precision_at_5'] is not None:
+        lines.append(f"Precision@5 по каталогу — {totals['precision_at_5']:.1%}")
+    if totals['ragas_complete']:
+        lines.extend([f"{key} — {value:.4f}" for key,value in totals['ragas_mean'].items()])
+    else:
+        lines.append("Итоговые оценки RAGAS пока недоступны.")
+    if totals["full_llm"] != totals["attempted"]:
+        lines.append("Есть ответы с заменами или неполным протоколом. Это проверка всей системы.")
+    lines.append("Эталон задан условиями сценария. Ручной экспертной разметки нет.")
+    path.with_suffix(".txt").write_text("\n".join(lines),encoding="utf-8-sig")
+
+
+async def main():
+    ap=argparse.ArgumentParser()
+    ap.add_argument("--limit",type=int,default=1)
+    ap.add_argument("--pull",action="store_true")
+    ap.add_argument("--out",type=Path,default=ROOT/"results/local.json")
+    ap.add_argument("--agent-only",action="store_true")
+    args=ap.parse_args()
+    settings=replace(get_settings(),llm_model=AGENT,llm_provider="ollama",llm_base_url=BASE,
+                   force_offline=False,openai_api_key=None,llm_api_key=None,data_path=DB,clarify_mode="auto")
+    with CASES.open(encoding="utf-8-sig") as file:
+        cases=list(csv.DictReader(file,delimiter="\t"))
+    with SOURCE.open(encoding="utf-8-sig") as file:
+        db={g["id"]:g for g in csv.DictReader(file)}
+    if not 1<=args.limit<=len(cases):
+        sys.exit("Лимит вне диапазона")
+    llm=OllamaLLM(settings)
+    try:
+        version=llm.request("/api/version",timeout=10)["version"]
+    except Exception as exc:
+        sys.exit("Ollama недоступна. Проверка не проведена. "+str(exc))
+    models=[AGENT] if args.agent_only else [AGENT,JUDGE,EMBED]
+    for name in models:
+        try:
+            llm.request("/api/show",{"model":name},timeout=30)
+        except Exception:
+            if not args.pull:
+                sys.exit("Нет модели "+name)
+            print("Загрузка",name,flush=True)
+            llm.request("/api/pull",{"model":name,"stream":False},timeout=7200)
+            llm.request("/api/show",{"model":name},timeout=30)
+    if not llm.probe():
+        sys.exit(llm.last_error)
+    tags=llm.request("/api/tags")["models"]
+    digests={n:next((m["digest"] for m in tags if m["name"] in (n,n+":latest")),None) for n in models}
+    if not args.agent_only:
+        from ragas import SingleTurnSample
+        from importlib.metadata import version as pkg_version
+        metrics=build_metrics()
+    config=dict(n=args.limit,models=digests,server=version,agent=AGENT,
+         judge=None if args.agent_only else JUDGE,embeddings=None if args.agent_only else EMBED,
+         ragas=None if args.agent_only else pkg_version("ragas"),
+         hashes={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in (SOURCE,CASES,DB,Path(__file__),*sorted((ROOT/"gamematch").glob("*.py")))})
+    path=args.out
+    path.parent.mkdir(parents=True,exist_ok=True)
+    report=json.loads(path.read_text(encoding="utf-8")) if path.exists() else dict(config=config,rows=[])
+    if report["config"]!=config:
+        sys.exit("Конфигурация изменилась. Выберите новый --out для независимого запуска.")
+    if report["rows"] and not report["rows"][0]["all_llm"]:
+        prior=path.with_name(path.stem+f"-failed-{time.time_ns()}.json")
+        prior.write_bytes(path.read_bytes())
+        report["rows"]=[]
+    rec=Recorder(llm)
+    agent=GameMatchAgent(llm=rec,settings=settings)
+    for i,case in enumerate(cases[:args.limit]):
+        case["id"]=f"test-{i+1:02}"
+        if len(report["rows"])<=i:
+            row=collect(agent,case,rec,db)
+            report["rows"].append(row)
+            save(path,report)
+        else:
+            row=report["rows"][i]
+        print(row["id"],row["explanation_source"],row["all_llm"],flush=True)
+        if i==0 and not row["all_llm"]:
+            sys.exit("Пилот не пройден. Проверьте протокол вызовов в "+str(path))
+    if not args.agent_only:
+        for row in report["rows"]:
+            if not row["retrieved_contexts"] or not row["response"]:
+                row["errors"]["input"]="Нет контекстов или ответа"
+                save(path,report)
+                continue
+            sample=SingleTurnSample(**{k:row[k] for k in ("user_input","reference","response","retrieved_contexts")})
+            for name,metric in metrics.items():
+                if name in row["scores"]:
+                    continue
+                try:
+                    score=float(await metric.single_turn_ascore(sample))
+                    if not math.isfinite(score):
+                        raise ValueError("Non-finite result")
+                    row["scores"][name]=score
+                    row["errors"].pop(name,None)
+                except Exception as exc:
+                    row["errors"][name]=type(exc).__name__+": "+str(exc)[:300]
+                save(path,report)
+                print(row["id"],name,row["scores"].get(name,"FAILED"),flush=True)
+    save(path,report)
+    print(report["summary"])
+    if not args.agent_only and not report["summary"]["ragas_complete"]:
+        sys.exit("Неполная оценка. Повторите запуск для пропущенных метрик.")
+    if report["summary"]["full_llm"]<args.limit:
+        sys.exit("Есть ответы с заменами. Отдельно укажите долю полностью модельных ответов.")
+
+
+if __name__=="__main__":
+    asyncio.run(main())

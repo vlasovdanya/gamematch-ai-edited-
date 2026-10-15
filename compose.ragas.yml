@@ -1,0 +1,29 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    volumes:
+      - local_models:/root/.ollama
+    environment:
+      OLLAMA_NUM_PARALLEL: "1"
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 5s
+      timeout: 10s
+      retries: 60
+  evaluate:
+    build:
+      context: .
+      dockerfile: Dockerfile.ragas
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      OLLAMA_URL: http://ollama:11434
+      LOCAL_AGENT: qwen2.5:3b
+      LOCAL_JUDGE: qwen2.5:7b
+      LOCAL_EMBED: bge-m3
+    volumes:
+      - ./results:/app/results
+    command: ["--pull", "--limit", "60", "--out", "results/full.json"]
+volumes:
+  local_models: {}

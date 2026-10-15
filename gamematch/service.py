@@ -1,17 +1,47 @@
 from __future__ import annotations
 
+import logging
+import threading
 from functools import lru_cache
 
 from .agent import GameMatchAgent
 
+log = logging.getLogger(__name__)
+_lock = threading.Lock()
+_state = {"ready": False, "error": ""}
+
 
 @lru_cache(maxsize=1)
-def get_agent() -> GameMatchAgent:
+def _build() -> GameMatchAgent:
     return GameMatchAgent()
 
 
+def get_agent() -> GameMatchAgent:
+    with _lock:
+        agent = _build()
+    _state["ready"] = True
+    return agent
+
+
+get_agent.cache_clear = _build.cache_clear
+
+
+def is_ready() -> bool:
+    return _state["ready"]
+
+
+def warm_up() -> None:
+
+    try:
+        get_agent()
+        log.info("GameMatch готов к работе")
+    except Exception as exc:
+        _state["error"] = f"{type(exc).__name__}: {exc}"
+        log.exception("Не удалось запустить агента")
+
+
 def save_feedback(session_id: str, rating: int, comment: str = "") -> None:
-    """Оценка пользователя (CSAT, цель ≥ 4/5) — дописываем в JSONL-файл."""
+
     import json
     import time
 

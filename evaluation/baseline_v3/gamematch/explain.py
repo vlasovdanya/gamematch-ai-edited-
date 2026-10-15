@@ -1,0 +1,126 @@
+from __future__ import annotations
+
+import json
+import re
+
+from .data import DIFFICULTY_LABEL, Game
+from .llm import LLM
+from .ranking import Ranked
+from .text import expanded_stems, norm_title, stems
+
+_SERVICE_FIELDS = {"steam_appid", "popularity", "image", "cover_url", "store_url", "covers", "details", "id"}
+
+SYSTEM = (
+    "Ты консультант по видеоиграм. Тебе дан запрос игрока и JSON с играми из базы. "
+    "Для КАЖДОЙ игры напиши 1–2 предложения по-русски: почему она подходит именно этому игроку. "
+    "Используй ТОЛЬКО факты из JSON. Не упоминай другие игры, не придумывай факты и числа. "
+    'Верни JSON вида {"explanations": {"<id игры>": "<текст>"}}.'
+)
+
+
+def matched_features(game: Game, query: str) -> list[str]:
+
+    q = set(expanded_stems(query))
+    found = []
+    for feat in (*game.tags, *game.genres):
+        if any(s in q for s in stems(feat)) and feat.lower() not in {f.lower() for f in found}:
+            found.append(feat.lower())
+    return found[:3]
+
+
+def shared_with(game: Game, ref: Game) -> list[str]:
+
+    ref_feats = {f.lower() for f in (*ref.tags, *ref.genres)}
+    out: list[str] = []
+    for f in (*game.tags, *game.genres):
+        if f.lower() in ref_feats and f.lower() not in out:
+            out.append(f.lower())
+    return out
+
+
+def template_explanation(game: Game, query: str, refs: list[Game]) -> str:
+    parts = []
+    feats = matched_features(game, query)
+    for ref in refs:
+        common = shared_with(game, ref)
+        if len(common) >= 2:
+            parts.append(f"Похожа на {ref.title}: общее — {', '.join(common[:3])}.")
+            break
+    if feats:
+        parts.append("Совпадает по запросу: " + ", ".join(feats) + ".")
+    first = re.split(r"(?<=[.!?])\s", game.description, maxsplit=1)[0]
+    parts.append(first)
+    parts.append(f"Примерно {game.hours:g} ч, сложность — {DIFFICULTY_LABEL[game.difficulty]}.")
+    return " ".join(parts)
+
+
+def guard(text: str, game: Game, query: str, titles: dict[str, str], allowed_titles: set[str]) -> bool:
+
+    if not isinstance(text, str) or not (10 <= len(text) <= 600):
+        return False
+    low = norm_title(text)
+    padded = f" {low} "
+    for t_norm, gid in titles.items():
+        if len(t_norm) >= 5 and gid != game.id and t_norm not in allowed_titles and f" {t_norm} " in padded:
+            return False
+
+    facts = {k: v for k, v in game.to_dict().items() if k not in _SERVICE_FIELDS}
+    known = json.dumps(facts, ensure_ascii=False) + " " + query
+    for num in re.findall(r"\d+", text):
+        if num not in known:
+            return False
+    return True
+
+
+def explain(llm: LLM, ranked: list[Ranked], query: str, refs: list[Game], titles: dict[str, str]) -> tuple[dict[str, str], str]:
+
+    result = {r.game.id: template_explanation(r.game, query, refs) for r in ranked}
+    if not llm.available or not ranked:
+        return result, "template"
+
+    payload = {
+        "query": query,
+        "games": [
+            {k: v for k, v in r.game.to_dict().items() if k in ("id", "title", "genres", "tags", "description", "hours", "difficulty", "coop")}
+            for r in ranked
+        ],
+    }
+    data = llm.json(SYSTEM, json.dumps(payload, ensure_ascii=False))
+    expl = (data or {}).get("explanations") if isinstance(data, dict) else None
+    if not isinstance(expl, dict):
+        return result, "template"
+
+    allowed = {norm_title(n) for g in refs for n in (g.title, *g.aliases)}
+    used = 0
+    for r in ranked:
+        text = expl.get(r.game.id)
+        if guard(text, r.game, query, titles, allowed):
+            result[r.game.id] = text.strip()
+            used += 1
+    source = "llm" if used == len(ranked) else ("mixed" if used else "template")
+    return result, source
+
+
+DESCRIBE_SYSTEM = (
+    "Ты консультант по видеоиграм. Напиши по-русски связное описание игры (4–6 предложений, до 900 символов) для человека, "
+    "который выбирает, во что играть: о чём игра, как в неё играется, кому подойдёт и что может не понравиться. "
+    "Используй ТОЛЬКО факты из JSON (поля description и details могут быть на английском — перескажи смысл). "
+    "Не придумывай факты, числа и названия других игр. Верни JSON вида {\"text\": \"<текст>\"}."
+)
+
+
+def describe_game(llm: LLM, game: Game, titles: dict[str, str]) -> tuple[str, str]:
+
+    fallback = game.details or game.description
+    if not getattr(llm, "available", False):
+        return fallback, "source"
+    facts = {k: v for k, v in game.to_dict().items() if k not in {"steam_appid", "popularity", "image", "cover_url", "store_url", "covers", "id"}}
+    out = llm.json(DESCRIBE_SYSTEM, json.dumps(facts, ensure_ascii=False))
+    text = out.get("text") if isinstance(out, dict) else None
+    if isinstance(text, str) and 80 <= len(text) <= 1500:
+        padded = f" {norm_title(text)} "
+        known = json.dumps(facts, ensure_ascii=False)
+        foreign = any(len(t) >= 5 and gid != game.id and f" {t} " in padded for t, gid in titles.items())
+        if not foreign and all(n in known for n in re.findall(r"\d+", text)):
+            return text, "llm"
+    return fallback, "source"
