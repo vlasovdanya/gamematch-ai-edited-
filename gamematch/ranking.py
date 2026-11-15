@@ -24,6 +24,8 @@ def _excluded(g, words: list[str]) -> bool:
 
 def _passes(c: Candidate, p: Profile, max_hours: float | None, active: set[str]) -> bool:
     g = c.game
+    if p.difficulty == "easy" and g.difficulty != "easy":
+        return False
     if p.exclude and _excluded(g, p.exclude):
         return False
     if "platform" in active and p.platform and p.platform not in g.platforms:

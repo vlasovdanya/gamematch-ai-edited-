@@ -10,8 +10,8 @@ details{padding:0;border-radius:0;border:0;border-top:1px solid #363b53}summary{
 @media(max-width:780px){main{padding:16px}.grid{grid-template-columns:1fr 1fr}.pair{grid-template-columns:1fr}.tile,section{padding:14px}.bar{grid-template-columns:94px 1fr 54px;font-size:13px}.filters>*{width:100%}}
 @media print{body,main,section,.tile,.tile:first-child,details{background:white!important;color:black!important}p,small,.big,.dim,.tile b,.positive,.bad{color:black!important}nav,button,.filters,#rows{display:none}.track span{print-color-adjust:exact}}
 </style>
-<main><header><strong><i>G+</i> GameMatch AI</strong><span class="dim">Офлайн-проверка · 22.12.2026</span><button id="export">Скачать результаты ↓</button></header>
-<h1>Качество рекомендаций</h1>
+<main><header><strong><i>G+</i> GameMatch AI</strong><span class="dim">Архив v5 · 22.12.2026</span><button id="export">Скачать результаты ↓</button></header>
+<h1>Качество рекомендаций · архив v5</h1>
 <p>Для каждой игры проверяем все условия сценария по исходному каталогу. Пустое место в пятёрке считается промахом.</p>
 <nav><button id="test">Контроль · 60 запросов</button><button id="dev">Разработка · 40 запросов</button></nav>
 <p id="desc"></p><div class="grid" id="tiles"></div>
@@ -34,9 +34,9 @@ let current,mode;
 function show(key){
  mode=key;current=data[key].after; const t=current.total,b=data[key].before.total;
  for(const id of ['test','dev'])el(id).setAttribute('aria-pressed',String(key===id));
- el('desc').textContent=key==='test'?'Отложенные запросы. Поиск зафиксирован до замера.':'На этих примерах исправляли поиск. Используйте их для разбора изменений.';
+ el('desc').textContent=key==='test'?'Отложенные запросы. Алгоритм v5 зафиксирован до замера.':'На этих примерах исправляли поиск. Используйте их для разбора изменений.';
  const n=t.n*5, ceiling=current.rows.reduce((a,r)=>a+Math.min(5,r.available),0);
- el('tiles').innerHTML=[['Precision@5',pct(t.p5),t.hits+' из '+n+' позиций'],['Предыдущая версия',pct(b.p5),b.hits+' из '+n+' позиций'],['Hit@5',pct(t.hit5),Math.round(t.hit5*t.n)+' из '+t.n+' запросов'],['Время P95',Math.round(t.p95_ms)+' мс','Последняя реплика']].map(([label,v,h])=>'<div class="tile">'+label+'<b>'+v+'</b><small>'+h+'</small></div>').join('');
+ el('tiles').innerHTML=[['Precision@5',pct(t.p5),t.hits+' из '+n+' позиций'],['Базовая версия v3',pct(b.p5),b.hits+' из '+n+' позиций'],['Hit@5',pct(t.hit5),Math.round(t.hit5*t.n)+' из '+t.n+' запросов'],['Время P95',Math.round(t.p95_ms)+' мс','Последняя реплика']].map(([label,v,h])=>'<div class="tile">'+label+'<b>'+v+'</b><small>'+h+'</small></div>').join('');
  el('bars').innerHTML=Object.entries(current.groups).map(([k,v])=>'<div class="bar"><span>'+esc(k)+' <small>· '+v.n+'</small></span><div class="track"><span style="width:'+100*v.p5+'%"></span></div><b>'+pct(v.p5)+'</b></div>').join('');
  el('loss').innerHTML='<div class="big">'+(n-t.hits)+' из '+n+' позиций</div><p><b>'+(n-ceiling)+'</b> невозможно заполнить по правилам теста. В каталоге слишком мало совпадений.</p><p><b>'+(ceiling-t.hits)+'</b> можно улучшить поиском. В каталоге найдутся подходящие игры.</p><p>Потолок на этом наборе · <b>'+pct(t.ceiling)+'</b></p>';
  el('group').innerHTML='<option value="">Все группы</option>'+Object.keys(current.groups).map(g=>'<option>'+esc(g)+'</option>').join('');

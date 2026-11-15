@@ -13,7 +13,7 @@ from .data import DIFFICULTY_LABEL
 from .explain import describe_game, explain
 from .llm import LLM, NullLLM
 from .lexicon import matched_concepts, negated_words
-from .planner import PLAN_SYSTEM, HELP_TEXT, clean_plan, rule_intent
+from .planner import PLAN_SYSTEM, HELP_TEXT, clean_plan, filter_plan_tags, normalize_plan_intent, rule_intent
 from .profile import (
     PLATFORM_LABEL, QUESTION_TEXT, Profile, extract_rules, is_reset, split_reference, wants_more,
 )
@@ -26,7 +26,10 @@ class AgentState(TypedDict, total=False):
     user_text: str
     profile: Profile
     action: str
-    answer: dict
+    direct_answer: dict
+    native_search: bool
+    used_plan: bool
+    candidate_count: int
     need_description: bool
     exclude_shown: bool
     candidates: list
@@ -48,6 +51,8 @@ class AgentReply:
     trace: list[str] = field(default_factory=list)
     latency_ms: int = 0
     explain_source: str = "template"
+
+    diagnostics: dict = field(default_factory=dict)
 
     def to_dict(self) -> dict:
         return self.__dict__.copy()
@@ -90,8 +95,9 @@ class GameMatchAgent:
             g.add_edge("retrieve", "rank")
             g.add_edge("rank", "explain")
             g.add_edge("explain", END)
+            graph = g.compile()
             self.engine = "langgraph"
-            return g.compile().invoke
+            return graph.invoke
         except Exception as exc:
             log.info("LangGraph недоступен (%s) — использую встроенный исполнитель графа", exc)
 
@@ -114,9 +120,10 @@ class GameMatchAgent:
         plan: dict = {}
         if intent is None and self.llm.available:
             plan = self._llm_plan(text, p)
+            plan = normalize_plan_intent(plan, text, self.catalog.find_titles_in_text)
             intent = self._intent_from_plan(plan)
         if intent is not None:
-            return {"action": "answer", "answer": intent, "trace": trace}
+            return {"action": "answer", "direct_answer": intent, "trace": trace}
 
 
         found = extract_rules(text)
@@ -171,7 +178,7 @@ class GameMatchAgent:
         else:
             action, need_desc = "search", False
         return {
-            "action": action, "need_description": need_desc,
+            "native_search": bool(plan.get("_native_search")), "used_plan": bool(plan), "action": action, "need_description": need_desc,
             "exclude_shown": wants_more(text) and bool(p.shown),
             "weak": not understood and not self.llm.available,
             "trace": trace,
@@ -181,7 +188,13 @@ class GameMatchAgent:
         if not hasattr(self, "_plan_system"):
             self._plan_system = PLAN_SYSTEM.replace("{vocab}", ", ".join(self.catalog.tag_vocab()))
         user = json.dumps({"message": text, "history": p.notes[-3:], "already_known": p.summary()}, ensure_ascii=False)
-        return clean_plan(self.llm.json(self._plan_system, user), self.catalog.all_tags)
+        raw=self.llm.json(self._plan_system,user)
+        plan=clean_plan(raw,self.catalog.all_tags)
+        context = " ".join([*p.notes[-3:], text])
+        plan = filter_plan_tags(plan, context, self.catalog.all_tags)
+        if getattr(self.llm,"last_meta",{}).get("tool")=="search_games" and plan.get("intent")=="search":
+            plan["_native_search"]=True
+        return plan
 
     def _intent_from_plan(self, plan: dict) -> dict | None:
         kind = plan.get("intent")
@@ -224,7 +237,7 @@ class GameMatchAgent:
         cands = [c for c in cands if c.game.id not in exclude]
         max_hours = effective_max_hours(p, self.catalog.by_id)
         filtered, relaxed = apply_filters(cands, p, max_hours, need=self.settings.top_k)
-        return {"candidates": filtered, "relaxed": relaxed, "max_hours": max_hours,
+        return {"candidate_count": len(cands), "candidates": filtered, "relaxed": relaxed, "max_hours": max_hours,
                 "trace": [*state.get("trace", []), "retrieve"]}
 
     def n_rank(self, state: AgentState) -> dict:
@@ -251,7 +264,7 @@ class GameMatchAgent:
 
     def n_answer(self, state: AgentState) -> dict:
 
-        ans = state["answer"]
+        ans = state["direct_answer"]
         trace = [*state.get("trace", []), "answer"]
         kind, games = ans["intent"], ans.get("games", [])
         if kind == "chat":
@@ -345,6 +358,12 @@ class GameMatchAgent:
             results=state.get("results", []),
             needs_clarification=state.get("action") == "clarify",
             profile=profile.summary(),
+            diagnostics=dict(engine=self.engine, index=getattr(getattr(self.catalog,"index",None),"backend",None),
+                tool="search_games" if state.get("native_search") and "retrieve" in state.get("trace",[]) else None,
+                embedder=getattr(getattr(self.catalog,"embedder",None),"name",None), plan=bool(state.get("used_plan")),
+                model=getattr(self.llm,"model",self.settings.llm_model) if state.get("used_plan") or state.get("explain_source") in ("llm","mixed") else None,
+                candidates=state.get("candidate_count"), filtered=len(state.get("candidates",[])),
+                relaxed=state.get("relaxed",[]), hours=state.get("max_hours")),
             trace=state.get("trace", []),
             latency_ms=int((time.perf_counter() - t0) * 1000),
             explain_source=state.get("explain_source", "template"),

@@ -6,7 +6,7 @@ from typing import Literal
 
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 from . import __version__
 import logging
@@ -32,6 +32,22 @@ class ChatIn(BaseModel):
     message: str = Field(..., min_length=1, max_length=2000)
     platform: Literal["PC", "PlayStation", "Xbox", "Switch", "Mobile", "any"] | None = None
 
+    @field_validator("session_id")
+    @classmethod
+    def session_id_must_contain_text(cls, value: str) -> str:
+        value = value.strip()
+        if not value:
+            raise ValueError("Идентификатор сессии не должен быть пустым")
+        return value
+
+    @field_validator("message")
+    @classmethod
+    def message_must_contain_text(cls, value: str) -> str:
+        value = value.strip()
+        if not value:
+            raise ValueError("Сообщение не должно быть пустым")
+        return value
+
 
 class SearchIn(BaseModel):
     query: str = Field(..., min_length=2, max_length=1000)
@@ -39,14 +55,30 @@ class SearchIn(BaseModel):
     budget: Literal["free", "low", "mid", "high"] | None = None
     difficulty: Literal["easy", "medium", "hard"] | None = None
     coop: bool | None = None
-    max_hours: float | None = Field(None, gt=0)
+    max_hours: float | None = Field(None, gt=0, allow_inf_nan=False)
     k: int = Field(5, ge=1, le=20)
+
+    @field_validator("query")
+    @classmethod
+    def query_must_contain_text(cls, value: str) -> str:
+        value = value.strip()
+        if not value:
+            raise ValueError("Поисковый запрос не должен быть пустым")
+        return value
 
 
 class FeedbackIn(BaseModel):
     session_id: str = Field("default", max_length=100)
     rating: int = Field(..., ge=1, le=5)
     comment: str = Field("", max_length=500)
+
+    @field_validator("session_id")
+    @classmethod
+    def session_id_must_contain_text(cls, value: str) -> str:
+        value = value.strip()
+        if not value:
+            raise ValueError("Идентификатор сессии не должен быть пустым")
+        return value
 
 
 @app.get("/", include_in_schema=False)
@@ -62,7 +94,7 @@ def metrics() -> FileResponse:
 @app.get("/health")
 def health() -> dict:
     if not is_ready():
-        return {"status": "error" if _state["error"] else "loading", "version": __version__, "error": _state["error"]}
+        return {"status": "error" if _state["error"] else "loading", "version": __version__}
     a = get_agent()
     platforms = Counter(p for g in a.catalog.games for p in g.platforms)
     return {
@@ -79,7 +111,7 @@ def chat(body: ChatIn) -> dict:
         return get_agent().chat(body.session_id, body.message, body.platform).to_dict()
     except Exception as exc:
         log.exception("Ошибка в /chat")
-        raise HTTPException(status_code=500, detail=f"{type(exc).__name__}: {str(exc)[:300]}") from exc
+        raise HTTPException(status_code=500, detail="Внутренняя ошибка сервера") from exc
 
 
 @app.post("/search")

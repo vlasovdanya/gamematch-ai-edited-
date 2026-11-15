@@ -95,7 +95,7 @@ class PlannerWithLlmTest(unittest.TestCase):
         plan = {"intent": "search", "include_tags": ["Cozy", "Выдумка", "Farming Sim"], "exclude_tags": ["Horror"],
                 "query_en": "a relaxing farming game", "platform": "Switch", "games": []}
         a = self._agent(plan)
-        a.chat("p1", "хочу во что-нибудь залипнуть после работы, но чтоб не нервничать")
+        a.chat("p1", "хочу во что-нибудь залипнуть после работы, но без хоррора и чтобы не нервничать")
         r = a.chat("p1", "любая сложность, любой бюджет, кооп неважно")
         prof = a.sessions["p1"]
         self.assertEqual(prof.platform, "Switch")
