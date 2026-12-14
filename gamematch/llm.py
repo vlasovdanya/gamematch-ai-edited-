@@ -123,6 +123,17 @@ class OllamaLLM(LLM):
                         "properties":{gid:{"type":"string","minLength":10,"maxLength":600} for gid in ids},
                         "required":ids,"additionalProperties":False}},
                         "required":["explanations"],"additionalProperties":False}
+            elif system.startswith("Ты — Retrieval Agent"):
+                spec = {"type":"object","properties":{"queries":{"type":"array","items":{"type":"string","minLength":4,"maxLength":180},
+                        "minItems":1,"maxItems":2}}, "required":["queries"],"additionalProperties":False}
+            elif system.startswith("Ты — Ranking Agent"):
+                ranking_payload = json.loads(user)
+                candidate_ids = ranking_payload.get("candidate_ids", [])
+                spec = {"type":"object","properties":{"ordered_ids":{"type":"array",
+                        "items":{"type":"string","enum":candidate_ids},
+                        "minItems":ranking_payload.get("minimum_results", min(5, len(candidate_ids))),
+                        "maxItems":len(candidate_ids),"uniqueItems":True}},
+                        "required":["ordered_ids"],"additionalProperties":False}
             payload={"model":self.model,"stream":False,
                 "messages":[{"role":"system","content":system},{"role":"user","content":user}],
                 "format":spec,"options":{"temperature":0,"seed":42,"num_ctx":8192,"num_predict":2048}}

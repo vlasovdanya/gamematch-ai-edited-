@@ -30,6 +30,10 @@ class AgentState(TypedDict, total=False):
     direct_answer: dict
     native_search: bool
     used_plan: bool
+    planner_source: str
+    retrieval_source: str
+    retrieval_queries: list
+    ranking_source: str
     candidate_count: int
     need_description: bool
     exclude_shown: bool
@@ -125,8 +129,9 @@ class GameMatchAgent:
             plan = self._llm_plan(text, p)
             plan = normalize_plan_intent(plan, text, self.catalog.find_titles_in_text)
             intent = self._intent_from_plan(plan)
+        planner_source = "llm" if plan else "rules"
         if intent is not None:
-            return {"action": "answer", "direct_answer": intent, "trace": trace}
+            return {"action": "answer", "direct_answer": intent, "planner_source": planner_source, "trace": trace}
 
 
         found = extract_rules(text)
@@ -181,7 +186,8 @@ class GameMatchAgent:
         else:
             action, need_desc = "search", False
         return {
-            "native_search": bool(plan.get("_native_search")), "used_plan": bool(plan), "action": action, "need_description": need_desc,
+            "native_search": bool(plan.get("_native_search")), "used_plan": bool(plan),
+            "planner_source": planner_source, "action": action, "need_description": need_desc,
             "exclude_shown": wants_more(text) and bool(p.shown),
             "weak": not understood and not self.llm.available,
             "trace": trace,
@@ -366,7 +372,12 @@ class GameMatchAgent:
                 embedder=getattr(getattr(self.catalog,"embedder",None),"name",None), plan=bool(state.get("used_plan")),
                 model=getattr(self.llm,"model",self.settings.llm_model) if state.get("used_plan") or state.get("explain_source") in ("llm","mixed") else None,
                 candidates=state.get("candidate_count"), filtered=len(state.get("candidates",[])),
-                relaxed=state.get("relaxed",[]), hours=state.get("max_hours")),
+                relaxed=state.get("relaxed",[]), hours=state.get("max_hours"),
+                agents=dict(planner=state.get("planner_source", "rules"),
+                    retrieval=state.get("retrieval_source", "not_run"),
+                    ranking=state.get("ranking_source", "not_run"),
+                    quality=state.get("explain_source", "not_run")),
+                retrieval_queries=state.get("retrieval_queries", [])),
             trace=state.get("trace", []),
             latency_ms=int((time.perf_counter() - t0) * 1000),
             explain_source=state.get("explain_source", "template"),
