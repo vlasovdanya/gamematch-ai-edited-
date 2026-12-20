@@ -49,7 +49,7 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python -m unittest discover -s tests -v
   pilot:
-    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref_name == 'gamematch-v6-stabilization') || ((github.head_ref == 'gamematch-v6-check' || github.head_ref == 'gamematch-v6-stabilization') && github.event.pull_request.head.repo.full_name == github.repository)
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref_name == 'gamematch-v6-stabilization') || ((github.head_ref == 'gamematch-v6-check' || github.head_ref == 'gamematch-v6-stabilization' || github.head_ref == 'fix/four-agent-llm-validation') && github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 360
     env:

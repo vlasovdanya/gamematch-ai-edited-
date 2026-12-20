@@ -21,10 +21,83 @@ os.environ["LANGSMITH_TRACING"] = "false"
 from gamematch.config import get_settings
 from gamematch.llm import OllamaLLM
 from gamematch.agent import GameMatchAgent
-from gamematch.planner import clean_plan
 from defense import check
 
 METRICS = ("faithfulness","response_relevancy","context_precision","context_recall")
+
+AGENT_ROLES = ("planner", "retrieval", "ranking", "quality")
+
+
+def classify_agent(system):
+    """Identify a specialist from its own system prompt, not from its JSON payload."""
+    if system.startswith("Ты — модуль понимания запросов"):
+        return "planner"
+    if system.startswith("Ты — Retrieval Agent"):
+        return "retrieval"
+    if system.startswith("Ты — Ranking Agent"):
+        return "ranking"
+    if "Quality Agent Ангелины" in system:
+        return "quality"
+    return "unknown"
+
+
+def valid_agent_response(agent, response):
+    if not isinstance(response, dict):
+        return False
+    if agent == "planner":
+        return response.get("intent") in {"search", "game_info", "compare", "chat"}
+    if agent == "retrieval":
+        queries = response.get("queries")
+        return (isinstance(queries, list) and bool(queries)
+                and all(isinstance(q, str) and 4 <= len(q.strip()) <= 180 for q in queries))
+    if agent == "ranking":
+        ids = response.get("ordered_ids")
+        return (isinstance(ids, list) and bool(ids)
+                and all(isinstance(value, str) and value for value in ids)
+                and len(ids) == len(set(ids)))
+    if agent == "quality":
+        explanations = response.get("explanations")
+        return (isinstance(explanations, dict) and bool(explanations)
+                and all(isinstance(value, str) and 10 <= len(value.strip()) <= 600
+                        for value in explanations.values()))
+    return False
+
+
+def validate_agent_calls(calls, agent_sources, expected_planner_calls=1):
+    """Require successful, schema-valid calls and LLM-backed outputs from all specialists."""
+    by_agent = {role: [] for role in AGENT_ROLES}
+    unclassified = []
+    for call in calls:
+        role = call.get("agent")
+        if role in by_agent:
+            by_agent[role].append(call)
+        else:
+            unclassified.append(call)
+
+    def valid_call(role, call):
+        meta = call.get("meta")
+        return (
+            isinstance(meta, dict)
+            and meta.get("done") is True
+            and not call.get("error")
+            and valid_agent_response(role, call.get("response"))
+        )
+
+    result = {}
+    for role in AGENT_ROLES:
+        role_calls = by_agent[role]
+        enough_calls = (
+            len(role_calls) == expected_planner_calls if role == "planner"
+            else bool(role_calls)
+        )
+        result[role] = (
+            enough_calls
+            and all(valid_call(role, call) for call in role_calls)
+            and agent_sources.get(role) == "llm"
+        )
+    result["unclassified_calls"] = not unclassified
+    return result
+
 AGENT = os.getenv("LOCAL_AGENT","qwen2.5:3b")
 JUDGE = os.getenv("LOCAL_JUDGE","qwen2.5:7b")
 EMBED = os.getenv("LOCAL_EMBED","bge-m3")
@@ -77,7 +150,8 @@ class Recorder:
         start=time.perf_counter()
         data=self.llm.json(system,user)
         request=json.loads(user)
-        self.calls.append(dict(kind="explain" if "games" in request else "plan",
+        role=classify_agent(system)
+        self.calls.append(dict(agent=role,kind=role,
              request=request,response=data,meta=dict(self.llm.last_meta),
              seconds=round(time.perf_counter()-start,3),error=self.llm.last_error))
         return data
@@ -86,18 +160,18 @@ class Recorder:
 def collect(agent,case,rec,db):
     rec.calls.clear()
     started=time.perf_counter()
-    for msg in case["query"].split(" // "):
+    messages=case["query"].split(" // ")
+    for msg in messages:
         reply=agent.chat(case["id"],msg)
-    plans=[c for c in rec.calls if c["kind"]=="plan"]
-    expl=[c for c in rec.calls if c["kind"]=="explain"]
-    valid=bool(plans and expl and len(plans)==len(case["query"].split(" // "))
-               and all(c["meta"].get("done") and c["response"] for c in rec.calls)
-               and all(clean_plan(c["response"],agent.catalog.all_tags).get("intent")=="search" for c in plans)
-               and reply.explain_source=="llm" and len({g["id"] for g in reply.results})==5)
+    agent_status=validate_agent_calls(
+        rec.calls, reply.diagnostics.get("agents", {}), expected_planner_calls=len(messages)
+    )
+    valid=all(agent_status.values()) and len({g["id"] for g in reply.results})==5
     contexts=[]
-    if expl:
-        last_plan=max((i for i,c in enumerate(rec.calls) if c["kind"]=="plan"),default=-1)
-        full_request=next((c for c in rec.calls[last_plan+1:] if c["kind"]=="explain"),None)
+    quality_calls=[c for c in rec.calls if c["agent"]=="quality"]
+    if quality_calls:
+        last_planner=max((i for i,c in enumerate(rec.calls) if c["agent"]=="planner"),default=-1)
+        full_request=next((c for c in rec.calls[last_planner+1:] if c["agent"]=="quality"),None)
         for record in full_request["request"]["games"] if full_request else []:
             game=agent.catalog.by_id[record["id"]]
             contexts.append(json.dumps(dict(record,year=game.year,platforms=game.platforms,
@@ -106,7 +180,8 @@ def collect(agent,case,rec,db):
     hits=sum(all(check(db[gid],cond) for cond in case["criteria"].split(";")) for gid in set(ids))
     return dict(id=case["id"],user_input=case["query"].replace(" // ","\n"),reference=reference(case),
         response=reply.reply,retrieved_contexts=contexts,ids=ids,precision_at_5=hits/5,
-        diagnostics=reply.diagnostics,trace=reply.trace,all_llm=valid,explanation_source=reply.explain_source,calls=list(rec.calls),
+        diagnostics=reply.diagnostics,trace=reply.trace,all_llm=valid,agent_status=agent_status,
+        explanation_source=reply.explain_source,calls=list(rec.calls),
         agent_seconds=round(time.perf_counter()-started,3),scores={},errors={})
 
 
@@ -117,6 +192,8 @@ def summarize(rows,expected):
         input_tokens=sum(c["meta"].get("prompt_eval_count") or 0 for r in rows for c in r.get("calls",[])),
         output_tokens=sum(c["meta"].get("eval_count") or 0 for r in rows for c in r.get("calls",[])),
         calls=sum(len(r.get("calls",[])) for r in rows),
+        agent_calls={role:sum(c.get("agent")==role for r in rows for c in r.get("calls",[])) for role in AGENT_ROLES},
+        agent_scenarios={role:sum(bool(r.get("agent_status",{}).get(role)) for r in rows) for role in AGENT_ROLES},
         agent_p95_seconds=sorted(r["agent_seconds"] for r in rows)[math.ceil(len(rows)*.95)-1] if rows and all("agent_seconds" in r for r in rows) else None,
         scored=len(completed),ragas_complete=complete,
         precision_at_5=mean(r["precision_at_5"] for r in rows) if len(rows)==expected else None,
@@ -135,10 +212,13 @@ def save(path,report):
            f"Версия RAGAS — {cfg['ragas']}",f"Обработано запросов — {totals['attempted']} из {totals['expected']}",
            f"Полностью модельные ответы — {totals['full_llm']}",
            f"Вычислены все четыре метрики — {totals['scored']} из {totals['expected']}"]
-    lines.extend([f"Вызовов агента к модели — {totals['calls']}",
-        f"Входные и выходные токены агента по счётчикам Ollama — {totals['input_tokens']} / {totals['output_tokens']}",
+    lines.extend([f"Вызовов к модели — {totals['calls']}",
+        f"Входные и выходные токены по счётчикам Ollama — {totals['input_tokens']} / {totals['output_tokens']}",
         f"P95 полного диалога без судьи — {totals['agent_p95_seconds']} с",
         "Локальный запуск без тарифа API. Затраты на оборудование не измерялись."])
+    labels={"planner":"Planner","retrieval":"Retrieval","ranking":"Ranking","quality":"Quality"}
+    for role,label in labels.items():
+        lines.append(f"{label}: {totals['agent_calls'][role]} вызовов; успешных сценариев — {totals['agent_scenarios'][role]} из {totals['attempted']}")
     if totals['precision_at_5'] is not None:
         lines.append(f"Precision@5 по каталогу — {totals['precision_at_5']:.1%}")
     if totals['ragas_complete']:
@@ -192,7 +272,7 @@ async def main():
     config=dict(n=args.limit,models=digests,server=version,agent=AGENT,
          judge=None if args.agent_only else JUDGE,embeddings=None if args.agent_only else EMBED,
          ragas=None if args.agent_only else pkg_version("ragas"),
-         hashes={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in (SOURCE,CASES,DB,Path(__file__),*sorted((ROOT/"gamematch").glob("*.py")))})
+         hashes={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in (SOURCE,CASES,DB,Path(__file__),*sorted((ROOT/"gamematch").rglob("*.py")))})
     path=args.out
     print("Отчёт",path,flush=True)
     path.parent.mkdir(parents=True,exist_ok=True)
@@ -216,9 +296,10 @@ async def main():
         print(row["id"],row["explanation_source"],row["all_llm"],flush=True)
         print("Проверка",row["diagnostics"],"игры",row["ids"],"Precision@5",row["precision_at_5"],flush=True)
         for call in row["calls"]:
-            print(call["kind"],call["meta"],(call["response"] or {}).get("intent"),call["error"],flush=True)
-        if i==0 and not row["all_llm"] and (args.agent_only or args.limit>1 or not row["retrieved_contexts"] or row["explanation_source"]!="mixed"):
-            sys.exit("Пилот не пройден. Проверьте протокол вызовов в "+str(path))
+            print(call["agent"],call["meta"],list((call["response"] or {}).keys()),call["error"],flush=True)
+        if not row["all_llm"]:
+            failed=[role for role,ok in row["agent_status"].items() if not ok]
+            sys.exit("Пилот не пройден. Нет подтверждённого ответа от: "+", ".join(failed)+". Протокол: "+str(path))
     if not args.agent_only:
         for row in report["rows"]:
             if not row["retrieved_contexts"] or not row["response"]:
