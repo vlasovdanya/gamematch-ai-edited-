@@ -27,6 +27,16 @@ class ChatApiTests(unittest.TestCase):
         self.assertEqual(caught.exception.detail, "Внутренняя ошибка сервера")
         self.assertNotIn("secret internal detail", caught.exception.detail)
 
+    def test_search_rejects_non_finite_duration(self):
+        for value in (float("nan"), float("inf"), float("-inf")):
+            with self.subTest(value=value):
+                with self.assertRaises(ValueError):
+                    api.SearchIn(query="cozy puzzle", max_hours=value)
+
+    def test_search_accepts_finite_positive_duration(self):
+        request = api.SearchIn(query="cozy puzzle", max_hours=12.5)
+        self.assertEqual(request.max_hours, 12.5)
+
     def test_chat_input_limits_are_enforced(self):
         with self.assertRaises(ValueError):
             api.ChatIn(message="", session_id="test")
