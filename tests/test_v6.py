@@ -122,3 +122,56 @@ class IntentNormalizationTests(unittest.TestCase):
         )
         self.assertEqual(result["intent"], "search")
         self.assertIsNone(result["reply"])
+
+
+class PlannerTagFilteringTests(unittest.TestCase):
+    def test_irrelevant_model_tags_are_removed(self):
+        from gamematch.planner import filter_plan_tags
+
+        tags = {
+            "horror": "Horror",
+            "co-op": "Co-op",
+            "open world": "Open World",
+            "puzzle": "Puzzle",
+        }
+        plan = {"include_tags": ["Horror", "Co-op", "Open World", "Puzzle"]}
+        result = filter_plan_tags(plan, "Хочу уютную головоломку", tags)
+        self.assertEqual(result["include_tags"], ["Puzzle"])
+
+    def test_relevant_tag_survives_query_expansion(self):
+        from gamematch.planner import filter_plan_tags
+
+        tags = {"co-op": "Co-op", "horror": "Horror"}
+        result = filter_plan_tags(
+            {"include_tags": ["Co-op", "Horror"]},
+            "Ищу игру для двоих с друзьями",
+            tags,
+        )
+        self.assertEqual(result["include_tags"], ["Co-op"])
+
+
+class RussianExplanationTests(unittest.TestCase):
+    def test_explanation_template_uses_russian_labels_only(self):
+        from types import SimpleNamespace
+        from gamematch.explain import template_explanation
+
+        game = SimpleNamespace(
+            tags=("Open World", "Story Rich"),
+            genres=("RPG", "Adventure"),
+            description="An English description that should not leak.",
+            hours=12,
+            difficulty="easy",
+        )
+        result = template_explanation(game, "open world story rich", [])
+        self.assertIn("открытый мир", result)
+        self.assertIn("насыщенный сюжет", result)
+        self.assertIn("ролевая игра", result)
+        self.assertNotRegex(result, r"[A-Za-z]")
+
+    def test_explanation_guard_rejects_latin_tag_names(self):
+        from types import SimpleNamespace
+        from gamematch.explain import guard
+
+        game = SimpleNamespace(id="one", to_dict=lambda: {"id": "one", "description": "описание"})
+        self.assertFalse(guard("Подходит по тегу Open World для вас.", game, "", {}, set()))
+        self.assertTrue(guard("Подходит по сочетанию игровых особенностей.", game, "", {}, set()))
