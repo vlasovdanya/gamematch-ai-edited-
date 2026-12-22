@@ -4,6 +4,8 @@ from pathlib import Path
 from gamematch.agent import GameMatchAgent
 from gamematch.config import get_settings
 from gamematch.profile import extract_rules
+from gamematch.planner import normalize_plan_intent
+from types import SimpleNamespace
 
 class DemoTests(unittest.TestCase):
     @classmethod
@@ -47,3 +49,31 @@ class NativeToolsTests(unittest.TestCase):
             self.assertEqual(req.call_args.args[1]["tools"][0]["function"]["name"],"search_games")
             fn["name"]="unknown"
             self.assertIsNone(model.json(PLAN_SYSTEM,"{}"))
+
+
+class IntentNormalizationTests(unittest.TestCase):
+    def setUp(self):
+        self.hades = SimpleNamespace(id="hades", title="Hades")
+        self.celeste = SimpleNamespace(id="celeste", title="Celeste")
+
+    def finder(self, text):
+        titles = {"hades": self.hades, "celeste": self.celeste}
+        return [game for title, game in titles.items() if title in text.lower()]
+
+    def test_preference_query_cannot_be_game_info(self):
+        plan = {"intent": "game_info", "games": []}
+        result = normalize_plan_intent(plan, "Хочу стратегию с интересным сюжетом", self.finder)
+        self.assertEqual(result["intent"], "search")
+        self.assertEqual(result["games"], [])
+
+    def test_explicit_game_info_is_preserved(self):
+        plan = {"intent": "game_info", "games": ["Hades"]}
+        result = normalize_plan_intent(plan, "Расскажи про Hades", self.finder)
+        self.assertEqual(result["intent"], "game_info")
+
+    def test_compare_requires_two_explicit_titles(self):
+        plan = {"intent": "compare", "games": ["Hades"]}
+        result = normalize_plan_intent(plan, "Сравни Hades и Celeste", self.finder)
+        self.assertEqual(result["intent"], "compare")
+        result = normalize_plan_intent(plan, "Сравни игры с красивым сюжетом", self.finder)
+        self.assertEqual(result["intent"], "search")
