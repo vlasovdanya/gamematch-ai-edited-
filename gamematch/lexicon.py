@@ -22,7 +22,7 @@ _CONCEPTS: list[tuple[str, str]] = [
     (r"градостро|city.?build|менеджмент|management|tycoon|экономическ|империю|строить город", "градостроительный city builder management"),
     (r"выжива|survival|крафт|craft", "выживание survival крафт crafting"),
     (r"открыт\w* мир|open.?world|песочниц|sandbox|свобода действий", "открытый мир open world песочница sandbox"),
-    (r"гонк|гоночн|racing|автомобил|машинк", "гонки racing"),
+    (r"гонк|гонок|гоночн|racing|автомобил|машинк", "гонки racing"),
     (r"футбол|баскетбол|хоккей|спортивн|\bспорт\b|sports|football|soccer", "спорт sports"),
     (r"файтинг|драк|fighting|мордобой", "файтинг fighting"),
     (r"карточн|колод|deck|card game|ccg", "карточная колода card game deckbuilding"),
@@ -36,7 +36,7 @@ _CONCEPTS: list[tuple[str, str]] = [
     (r"ритм|rhythm|музыкальн\w* игр", "ритм rhythm музыка"),
 
     (r"уютн|расслаб|спокойн|cozy|relax|wholesome|медитатив|chill|без стресс", "уютная расслабляющая cozy relaxing"),
-    (r"сложн|хардкор|трудн|difficult|hardcore|challeng|испытан", "сложная difficult"),
+    (r"(?<!не)сложн|хардкор|трудн|difficult|hardcore|challeng|испытан", "сложная difficult"),
     (r"сюжет|истори|story|нарратив|narrative|повествован", "сюжет история story rich"),
     (r"эмоциональ|трогательн|грустн|слезу|emotional|touching", "эмоциональная emotional история"),
     (r"атмосфер|atmospher|погруж|immersive", "атмосферная atmospheric"),

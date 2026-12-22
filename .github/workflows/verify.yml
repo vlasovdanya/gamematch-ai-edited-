@@ -2,6 +2,8 @@ name: GameMatch checks
 on:
   push:
     branches: [main, gamematch-v6-check]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,12 +22,7 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install numpy
-      - run: python -m unittest discover
-      - run: |
-          mkdir -p results
-          python evaluation/defense.py --cases evaluation/unseen.tsv --out results/control.json
-          python evaluation/defense.py --out results/dev.json
-          python -c "import json; assert json.load(open('results/control.json'))['total']['p5'] >= 0.85"
+      - run: python -u evaluation/verify.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:

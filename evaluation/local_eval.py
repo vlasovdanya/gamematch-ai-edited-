@@ -132,6 +132,10 @@ def save(path,report):
            f"Версия RAGAS — {cfg['ragas']}",f"Обработано запросов — {totals['attempted']} из {totals['expected']}",
            f"Полностью модельные ответы — {totals['full_llm']}",
            f"Вычислены все четыре метрики — {totals['scored']} из {totals['expected']}"]
+    lines.extend([f"Вызовов агента к модели — {totals['calls']}",
+        f"Входные и выходные токены агента по счётчикам Ollama — {totals['input_tokens']} / {totals['output_tokens']}",
+        f"P95 полного диалога без судьи — {totals['agent_p95_seconds']} с",
+        "Локальный запуск без тарифа API. Затраты на оборудование не измерялись."])
     if totals['precision_at_5'] is not None:
         lines.append(f"Precision@5 по каталогу — {totals['precision_at_5']:.1%}")
     if totals['ragas_complete']:
@@ -187,6 +191,7 @@ async def main():
          ragas=None if args.agent_only else pkg_version("ragas"),
          hashes={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in (SOURCE,CASES,DB,Path(__file__),*sorted((ROOT/"gamematch").glob("*.py")))})
     path=args.out
+    print("Отчёт",path,flush=True)
     path.parent.mkdir(parents=True,exist_ok=True)
     report=json.loads(path.read_text(encoding="utf-8")) if path.exists() else dict(config=config,rows=[])
     if report["config"]!=config:

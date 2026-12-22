@@ -95,7 +95,14 @@
   .typing i { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); animation: bounce 1.2s infinite ease-in-out; }
   .typing i:nth-child(2) { animation-delay: .15s; } .typing i:nth-child(3) { animation-delay: .3s; }
   @keyframes bounce { 0%, 60%, 100% { transform: translateY(0); opacity: .4; } 30% { transform: translateY(-5px); opacity: 1; } }
-  .tools { display: flex; gap: 4px; margin-top: 8px; }
+  .audit {margin:12px 0;padding:12px 16px;border:1px solid var(--border);background:var(--accent-soft);border-radius:14px;font-size:14px}
+  .audit summary {cursor:pointer;font-weight:600}
+  .audit dl {display:grid;grid-template-columns: minmax(90px,1fr) 2fr;gap:8px;line-height:1.45}
+  .audit dt {color:var(--muted)}
+  .audit dd {margin:0;overflow-wrap:anywhere}
+  .survey {display:flex;flex-wrap:wrap;align-items:center;gap:5px;font-size:13px}
+  .tools .survey button {border:1px solid currentColor;min-width:32px;min-height:32px}
+  .tools { display: flex; flex-wrap:wrap; align-items:center; gap: 4px; margin-top: 8px; }
   .tools button { border: 0; background: transparent; color: var(--muted); padding: 4px 8px; border-radius: 8px; font-size: 13px; }
   .tools button:hover { background: var(--accent-soft); color: var(--text); }
   .tools button.on { color: var(--accent); }
@@ -319,6 +326,29 @@
     if (m.trace && m.trace.indexOf('explain') !== -1) return ['Ещё варианты', 'Подешевле', 'Посложнее', 'Попроще', 'Покороче'];
     return m.results.length === 1 ? ['Похожие на ' + m.results[0].title] : [];
   }
+  function auditHTML(m) {
+    var d=m.diagnostics,p=m.profile||{};
+    if(!d || d.candidates==null) return '';
+    var fields=[], labels={easy:'лёгкая',medium:'средняя',hard:'высокая',free:'бесплатно',low:'низкий бюджет',mid:'средний бюджет',high:'любой бюджет'};
+    var tags=[p.platform,labels[p.difficulty],labels[p.budget],d.hours?'до '+d.hours+' ч':null,p.coop===true?'кооператив':p.coop===false?'одиночная игра':null].filter(Boolean);
+    function row(name,value){fields.push('<dt>'+esc(name)+'</dt><dd>'+esc(value)+'</dd>');}
+    row('Движок',d.engine+' · '+d.index+' · '+d.embedder);
+    row('Разбор запроса',d.plan?'План модели':'Правила');
+    if(d.model) row('Модель',d.model);
+    if(tags.length) row('Условия',tags.join(' · '));
+    if(p.refs && p.refs.length) row('Ориентиры',p.refs.join(', '));
+    if(p.exclude && p.exclude.length) row('Исключения',p.exclude.join(', '));
+    row('Отбор','Кандидатов после исключений — '+d.candidates+', после фильтров — '+d.filtered+', в ответе — '+m.results.length);
+    if(d.relaxed && d.relaxed.length) row('Ослаблены условия',d.relaxed.join(', '));
+    row('Объяснения',({llm:'Языковая модель',mixed:'Модель и шаблоны',template:'Шаблоны',none:'Нет результатов'})[m.source]||'Нет данных');
+    return '<details class="audit"><summary>Как агент подобрал игры</summary><dl>'+fields.join('')+'</dl></details>';
+  }
+  function surveyHTML(m){
+    if(m.rating) return '<span>Ваша оценка — '+esc(m.rating)+' из 5</span>';
+    return '<span class="survey">Насколько вы довольны подбором? '+[1,2,3,4,5].map(function(n){
+      return '<button type="button" aria-label="Оценка '+n+' из 5" data-act="rate" value="'+n+'">'+n+'</button>';
+    }).join('')+'<span role="status"></span></span>';
+  }
   function botHTML(m, idx, isLast) {
     var results = m.results || [], isSearch = m.trace && m.trace.indexOf('explain') !== -1, body;
     if (results.length && isSearch) {
@@ -331,9 +361,9 @@
     var note = (isSearch ? m._notes.filter(function (x) { return !/^Можно уточнить/.test(x); }) : []).map(function (n) { return '<div class="note">' + esc(n) + '</div>'; }).join('');
     var q = isLast ? quickReplies(m).map(function (t) { return '<button type="button" data-q="' + esc(t) + '">' + esc(t) + '</button>'; }).join('') : '';
     var tools = '<div class="tools"><button type="button" data-act="copy" title="Скопировать">⧉ Копировать</button>' +
-      '<button type="button" data-act="up" title="Полезно">👍</button><button type="button" data-act="down" title="Не то">👎</button></div>';
+      (isSearch && results.length ? surveyHTML(m) : '')+'</div>';
     return '<div class="msg bot" data-i="' + idx + '"><div class="avatar">G+</div><div class="content">' + body + note +
-      (isSearch && m.ms!=null ? '<div class="runinfo"><b>Найдено игр · '+results.length+'</b><span>Подбор · '+esc(m.ms)+' мс</span><span>Объяснение · '+(m.source==='llm'?'LLM':m.source==='mixed'?'смешанное':'по данным каталога')+'</span></div>':'') + cards +
+      (isSearch && m.ms!=null ? '<div class="runinfo"><b>Найдено игр · '+results.length+'</b><span>Подбор · '+esc(m.ms)+' мс</span><span>Объяснение · '+(m.source==='llm'?'LLM':m.source==='mixed'?'смешанное':'по данным каталога')+'</span></div>':'') + auditHTML(m) + cards +
       (q ? '<div class="quick">' + q + '</div>' : '') + tools + '</div></div>';
   }
   function userHTML(m) { return '<div class="msg user"><div class="bubble">' + esc(m.text) + '</div></div>'; }
@@ -399,7 +429,7 @@
     if (chat.pendingPlatform) { body.platform = chat.platform; chat.pendingPlatform = false; }
     fetch('/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
       .then(function (r) { if (!r.ok) { return r.json().catch(function () { return {}; }).then(function (j) { throw new Error(j.detail || ('HTTP ' + r.status)); }); } return r.json(); })
-      .then(function (d) { chat.messages.push({ role: 'bot', text: d.reply, results: d.results || [], trace: d.trace || [], ms:d.latency_ms, source:d.explain_source }); })
+      .then(function (d) { chat.messages.push({ role: 'bot', text: d.reply, results: d.results || [], trace: d.trace || [], ms:d.latency_ms, source:d.explain_source, profile:d.profile, diagnostics:d.diagnostics }); })
       .catch(function (e) { chat.messages.push({ role: 'bot', text: 'Не получилось получить ответ: ' + e.message + '\n\nПроверьте, что сервер запущен (в терминале должны быть сообщения), и попробуйте ещё раз. Подробности ошибки — в окне терминала.', results: [], trace: [], error: text }); })
       .then(function () { save(); if (current === chat) { renderThread(); renderHistory(); scrollBottom(); } setBusy(false); input.focus(); });
   }
@@ -443,8 +473,14 @@
       (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function () { act.textContent = '✓ Скопировано'; }).catch(function () { act.textContent = 'Не удалось'; });
       setTimeout(function () { act.textContent = '⧉ Копировать'; }, 1600);
     } else {
-      var up = kind === 'up'; act.classList.add('on');
-      fetch('/feedback', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ session_id: current.sid, rating: up ? 5 : 1, comment: up ? 'thumbs up' : 'thumbs down' }) }).catch(function () {});
+      if(kind!=='rate'||m.rating||m.saving) return;
+      var score=Number(act.value), survey=act.closest('.survey');
+      Object.defineProperty(m,'saving',{value:true,configurable:true,enumerable:false});
+      fetch('/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session_id:current.sid,rating:score,comment:'csat-v6'})})
+        .then(function(r){if(!r.ok) throw Error();m.rating=score;survey.textContent='Спасибо! Оценка — '+score+' из 5';})
+        .catch(function(){survey.querySelector('[role=status]').textContent='Не удалось сохранить. Попробуйте ещё раз.';})
+        .finally(function(){delete m.saving;save();});
+
     }
   });
 
