@@ -117,8 +117,9 @@ def normalize_plan_intent(plan: dict[str, Any], text: str, find_titles) -> dict[
 def filter_plan_tags(plan: dict[str, Any], context: str, all_tags: dict[str, str]) -> dict[str, Any]:
     """Keep model-selected tags only when the conversation contains a matching concept."""
     out = dict(plan)
-    expanded = expand_query(context).lower().replace("-", " ").replace("_", " ")
-    words = set(re.findall(r"[a-zа-яё0-9]+", expanded))
+    expanded = expand_query(context).lower().replace("_", " ")
+    normalized_expanded = re.sub(r"[^a-zа-яё0-9]+", " ", expanded).strip()
+    words = set(re.findall(r"[a-zа-яё0-9]+", normalized_expanded))
     for key in ("include_tags", "exclude_tags"):
         values = out.get(key)
         if not isinstance(values, list):
@@ -132,7 +133,8 @@ def filter_plan_tags(plan: dict[str, Any], context: str, all_tags: dict[str, str
                 continue
             tag_words = set(re.findall(r"[a-zа-яё0-9]+", canonical.lower().replace("-", " ")))
             meaningful = {word for word in tag_words if len(word) >= 3}
-            if meaningful and meaningful.intersection(words):
+            normalized_tag = re.sub(r"[^a-zа-яё0-9]+", " ", canonical.lower()).strip()
+            if normalized_tag and (normalized_tag in normalized_expanded or (meaningful and meaningful.intersection(words))):
                 kept.append(canonical)
         out[key] = list(dict.fromkeys(kept))[:10]
     return out
