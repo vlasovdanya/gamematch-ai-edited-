@@ -63,6 +63,35 @@ def rule_intent(text: str, find_title) -> dict[str, Any] | None:
     return None
 
 
+
+def normalize_plan_intent(plan: dict[str, Any], text: str, find_titles) -> dict[str, Any]:
+    """Prevent preference queries from being misrouted to game-info/compare."""
+    out = dict(plan)
+    kind = out.get("intent")
+    if kind not in {"game_info", "compare"}:
+        return out
+
+    titles = find_titles(text) or []
+    unique_titles = {getattr(game, "id", str(game)) for game in titles}
+    explicit_info = bool(re.search(
+        r"(?:расскажи|опиши|что\\s+(?:за\\s+игра|такое)|инфо|информация|подробнее|о\\s+чём|про\\s+что|tell\\s+me\\s+about|what\\s+is)\\b",
+        text, re.I
+    ))
+    explicit_compare = bool(re.search(
+        r"(?:сравни|сравнить|compare|\\bvs\\.?\\b|versus)", text, re.I
+    ))
+
+    valid = (
+        kind == "game_info" and explicit_info and len(unique_titles) == 1
+    ) or (
+        kind == "compare" and explicit_compare and len(unique_titles) >= 2
+    )
+    if not valid:
+        out["intent"] = "search"
+        out["games"] = []
+        out["reply"] = None
+    return out
+
 def clean_plan(data: dict | None, all_tags: dict[str, str]) -> dict[str, Any]:
 
     if not isinstance(data, dict):
