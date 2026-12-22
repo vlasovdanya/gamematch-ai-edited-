@@ -160,6 +160,30 @@ class PlannerTagFilteringTests(unittest.TestCase):
         )
         self.assertEqual(result["include_tags"], ["Open World", "Story Rich"])
 
+    def test_negated_preference_is_preserved_as_exclude_tag(self):
+        from gamematch.planner import filter_plan_tags
+
+        tags = {"horror": "Horror", "puzzle": "Puzzle"}
+        result = filter_plan_tags(
+            {"include_tags": ["Horror", "Puzzle"], "exclude_tags": ["Horror", "Puzzle"]},
+            "Хочу головоломку, но без хорроров",
+            tags,
+        )
+        self.assertEqual(result["include_tags"], ["Puzzle"])
+        self.assertEqual(result["exclude_tags"], ["Horror"])
+
+    def test_negated_preference_does_not_become_include_tag(self):
+        from gamematch.planner import filter_plan_tags
+
+        tags = {"horror": "Horror"}
+        result = filter_plan_tags(
+            {"include_tags": ["Horror"], "exclude_tags": ["Horror"]},
+            "Не хочу хоррор",
+            tags,
+        )
+        self.assertEqual(result["include_tags"], [])
+        self.assertEqual(result["exclude_tags"], ["Horror"])
+
 
 class RussianExplanationTests(unittest.TestCase):
     def test_explanation_template_uses_russian_labels_only(self):
