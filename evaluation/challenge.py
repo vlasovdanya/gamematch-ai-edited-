@@ -4,7 +4,6 @@ import os
 import subprocess
 import sys
 from pathlib import Path
-from statistics import mean
 
 ROOT=Path(__file__).resolve().parents[1]
 os.chdir(ROOT)
@@ -30,3 +29,8 @@ for name,group in report["groups"].items():
     assert len(rows)==15
     print("CHALLENGE_GROUP",name,group["hits"],sum(min(5,r["available"]) for r in rows),sum(r["hits"]>0 for r in rows))
 print("CHALLENGE_ROWS",json.dumps([[r["hits"],r["available"]] for r in report["rows"]]))
+
+saved=json.loads((ROOT/"evaluation/challenge_summary.json").read_text(encoding="utf-8"))["rows"]
+fresh=[{key:r[key] for key in ("group","query","criteria","hits","available")} for r in report["rows"]]
+if fresh!=saved:
+    sys.exit("Результаты отличаются от опубликованной проверки. Сравните результаты перед обновлением отчёта.")
