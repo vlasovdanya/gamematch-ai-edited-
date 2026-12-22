@@ -7,6 +7,15 @@ from gamematch import api
 
 
 class ChatApiTests(unittest.TestCase):
+    def test_health_does_not_expose_startup_exception(self):
+        with patch.object(api, "is_ready", return_value=False), patch.object(
+            api, "_state", {"ready": False, "error": "secret database path"}
+        ):
+            result = api.health()
+        self.assertEqual(result["status"], "error")
+        self.assertNotIn("error", result)
+        self.assertNotIn("secret database path", str(result))
+
     def test_chat_returns_agent_reply(self):
         class FakeAgent:
             def chat(self, session_id, message, platform):
