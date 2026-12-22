@@ -3,6 +3,8 @@ from __future__ import annotations
 import re
 from typing import Any
 
+from .lexicon import expand_query
+
 PLAN_SYSTEM = (
     "Ты — модуль понимания запросов поисковой системы по видеоиграм (все платформы). Пользователь пишет свободно, "
     "на любом языке, иногда расплывчато или с юмором. Верни ТОЛЬКО JSON с ключами:\n"
@@ -110,6 +112,31 @@ def normalize_plan_intent(plan: dict[str, Any], text: str, find_titles) -> dict[
         # Trust titles actually found in the user's message, not model-invented names.
         out["games"] = [game.title for game in titles[:3 if valid_compare else 1]]
     return out
+
+
+def filter_plan_tags(plan: dict[str, Any], context: str, all_tags: dict[str, str]) -> dict[str, Any]:
+    """Keep model-selected tags only when the conversation contains a matching concept."""
+    out = dict(plan)
+    expanded = expand_query(context).lower().replace("-", " ").replace("_", " ")
+    words = set(re.findall(r"[a-zа-яё0-9]+", expanded))
+    for key in ("include_tags", "exclude_tags"):
+        values = out.get(key)
+        if not isinstance(values, list):
+            continue
+        kept = []
+        for value in values:
+            if not isinstance(value, str):
+                continue
+            canonical = all_tags.get(value.strip().lower())
+            if not canonical:
+                continue
+            tag_words = set(re.findall(r"[a-zа-яё0-9]+", canonical.lower().replace("-", " ")))
+            meaningful = {word for word in tag_words if len(word) >= 3}
+            if meaningful and meaningful.intersection(words):
+                kept.append(canonical)
+        out[key] = list(dict.fromkeys(kept))[:10]
+    return out
+
 
 def clean_plan(data: dict | None, all_tags: dict[str, str]) -> dict[str, Any]:
 
