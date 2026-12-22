@@ -1,0 +1,38 @@
+import unittest
+from unittest.mock import patch
+
+from fastapi import HTTPException
+
+from gamematch import api
+
+
+class ChatApiTests(unittest.TestCase):
+    def test_chat_returns_agent_reply(self):
+        class FakeAgent:
+            def chat(self, session_id, message, platform):
+                return type("Reply", (), {"to_dict": lambda self: {"reply": "Готово", "results": []}})()
+
+        with patch.object(api, "get_agent", return_value=FakeAgent()):
+            result = api.chat(api.ChatIn(session_id="test", message="Подбери игру"))
+
+        self.assertEqual(result["reply"], "Готово")
+        self.assertEqual(result["results"], [])
+
+    def test_chat_does_not_expose_internal_exception(self):
+        with patch.object(api, "get_agent", side_effect=RuntimeError("secret internal detail")):
+            with self.assertRaises(HTTPException) as caught:
+                api.chat(api.ChatIn(session_id="test", message="Подбери игру"))
+
+        self.assertEqual(caught.exception.status_code, 500)
+        self.assertEqual(caught.exception.detail, "Внутренняя ошибка сервера")
+        self.assertNotIn("secret internal detail", caught.exception.detail)
+
+    def test_chat_input_limits_are_enforced(self):
+        with self.assertRaises(ValueError):
+            api.ChatIn(message="", session_id="test")
+        with self.assertRaises(ValueError):
+            api.ChatIn(message="x" * 2001, session_id="test")
+
+
+if __name__ == "__main__":
+    unittest.main()
