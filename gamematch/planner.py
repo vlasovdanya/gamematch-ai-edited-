@@ -121,6 +121,7 @@ def filter_plan_tags(plan: dict[str, Any], context: str, all_tags: dict[str, str
     normalized_expanded = re.sub(r"[^a-zа-яё0-9]+", " ", expanded).strip()
     negative_expanded = " ".join(negated_words(context)).lower()
     normalized_negative = re.sub(r"[^a-zа-яё0-9]+", " ", negative_expanded).strip()
+    negative_words = set(re.findall(r"[a-zа-яё0-9]+", normalized_negative))
     for key, source in (("include_tags", normalized_expanded), ("exclude_tags", normalized_negative)):
         source_words = set(re.findall(r"[a-zа-яё0-9]+", source))
         values = out.get(key)
@@ -135,6 +136,9 @@ def filter_plan_tags(plan: dict[str, Any], context: str, all_tags: dict[str, str
                 continue
             tag_words = set(re.findall(r"[a-zа-яё0-9]+", canonical.lower().replace("-", " ")))
             meaningful = {word for word in tag_words if len(word) >= 3}
+            # A negated preference must never survive as a positive include tag.
+            if key == "include_tags" and meaningful.intersection(negative_words):
+                continue
             normalized_tag = re.sub(r"[^a-zа-яё0-9]+", " ", canonical.lower()).strip()
             if normalized_tag and (normalized_tag in source or (meaningful and meaningful.intersection(source_words))):
                 kept.append(canonical)
