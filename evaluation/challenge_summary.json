@@ -1,0 +1,754 @@
+{
+  "version": "6",
+  "mode": "offline",
+  "engine": "builtin",
+  "embedding": "local-tfidf",
+  "index": "numpy",
+  "source": "https://github.com/vlasovdanya/gamematch-ai-edited-/actions/runs/51124325831/job/157877942759",
+  "replication": "https://github.com/vlasovdanya/gamematch-ai-edited-/actions/runs/51124923033/job/157880043858",
+  "units": "last turn, 5 positions per scenario",
+  "n": 105,
+  "hits": 467,
+  "p5": 0.8895238095238095,
+  "hit5": 0.9523809523809523,
+  "ceiling": 0.9123809523809524,
+  "p95_ms": 123.6,
+  "replication_p95_ms": 95.6,
+  "rows": [
+    {
+      "group": "Сочетания",
+      "query": "Люблю головоломки, особенно ценю космос. Что выбрать?",
+      "criteria": "puzzle|головоломка|головоломки;space|космос",
+      "hits": 5,
+      "available": 62
+    },
+    {
+      "group": "Диалог",
+      "query": "Посоветуй головоломки // Играем с другом // Нужна версия для ПК",
+      "criteria": "puzzle|головоломка|головоломки;coop;PC",
+      "hits": 5,
+      "available": 153
+    },
+    {
+      "group": "Время",
+      "query": "На компьютере интересуют головоломки, до 5 часов",
+      "criteria": "puzzle|головоломка|головоломки;PC;h5",
+      "hits": 4,
+      "available": 4
+    },
+    {
+      "group": "Платформы",
+      "query": "Подбери для Xbox игры по моему вкусу, мне нравятся головоломки",
+      "criteria": "puzzle|головоломка|головоломки;Xbox",
+      "hits": 5,
+      "available": 7
+    },
+    {
+      "group": "Бюджет",
+      "query": "Без покупки на ПК — только бесплатные игры. Интересуют головоломки",
+      "criteria": "puzzle|головоломка|головоломки;PC;free",
+      "hits": 5,
+      "available": 173
+    },
+    {
+      "group": "Новичок",
+      "query": "Только начинаю играть. Нужны лёгкие игры на ПК, люблю головоломки",
+      "criteria": "puzzle|головоломка|головоломки;PC;easy",
+      "hits": 5,
+      "available": 537
+    },
+    {
+      "group": "Исключения",
+      "query": "Для ПК подбери головоломки, но без хоррора",
+      "criteria": "puzzle|головоломка|головоломки;PC;!horror|хоррор|ужасы",
+      "hits": 5,
+      "available": 706
+    },
+    {
+      "group": "Сочетания",
+      "query": "Люблю платформеры, особенно ценю пиксельную графику. Что выбрать?",
+      "criteria": "platformer|2d platformer|3d platformer|платформер;pixel graphics|пиксель-арт",
+      "hits": 5,
+      "available": 223
+    },
+    {
+      "group": "Диалог",
+      "query": "Посоветуй платформеры // Играем с другом // Нужна версия для ПК",
+      "criteria": "platformer|2d platformer|3d platformer|платформер;coop;PC",
+      "hits": 5,
+      "available": 216
+    },
+    {
+      "group": "Время",
+      "query": "На компьютере интересуют платформеры, до 6 часов",
+      "criteria": "platformer|2d platformer|3d platformer|платформер;PC;h6",
+      "hits": 5,
+      "available": 16
+    },
+    {
+      "group": "Платформы",
+      "query": "Подбери для Switch игры по моему вкусу, мне нравятся платформеры",
+      "criteria": "platformer|2d platformer|3d platformer|платформер;Switch",
+      "hits": 5,
+      "available": 9
+    },
+    {
+      "group": "Бюджет",
+      "query": "Без покупки на ПК — только бесплатные игры. Интересуют платформеры",
+      "criteria": "platformer|2d platformer|3d platformer|платформер;PC;free",
+      "hits": 5,
+      "available": 110
+    },
+    {
+      "group": "Новичок",
+      "query": "Только начинаю играть. Нужны лёгкие игры на ПК, люблю платформеры",
+      "criteria": "platformer|2d platformer|3d platformer|платформер;PC;easy",
+      "hits": 5,
+      "available": 264
+    },
+    {
+      "group": "Исключения",
+      "query": "Для ПК подбери платформеры, но без хоррора",
+      "criteria": "platformer|2d platformer|3d platformer|платформер;PC;!horror|хоррор|ужасы",
+      "hits": 5,
+      "available": 627
+    },
+    {
+      "group": "Сочетания",
+      "query": "Люблю стратегии, особенно ценю фэнтези. Что выбрать?",
+      "criteria": "strategy|стратегия;fantasy|фэнтези",
+      "hits": 5,
+      "available": 374
+    },
+    {
+      "group": "Диалог",
+      "query": "Посоветуй стратегии // Играем с другом // Нужна версия для ПК",
+      "criteria": "strategy|стратегия;coop;PC",
+      "hits": 5,
+      "available": 653
+    },
+    {
+      "group": "Время",
+      "query": "На компьютере интересуют стратегии, до 7 часов",
+      "criteria": "strategy|стратегия;PC;h7",
+      "hits": 0,
+      "available": 0
+    },
+    {
+      "group": "Платформы",
+      "query": "Подбери для PlayStation игры по моему вкусу, мне нравятся стратегии",
+      "criteria": "strategy|стратегия;PlayStation",
+      "hits": 5,
+      "available": 5
+    },
+    {
+      "group": "Бюджет",
+      "query": "Без покупки на ПК — только бесплатные игры. Интересуют стратегии",
+      "criteria": "strategy|стратегия;PC;free",
+      "hits": 5,
+      "available": 376
+    },
+    {
+      "group": "Новичок",
+      "query": "Только начинаю играть. Нужны лёгкие игры на ПК, люблю стратегии",
+      "criteria": "strategy|стратегия;PC;easy",
+      "hits": 5,
+      "available": 550
+    },
+    {
+      "group": "Исключения",
+      "query": "Для ПК подбери стратегии, но без хоррора",
+      "criteria": "strategy|стратегия;PC;!horror|хоррор|ужасы",
+      "hits": 5,
+      "available": 1712
+    },
+    {
+      "group": "Сочетания",
+      "query": "Люблю шутеры, особенно ценю зомби. Что выбрать?",
+      "criteria": "shooter|шутер|fps;zombies|зомби",
+      "hits": 5,
+      "available": 192
+    },
+    {
+      "group": "Диалог",
+      "query": "Посоветуй шутеры // Играем с другом // Нужна версия для ПК",
+      "criteria": "shooter|шутер|fps;coop;PC",
+      "hits": 5,
+      "available": 625
+    },
+    {
+      "group": "Время",
+      "query": "На компьютере интересуют шутеры, до 8 часов",
+      "criteria": "shooter|шутер|fps;PC;h8",
+      "hits": 5,
+      "available": 164
+    },
+    {
+      "group": "Платформы",
+      "query": "Подбери для Xbox игры по моему вкусу, мне нравятся шутеры",
+      "criteria": "shooter|шутер|fps;Xbox",
+      "hits": 1,
+      "available": 1
+    },
+    {
+      "group": "Бюджет",
+      "query": "Без покупки на ПК — только бесплатные игры. Интересуют шутеры",
+      "criteria": "shooter|шутер|fps;PC;free",
+      "hits": 5,
+      "available": 295
+    },
+    {
+      "group": "Новичок",
+      "query": "Только начинаю играть. Нужны лёгкие игры на ПК, люблю шутеры",
+      "criteria": "shooter|шутер|fps;PC;easy",
+      "hits": 5,
+      "available": 214
+    },
+    {
+      "group": "Исключения",
+      "query": "Для ПК подбери шутеры, но без хоррора",
+      "criteria": "shooter|шутер|fps;PC;!horror|хоррор|ужасы",
+      "hits": 5,
+      "available": 913
+    },
+    {
+      "group": "Сочетания",
+      "query": "Люблю игры на выживание, особенно ценю крафт. Что выбрать?",
+      "criteria": "survival|выживание;crafting|крафт",
+      "hits": 5,
+      "available": 268
+    },
+    {
+      "group": "Диалог",
+      "query": "Посоветуй игры на выживание // Играем с другом // Нужна версия для ПК",
+      "criteria": "survival|выживание;coop;PC",
+      "hits": 5,
+      "available": 427
+    },
+    {
+      "group": "Время",
+      "query": "На компьютере интересуют игры на выживание, до 9 часов",
+      "criteria": "survival|выживание;PC;h9",
+      "hits": 0,
+      "available": 0
+    },
+    {
+      "group": "Платформы",
+      "query": "Подбери для Switch игры по моему вкусу, мне нравятся игры на выживание",
+      "criteria": "survival|выживание;Switch",
+      "hits": 4,
+      "available": 4
+    },
+    {
+      "group": "Бюджет",
+      "query": "Без покупки на ПК — только бесплатные игры. Интересуют игры на выживание",
+      "criteria": "survival|выживание;PC;free",
+      "hits": 5,
+      "available": 193
+    },
+    {
+      "group": "Новичок",
+      "query": "Только начинаю играть. Нужны лёгкие игры на ПК, люблю игры на выживание",
+      "criteria": "survival|выживание;PC;easy",
+      "hits": 5,
+      "available": 176
+    },
+    {
+      "group": "Исключения",
+      "query": "Для ПК подбери игры на выживание, но без хоррора",
+      "criteria": "survival|выживание;PC;!horror|хоррор|ужасы",
+      "hits": 5,
+      "available": 577
+    },
+    {
+      "group": "Сочетания",
+      "query": "Люблю гонки, особенно ценю открытый мир. Что выбрать?",
+      "criteria": "racing|гонки;open world|открытый мир",
+      "hits": 5,
+      "available": 117
+    },
+    {
+      "group": "Диалог",
+      "query": "Посоветуй гонки // Играем с другом // Нужна версия для ПК",
+      "criteria": "racing|гонки;coop;PC",
+      "hits": 5,
+      "available": 103
+    },
+    {
+      "group": "Время",
+      "query": "На компьютере интересуют гонки, до 10 часов",
+      "criteria": "racing|гонки;PC;h10",
+      "hits": 0,
+      "available": 0
+    },
+    {
+      "group": "Платформы",
+      "query": "Подбери для PlayStation игры по моему вкусу, мне нравятся гонки",
+      "criteria": "racing|гонки;PlayStation",
+      "hits": 2,
+      "available": 2
+    },
+    {
+      "group": "Бюджет",
+      "query": "Без покупки на ПК — только бесплатные игры. Интересуют гонки",
+      "criteria": "racing|гонки;PC;free",
+      "hits": 5,
+      "available": 47
+    },
+    {
+      "group": "Новичок",
+      "query": "Только начинаю играть. Нужны лёгкие игры на ПК, люблю гонки",
+      "criteria": "racing|гонки;PC;easy",
+      "hits": 5,
+      "available": 113
+    },
+    {
+      "group": "Исключения",
+      "query": "Для ПК подбери гонки, но без хоррора",
+      "criteria": "racing|гонки;PC;!horror|хоррор|ужасы",
+      "hits": 5,
+      "available": 273
+    },
+    {
+      "group": "Сочетания",
+      "query": "Люблю сюжетные игры, особенно ценю юмор. Что выбрать?",
+      "criteria": "story rich|сюжет|история;comedy|funny|юмор",
+      "hits": 5,
+      "available": 313
+    },
+    {
+      "group": "Диалог",
+      "query": "Посоветуй сюжетные игры // Играем с другом // Нужна версия для ПК",
+      "criteria": "story rich|сюжет|история;coop;PC",
+      "hits": 5,
+      "available": 254
+    },
+    {
+      "group": "Время",
+      "query": "На компьютере интересуют сюжетные игры, до 11 часов",
+      "criteria": "story rich|сюжет|история;PC;h11",
+      "hits": 5,
+      "available": 9
+    },
+    {
+      "group": "Платформы",
+      "query": "Подбери для Xbox игры по моему вкусу, мне нравятся сюжетные игры",
+      "criteria": "story rich|сюжет|история;Xbox",
+      "hits": 5,
+      "available": 21
+    },
+    {
+      "group": "Бюджет",
+      "query": "Без покупки на ПК — только бесплатные игры. Интересуют сюжетные игры",
+      "criteria": "story rich|сюжет|история;PC;free",
+      "hits": 5,
+      "available": 173
+    },
+    {
+      "group": "Новичок",
+      "query": "Только начинаю играть. Нужны лёгкие игры на ПК, люблю сюжетные игры",
+      "criteria": "story rich|сюжет|история;PC;easy",
+      "hits": 5,
+      "available": 561
+    },
+    {
+      "group": "Исключения",
+      "query": "Для ПК подбери сюжетные игры, но без хоррора",
+      "criteria": "story rich|сюжет|история;PC;!horror|хоррор|ужасы",
+      "hits": 5,
+      "available": 1140
+    },
+    {
+      "group": "Сочетания",
+      "query": "Люблю приключения, особенно ценю исследование мира. Что выбрать?",
+      "criteria": "adventure|приключение;exploration|исследование",
+      "hits": 5,
+      "available": 1040
+    },
+    {
+      "group": "Диалог",
+      "query": "Посоветуй приключения // Играем с другом // Нужна версия для ПК",
+      "criteria": "adventure|приключение;coop;PC",
+      "hits": 4,
+      "available": 1035
+    },
+    {
+      "group": "Время",
+      "query": "На компьютере интересуют приключения, до 12 часов",
+      "criteria": "adventure|приключение;PC;h12",
+      "hits": 5,
+      "available": 906
+    },
+    {
+      "group": "Платформы",
+      "query": "Подбери для Switch игры по моему вкусу, мне нравятся приключения",
+      "criteria": "adventure|приключение;Switch",
+      "hits": 4,
+      "available": 12
+    },
+    {
+      "group": "Бюджет",
+      "query": "Без покупки на ПК — только бесплатные игры. Интересуют приключения",
+      "criteria": "adventure|приключение;PC;free",
+      "hits": 5,
+      "available": 534
+    },
+    {
+      "group": "Новичок",
+      "query": "Только начинаю играть. Нужны лёгкие игры на ПК, люблю приключения",
+      "criteria": "adventure|приключение;PC;easy",
+      "hits": 5,
+      "available": 1140
+    },
+    {
+      "group": "Исключения",
+      "query": "Для ПК подбери приключения, но без хоррора",
+      "criteria": "adventure|приключение;PC;!horror|хоррор|ужасы",
+      "hits": 5,
+      "available": 2463
+    },
+    {
+      "group": "Сочетания",
+      "query": "Люблю ролевые игры, особенно ценю пошаговые бои. Что выбрать?",
+      "criteria": "rpg|ролевая;turn-based|turn-based combat|turn-based strategy|пошаговая",
+      "hits": 5,
+      "available": 424
+    },
+    {
+      "group": "Диалог",
+      "query": "Посоветуй ролевые игры // Играем с другом // Нужна версия для ПК",
+      "criteria": "rpg|ролевая;coop;PC",
+      "hits": 5,
+      "available": 606
+    },
+    {
+      "group": "Время",
+      "query": "На компьютере интересуют ролевые игры, до 13 часов",
+      "criteria": "rpg|ролевая;PC;h13",
+      "hits": 1,
+      "available": 1
+    },
+    {
+      "group": "Платформы",
+      "query": "Подбери для PlayStation игры по моему вкусу, мне нравятся ролевые игры",
+      "criteria": "rpg|ролевая;PlayStation",
+      "hits": 5,
+      "available": 11
+    },
+    {
+      "group": "Бюджет",
+      "query": "Без покупки на ПК — только бесплатные игры. Интересуют ролевые игры",
+      "criteria": "rpg|ролевая;PC;free",
+      "hits": 5,
+      "available": 299
+    },
+    {
+      "group": "Новичок",
+      "query": "Только начинаю играть. Нужны лёгкие игры на ПК, люблю ролевые игры",
+      "criteria": "rpg|ролевая;PC;easy",
+      "hits": 5,
+      "available": 475
+    },
+    {
+      "group": "Исключения",
+      "query": "Для ПК подбери ролевые игры, но без хоррора",
+      "criteria": "rpg|ролевая;PC;!horror|хоррор|ужасы",
+      "hits": 5,
+      "available": 1530
+    },
+    {
+      "group": "Сочетания",
+      "query": "Люблю симуляторы, особенно ценю строительство. Что выбрать?",
+      "criteria": "simulation|симулятор;building|строительство",
+      "hits": 5,
+      "available": 512
+    },
+    {
+      "group": "Диалог",
+      "query": "Посоветуй симуляторы // Играем с другом // Нужна версия для ПК",
+      "criteria": "simulation|симулятор;coop;PC",
+      "hits": 5,
+      "available": 604
+    },
+    {
+      "group": "Время",
+      "query": "На компьютере интересуют симуляторы, до 14 часов",
+      "criteria": "simulation|симулятор;PC;h14",
+      "hits": 3,
+      "available": 3
+    },
+    {
+      "group": "Платформы",
+      "query": "Подбери для Xbox игры по моему вкусу, мне нравятся симуляторы",
+      "criteria": "simulation|симулятор;Xbox",
+      "hits": 5,
+      "available": 6
+    },
+    {
+      "group": "Бюджет",
+      "query": "Без покупки на ПК — только бесплатные игры. Интересуют симуляторы",
+      "criteria": "simulation|симулятор;PC;free",
+      "hits": 5,
+      "available": 320
+    },
+    {
+      "group": "Новичок",
+      "query": "Только начинаю играть. Нужны лёгкие игры на ПК, люблю симуляторы",
+      "criteria": "simulation|симулятор;PC;easy",
+      "hits": 5,
+      "available": 781
+    },
+    {
+      "group": "Исключения",
+      "query": "Для ПК подбери симуляторы, но без хоррора",
+      "criteria": "simulation|симулятор;PC;!horror|хоррор|ужасы",
+      "hits": 5,
+      "available": 1674
+    },
+    {
+      "group": "Сочетания",
+      "query": "Люблю инди, особенно ценю ретро. Что выбрать?",
+      "criteria": "indie|инди;retro|ретро",
+      "hits": 5,
+      "available": 427
+    },
+    {
+      "group": "Диалог",
+      "query": "Посоветуй инди // Играем с другом // Нужна версия для ПК",
+      "criteria": "indie|инди;coop;PC",
+      "hits": 5,
+      "available": 1087
+    },
+    {
+      "group": "Время",
+      "query": "На компьютере интересуют инди, до 15 часов",
+      "criteria": "indie|инди;PC;h15",
+      "hits": 5,
+      "available": 1023
+    },
+    {
+      "group": "Платформы",
+      "query": "Подбери для Switch игры по моему вкусу, мне нравятся инди",
+      "criteria": "indie|инди;Switch",
+      "hits": 5,
+      "available": 14
+    },
+    {
+      "group": "Бюджет",
+      "query": "Без покупки на ПК — только бесплатные игры. Интересуют инди",
+      "criteria": "indie|инди;PC;free",
+      "hits": 5,
+      "available": 693
+    },
+    {
+      "group": "Новичок",
+      "query": "Только начинаю играть. Нужны лёгкие игры на ПК, люблю инди",
+      "criteria": "indie|инди;PC;easy",
+      "hits": 5,
+      "available": 1487
+    },
+    {
+      "group": "Исключения",
+      "query": "Для ПК подбери инди, но без хоррора",
+      "criteria": "indie|инди;PC;!horror|хоррор|ужасы",
+      "hits": 0,
+      "available": 2973
+    },
+    {
+      "group": "Сочетания",
+      "query": "Люблю хорроры, особенно ценю атмосферность. Что выбрать?",
+      "criteria": "horror|хоррор|ужасы;atmospheric|атмосферная",
+      "hits": 5,
+      "available": 603
+    },
+    {
+      "group": "Диалог",
+      "query": "Посоветуй хорроры // Играем с другом // Нужна версия для ПК",
+      "criteria": "horror|хоррор|ужасы;coop;PC",
+      "hits": 5,
+      "available": 268
+    },
+    {
+      "group": "Время",
+      "query": "На компьютере интересуют хорроры, до 16 часов",
+      "criteria": "horror|хоррор|ужасы;PC;h16",
+      "hits": 5,
+      "available": 355
+    },
+    {
+      "group": "Платформы",
+      "query": "Подбери для PlayStation игры по моему вкусу, мне нравятся хорроры",
+      "criteria": "horror|хоррор|ужасы;PlayStation",
+      "hits": 2,
+      "available": 2
+    },
+    {
+      "group": "Бюджет",
+      "query": "Без покупки на ПК — только бесплатные игры. Интересуют хорроры",
+      "criteria": "horror|хоррор|ужасы;PC;free",
+      "hits": 5,
+      "available": 183
+    },
+    {
+      "group": "Новичок",
+      "query": "Только начинаю играть. Нужны лёгкие игры на ПК, люблю хорроры",
+      "criteria": "horror|хоррор|ужасы;PC;easy",
+      "hits": 5,
+      "available": 236
+    },
+    {
+      "group": "Исключения",
+      "query": "Для ПК подбери хорроры, но без зомби",
+      "criteria": "horror|хоррор|ужасы;PC;!zombie|зомби",
+      "hits": 5,
+      "available": 773
+    },
+    {
+      "group": "Сочетания",
+      "query": "Люблю карточные игры, особенно ценю тактику. Что выбрать?",
+      "criteria": "card game|карточная;tactical|тактика|turn-based tactics",
+      "hits": 5,
+      "available": 62
+    },
+    {
+      "group": "Диалог",
+      "query": "Посоветуй карточные игры // Играем с другом // Нужна версия для ПК",
+      "criteria": "card game|карточная;coop;PC",
+      "hits": 5,
+      "available": 32
+    },
+    {
+      "group": "Время",
+      "query": "На компьютере интересуют карточные игры, до 17 часов",
+      "criteria": "card game|карточная;PC;h17",
+      "hits": 4,
+      "available": 4
+    },
+    {
+      "group": "Платформы",
+      "query": "Подбери для Xbox игры по моему вкусу, мне нравятся карточные игры",
+      "criteria": "card game|карточная;Xbox",
+      "hits": 2,
+      "available": 2
+    },
+    {
+      "group": "Бюджет",
+      "query": "Без покупки на ПК — только бесплатные игры. Интересуют карточные игры",
+      "criteria": "card game|карточная;PC;free",
+      "hits": 5,
+      "available": 58
+    },
+    {
+      "group": "Новичок",
+      "query": "Только начинаю играть. Нужны лёгкие игры на ПК, люблю карточные игры",
+      "criteria": "card game|карточная;PC;easy",
+      "hits": 5,
+      "available": 61
+    },
+    {
+      "group": "Исключения",
+      "query": "Для ПК подбери карточные игры, но без хоррора",
+      "criteria": "card game|карточная;PC;!horror|хоррор|ужасы",
+      "hits": 5,
+      "available": 161
+    },
+    {
+      "group": "Сочетания",
+      "query": "Люблю файтинг, особенно ценю аниме. Что выбрать?",
+      "criteria": "fighting|файтинг;anime|аниме",
+      "hits": 5,
+      "available": 64
+    },
+    {
+      "group": "Диалог",
+      "query": "Посоветуй файтинг // Играем с другом // Нужна версия для ПК",
+      "criteria": "fighting|файтинг;coop;PC",
+      "hits": 5,
+      "available": 78
+    },
+    {
+      "group": "Время",
+      "query": "На компьютере интересуют файтинг, до 18 часов",
+      "criteria": "fighting|файтинг;PC;h18",
+      "hits": 5,
+      "available": 64
+    },
+    {
+      "group": "Платформы",
+      "query": "Подбери для Switch игры по моему вкусу, мне нравятся файтинг",
+      "criteria": "fighting|файтинг;Switch",
+      "hits": 1,
+      "available": 1
+    },
+    {
+      "group": "Бюджет",
+      "query": "Без покупки на ПК — только бесплатные игры. Интересуют файтинг",
+      "criteria": "fighting|файтинг;PC;free",
+      "hits": 5,
+      "available": 27
+    },
+    {
+      "group": "Новичок",
+      "query": "Только начинаю играть. Нужны лёгкие игры на ПК, люблю файтинг",
+      "criteria": "fighting|файтинг;PC;easy",
+      "hits": 5,
+      "available": 40
+    },
+    {
+      "group": "Исключения",
+      "query": "Для ПК подбери файтинг, но без хоррора",
+      "criteria": "fighting|файтинг;PC;!horror|хоррор|ужасы",
+      "hits": 5,
+      "available": 167
+    },
+    {
+      "group": "Сочетания",
+      "query": "Люблю игры с открытым миром, особенно ценю выживание. Что выбрать?",
+      "criteria": "open world|открытый мир;survival|выживание",
+      "hits": 3,
+      "available": 434
+    },
+    {
+      "group": "Диалог",
+      "query": "Посоветуй игры с открытым миром // Играем с другом // Нужна версия для ПК",
+      "criteria": "open world|открытый мир;coop;PC",
+      "hits": 5,
+      "available": 645
+    },
+    {
+      "group": "Время",
+      "query": "На компьютере интересуют игры с открытым миром, до 19 часов",
+      "criteria": "open world|открытый мир;PC;h19",
+      "hits": 0,
+      "available": 0
+    },
+    {
+      "group": "Платформы",
+      "query": "Подбери для PlayStation игры по моему вкусу, мне нравятся игры с открытым миром",
+      "criteria": "open world|открытый мир;PlayStation",
+      "hits": 3,
+      "available": 7
+    },
+    {
+      "group": "Бюджет",
+      "query": "Без покупки на ПК — только бесплатные игры. Интересуют игры с открытым миром",
+      "criteria": "open world|открытый мир;PC;free",
+      "hits": 4,
+      "available": 243
+    },
+    {
+      "group": "Новичок",
+      "query": "Только начинаю играть. Нужны лёгкие игры на ПК, люблю игры с открытым миром",
+      "criteria": "open world|открытый мир;PC;easy",
+      "hits": 5,
+      "available": 425
+    },
+    {
+      "group": "Исключения",
+      "query": "Для ПК подбери игры с открытым миром, но без хоррора",
+      "criteria": "open world|открытый мир;PC;!horror|хоррор|ужасы",
+      "hits": 5,
+      "available": 1200
+    }
+  ]
+}

@@ -7,3 +7,6 @@ langchain-community>=0.3.27,<0.4
 numpy>=1.26,<2.3
 datasets>=3,<4
 python-dotenv>=1
+
+langgraph>=0.3.20,<0.4
+faiss-cpu>=1.9,<1.12

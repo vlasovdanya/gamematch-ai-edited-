@@ -14,3 +14,5 @@ results/
 !.env.example
 *.log
 evaluation/pending.json
+
+demo-recording/

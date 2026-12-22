@@ -130,22 +130,36 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--pilot-only",action="store_true")
     parser.add_argument("--chat",action="store_true")
+    parser.add_argument("--agent-only",action="store_true")
     args=parser.parse_args()
     if sys.platform!="win32":
         sys.exit("Для Linux используйте compose.ragas.yml")
-    prepare()
+    RUNTIME.mkdir(exist_ok=True)
+    quick=args.agent_only or args.chat
+    if quick:
+        import importlib.util
+        sys.path.insert(0,str(RUNTIME/"quick"))
+        if importlib.util.find_spec("numpy") is None:
+            run(sys.executable,"-m","pip","install","--target",RUNTIME/"quick","numpy")
+    else:
+        prepare()
     server=start_server()
     env=dict(os.environ,OLLAMA_URL=BASE,OPENBLAS_NUM_THREADS="1")
     try:
+        if quick:
+            env["PYTHONPATH"]=str(RUNTIME/"quick")+os.pathsep+env.get("PYTHONPATH","")
+            run(sys.executable,"-u","evaluation/local_eval.py","--pull","--agent-only","--limit","1","--out",f"results/agent-{time.time_ns()}.json",env=env)
+        if args.agent_only:
+            return
         if args.chat:
             env.update(GAMEMATCH_LLM_PROVIDER="ollama",GAMEMATCH_LLM_MODEL="qwen2.5:3b",
                        GAMEMATCH_LLM_BASE_URL=BASE,GAMEMATCH_OFFLINE="0",OPENAI_API_KEY="",
                        GAMEMATCH_LLM_API_KEY="",GAMEMATCH_DATA=str(ROOT/"data/games_steam.csv"))
-            run(PY,"demo.py","--local-llm",env=env)
+            run(sys.executable,"demo.py","--local-llm",env=env)
         else:
-            run(PY,"evaluation/local_eval.py","--pull","--limit","1","--out","results/pilot.json",env=env)
+            run(PY,"-u","evaluation/local_eval.py","--pull","--limit","1","--out","results/pilot.json",env=env)
             if not args.pilot_only:
-                run(PY,"evaluation/local_eval.py","--pull","--limit","60","--out","results/full.json",env=env)
+                run(PY,"-u","evaluation/local_eval.py","--pull","--limit","60","--out","results/full.json",env=env)
     finally:
         if server and server.poll() is None:
             server.terminate()

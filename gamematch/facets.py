@@ -87,6 +87,9 @@ def features(game):
 def facets(query):
 
     q = query.lower().replace("ё", "е")
+    q = re.sub(r"\b(?:несложн\w*|не\s+(?:(?:очень|слишком|особо)\s+)?сложн\w*)", "легкая", q)
+    q = re.sub(r"\bгон(?:ок|к(?:а|и|у|е|ой|ам|ах|ами))\b","гонки",q)
+    query = q
     banned = set(negated_words(query))
     groups = []
     for line in GROUPS:

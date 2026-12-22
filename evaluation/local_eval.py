@@ -64,6 +64,7 @@ def build_metrics():
 
 
 class Recorder:
+    repair_explanations=True
     def __init__(self,llm):
         self.llm=llm
         self.calls=[]
@@ -95,7 +96,9 @@ def collect(agent,case,rec,db):
                and reply.explain_source=="llm" and len({g["id"] for g in reply.results})==5)
     contexts=[]
     if expl:
-        for record in expl[-1]["request"]["games"]:
+        last_plan=max((i for i,c in enumerate(rec.calls) if c["kind"]=="plan"),default=-1)
+        full_request=next((c for c in rec.calls[last_plan+1:] if c["kind"]=="explain"),None)
+        for record in full_request["request"]["games"] if full_request else []:
             game=agent.catalog.by_id[record["id"]]
             contexts.append(json.dumps(dict(record,year=game.year,platforms=game.platforms,
                               price_tier=game.price_tier),ensure_ascii=False))
@@ -103,7 +106,7 @@ def collect(agent,case,rec,db):
     hits=sum(all(check(db[gid],cond) for cond in case["criteria"].split(";")) for gid in set(ids))
     return dict(id=case["id"],user_input=case["query"].replace(" // ","\n"),reference=reference(case),
         response=reply.reply,retrieved_contexts=contexts,ids=ids,precision_at_5=hits/5,
-        all_llm=valid,explanation_source=reply.explain_source,calls=list(rec.calls),
+        diagnostics=reply.diagnostics,trace=reply.trace,all_llm=valid,explanation_source=reply.explain_source,calls=list(rec.calls),
         agent_seconds=round(time.perf_counter()-started,3),scores={},errors={})
 
 
@@ -111,6 +114,10 @@ def summarize(rows,expected):
     completed=[r for r in rows if all(k in r["scores"] and math.isfinite(r["scores"][k]) for k in METRICS)]
     complete=len(completed)==len(rows)==expected
     return dict(expected=expected,attempted=len(rows),full_llm=sum(r["all_llm"] for r in rows),
+        input_tokens=sum(c["meta"].get("prompt_eval_count") or 0 for r in rows for c in r.get("calls",[])),
+        output_tokens=sum(c["meta"].get("eval_count") or 0 for r in rows for c in r.get("calls",[])),
+        calls=sum(len(r.get("calls",[])) for r in rows),
+        agent_p95_seconds=sorted(r["agent_seconds"] for r in rows)[math.ceil(len(rows)*.95)-1] if rows and all("agent_seconds" in r for r in rows) else None,
         scored=len(completed),ragas_complete=complete,
         precision_at_5=mean(r["precision_at_5"] for r in rows) if len(rows)==expected else None,
         ragas_mean={k:mean(r["scores"][k] for r in completed) for k in METRICS} if complete else None)
@@ -128,6 +135,10 @@ def save(path,report):
            f"Версия RAGAS — {cfg['ragas']}",f"Обработано запросов — {totals['attempted']} из {totals['expected']}",
            f"Полностью модельные ответы — {totals['full_llm']}",
            f"Вычислены все четыре метрики — {totals['scored']} из {totals['expected']}"]
+    lines.extend([f"Вызовов агента к модели — {totals['calls']}",
+        f"Входные и выходные токены агента по счётчикам Ollama — {totals['input_tokens']} / {totals['output_tokens']}",
+        f"P95 полного диалога без судьи — {totals['agent_p95_seconds']} с",
+        "Локальный запуск без тарифа API. Затраты на оборудование не измерялись."])
     if totals['precision_at_5'] is not None:
         lines.append(f"Precision@5 по каталогу — {totals['precision_at_5']:.1%}")
     if totals['ragas_complete']:
@@ -183,6 +194,7 @@ async def main():
          ragas=None if args.agent_only else pkg_version("ragas"),
          hashes={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in (SOURCE,CASES,DB,Path(__file__),*sorted((ROOT/"gamematch").glob("*.py")))})
     path=args.out
+    print("Отчёт",path,flush=True)
     path.parent.mkdir(parents=True,exist_ok=True)
     report=json.loads(path.read_text(encoding="utf-8")) if path.exists() else dict(config=config,rows=[])
     if report["config"]!=config:
@@ -202,7 +214,10 @@ async def main():
         else:
             row=report["rows"][i]
         print(row["id"],row["explanation_source"],row["all_llm"],flush=True)
-        if i==0 and not row["all_llm"]:
+        print("Проверка",row["diagnostics"],"игры",row["ids"],"Precision@5",row["precision_at_5"],flush=True)
+        for call in row["calls"]:
+            print(call["kind"],call["meta"],(call["response"] or {}).get("intent"),call["error"],flush=True)
+        if i==0 and not row["all_llm"] and (args.agent_only or args.limit>1 or not row["retrieved_contexts"] or row["explanation_source"]!="mixed"):
             sys.exit("Пилот не пройден. Проверьте протокол вызовов в "+str(path))
     if not args.agent_only:
         for row in report["rows"]:
@@ -225,7 +240,7 @@ async def main():
                 save(path,report)
                 print(row["id"],name,row["scores"].get(name,"FAILED"),flush=True)
     save(path,report)
-    print(report["summary"])
+    print(report["summary"],flush=True)
     if not args.agent_only and not report["summary"]["ragas_complete"]:
         sys.exit("Неполная оценка. Повторите запуск для пропущенных метрик.")
     if report["summary"]["full_llm"]<args.limit:

@@ -23,5 +23,5 @@ for key,stem,size in [('test','unseen',60),('dev','defense',40)]:
     bundle[key]=pair
 payload=json.dumps(bundle,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
 page=(HERE/'dashboard.html').read_text(encoding='utf-8').replace('id="payload">{}</script>', 'id="payload">'+payload+'</script>')
-(ROOT/'gamematch/web/metrics.html').write_text(page,encoding='utf-8')
+(ROOT/'gamematch/web/archive-v5.html').write_text(page,encoding='utf-8')
 print('Validated', len(queries), 'distinct scenarios')
