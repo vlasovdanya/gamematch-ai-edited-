@@ -149,6 +149,17 @@ class PlannerTagFilteringTests(unittest.TestCase):
         )
         self.assertEqual(result["include_tags"], ["Co-op"])
 
+    def test_compound_tag_is_matched_as_a_phrase(self):
+        from gamematch.planner import filter_plan_tags
+
+        tags = {"open world": "Open World", "story rich": "Story Rich"}
+        result = filter_plan_tags(
+            {"include_tags": ["Open World", "Story Rich"]},
+            "Ищу игру с открытым миром и насыщенным сюжетом",
+            tags,
+        )
+        self.assertEqual(result["include_tags"], ["Open World", "Story Rich"])
+
 
 class RussianExplanationTests(unittest.TestCase):
     def test_explanation_template_uses_russian_labels_only(self):
