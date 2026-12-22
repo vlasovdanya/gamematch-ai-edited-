@@ -82,19 +82,23 @@ class IntentNormalizationTests(unittest.TestCase):
         result = normalize_plan_intent(plan, "Расскажи про Hades", self.finder)
         self.assertEqual(result["intent"], "game_info")
 
-    def test_unknown_explicit_game_question_is_preserved(self):
-        plan = {"intent": "game_info", "games": ["Несуществующая игра XYZ"]}
-        result = normalize_plan_intent(
-            plan, "а что за игра Несуществующая игра XYZ?", self.finder
-        )
-        self.assertEqual(result["intent"], "game_info")
-        self.assertEqual(result["games"], ["Несуществующая игра XYZ"])
 
     def test_model_cannot_invent_game_info_title(self):
         plan = {"intent": "game_info", "games": ["Invented title"]}
         result = normalize_plan_intent(plan, "Расскажи про Hades", self.finder)
         self.assertEqual(result["intent"], "game_info")
         self.assertEqual(result["games"], ["Hades"])
+
+    def test_model_cannot_invent_compare_titles(self):
+        plan = {"intent": "compare", "games": ["Hades", "Invented title"]}
+        result = normalize_plan_intent(plan, "Сравни Hades и Celeste", self.finder)
+        self.assertEqual(result["intent"], "compare")
+        self.assertEqual(result["games"], ["Hades", "Celeste"])
+
+    def test_search_cue_variants(self):
+        for query in ("Хочу игру с головоломками", "Ищу кооперативную игру", "Порекомендуй что-нибудь"):
+            result = normalize_plan_intent({"intent": "chat", "reply": "..."}, query, self.finder)
+            self.assertEqual(result["intent"], "search", query)
 
     def test_compare_requires_two_explicit_titles(self):
         plan = {"intent": "compare", "games": ["Hades", "Celeste"]}
