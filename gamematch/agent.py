@@ -13,7 +13,7 @@ from .data import DIFFICULTY_LABEL
 from .explain import describe_game, explain
 from .llm import LLM, NullLLM
 from .lexicon import matched_concepts, negated_words
-from .planner import PLAN_SYSTEM, HELP_TEXT, clean_plan, normalize_plan_intent, rule_intent
+from .planner import PLAN_SYSTEM, HELP_TEXT, clean_plan, filter_plan_tags, normalize_plan_intent, rule_intent
 from .profile import (
     PLATFORM_LABEL, QUESTION_TEXT, Profile, extract_rules, is_reset, split_reference, wants_more,
 )
@@ -190,6 +190,8 @@ class GameMatchAgent:
         user = json.dumps({"message": text, "history": p.notes[-3:], "already_known": p.summary()}, ensure_ascii=False)
         raw=self.llm.json(self._plan_system,user)
         plan=clean_plan(raw,self.catalog.all_tags)
+        context = " ".join([*p.notes[-3:], text])
+        plan = filter_plan_tags(plan, context, self.catalog.all_tags)
         if getattr(self.llm,"last_meta",{}).get("tool")=="search_games" and plan.get("intent")=="search":
             plan["_native_search"]=True
         return plan
