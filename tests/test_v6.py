@@ -172,6 +172,14 @@ class PlannerTagFilteringTests(unittest.TestCase):
         self.assertEqual(result["include_tags"], ["Puzzle"])
         self.assertEqual(result["exclude_tags"], ["Horror"])
 
+    def test_negation_with_preference_verb_is_recognized(self):
+        from gamematch.lexicon import negated_words
+
+        self.assertIn("horror", negated_words("Не хочу хоррор"))
+        self.assertIn("horror", negated_words("Не люблю ужасы"))
+        self.assertIn("horror", negated_words("Без хорроров"))
+        self.assertEqual(negated_words("Хочу хоррор"), [])
+
     def test_negated_preference_does_not_become_include_tag(self):
         from gamematch.planner import filter_plan_tags
 
