@@ -6,7 +6,7 @@ from typing import Literal
 
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 from . import __version__
 import logging
@@ -32,6 +32,14 @@ class ChatIn(BaseModel):
     message: str = Field(..., min_length=1, max_length=2000)
     platform: Literal["PC", "PlayStation", "Xbox", "Switch", "Mobile", "any"] | None = None
 
+    @field_validator("message")
+    @classmethod
+    def message_must_contain_text(cls, value: str) -> str:
+        value = value.strip()
+        if not value:
+            raise ValueError("Сообщение не должно быть пустым")
+        return value
+
 
 class SearchIn(BaseModel):
     query: str = Field(..., min_length=2, max_length=1000)
@@ -41,6 +49,14 @@ class SearchIn(BaseModel):
     coop: bool | None = None
     max_hours: float | None = Field(None, gt=0, allow_inf_nan=False)
     k: int = Field(5, ge=1, le=20)
+
+    @field_validator("query")
+    @classmethod
+    def query_must_contain_text(cls, value: str) -> str:
+        value = value.strip()
+        if not value:
+            raise ValueError("Поисковый запрос не должен быть пустым")
+        return value
 
 
 class FeedbackIn(BaseModel):
