@@ -1,0 +1,2395 @@
+[
+  {
+    "id": "q001",
+    "group": "pair",
+    "messages": [
+      "Ищу игру на ПК. Интересуют стелс, расслабляющая"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "stealth",
+        "стелс"
+      ],
+      [
+        "relaxing",
+        "расслабляющая"
+      ]
+    ]
+  },
+  {
+    "id": "q002",
+    "group": "pair",
+    "messages": [
+      "Ищу игру на ПК. Интересуют ролевая, детектив"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "rpg",
+        "ролевая"
+      ],
+      [
+        "detective",
+        "детектив"
+      ]
+    ]
+  },
+  {
+    "id": "q003",
+    "group": "pair",
+    "messages": [
+      "Ищу игру на ПК. Интересуют исследование, стелс"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "exploration",
+        "исследование"
+      ],
+      [
+        "stealth",
+        "стелс"
+      ]
+    ]
+  },
+  {
+    "id": "q004",
+    "group": "pair",
+    "messages": [
+      "Ищу игру на ПК. Интересуют мрачная, приключение"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "dark",
+        "мрачная",
+        "тёмная"
+      ],
+      [
+        "adventure",
+        "приключение"
+      ]
+    ]
+  },
+  {
+    "id": "q005",
+    "group": "pair",
+    "messages": [
+      "Ищу игру на ПК. Интересуют шутер, сюжет"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "shooter",
+        "fps",
+        "шутер"
+      ],
+      [
+        "story rich",
+        "история",
+        "сюжет"
+      ]
+    ]
+  },
+  {
+    "id": "q006",
+    "group": "pair",
+    "messages": [
+      "Ищу игру на ПК. Интересуют юмор, фантастика"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "comedy",
+        "funny",
+        "юмор"
+      ],
+      [
+        "sci-fi",
+        "фантастика"
+      ]
+    ]
+  },
+  {
+    "id": "q007",
+    "group": "pair",
+    "messages": [
+      "Ищу игру на ПК. Интересуют головоломка, космос"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "puzzle",
+        "головоломки",
+        "головоломка"
+      ],
+      [
+        "space",
+        "космос"
+      ]
+    ]
+  },
+  {
+    "id": "q008",
+    "group": "pair",
+    "messages": [
+      "Ищу игру на ПК. Интересуют выживание, сюжет"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "survival",
+        "выживание"
+      ],
+      [
+        "story rich",
+        "история",
+        "сюжет"
+      ]
+    ]
+  },
+  {
+    "id": "q009",
+    "group": "pair",
+    "messages": [
+      "Ищу игру на ПК. Интересуют исследование, расслабляющая"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "exploration",
+        "исследование"
+      ],
+      [
+        "relaxing",
+        "расслабляющая"
+      ]
+    ]
+  },
+  {
+    "id": "q010",
+    "group": "pair",
+    "messages": [
+      "Ищу игру на ПК. Интересуют хоррор, космос"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "horror",
+        "хоррор",
+        "ужасы"
+      ],
+      [
+        "space",
+        "космос"
+      ]
+    ]
+  },
+  {
+    "id": "q011",
+    "group": "pair",
+    "messages": [
+      "Ищу игру на ПК. Интересуют аниме, гонки"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "anime",
+        "аниме"
+      ],
+      [
+        "racing",
+        "гонки"
+      ]
+    ]
+  },
+  {
+    "id": "q012",
+    "group": "pair",
+    "messages": [
+      "Ищу игру на ПК. Интересуют экшен, хоррор"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "action",
+        "экшен"
+      ],
+      [
+        "horror",
+        "хоррор",
+        "ужасы"
+      ]
+    ]
+  },
+  {
+    "id": "q013",
+    "group": "pair",
+    "messages": [
+      "Ищу игру на ПК. Интересуют стратегия, сюжет"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "strategy",
+        "стратегия"
+      ],
+      [
+        "story rich",
+        "история",
+        "сюжет"
+      ]
+    ]
+  },
+  {
+    "id": "q014",
+    "group": "pair",
+    "messages": [
+      "Ищу игру на ПК. Интересуют пошаговая, аниме"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "turn-based",
+        "turn-based strategy",
+        "turn-based combat",
+        "turn-based tactics",
+        "пошаговая"
+      ],
+      [
+        "anime",
+        "аниме"
+      ]
+    ]
+  },
+  {
+    "id": "q015",
+    "group": "pair",
+    "messages": [
+      "Ищу игру на ПК. Интересуют выживание, гонки"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "survival",
+        "выживание"
+      ],
+      [
+        "racing",
+        "гонки"
+      ]
+    ]
+  },
+  {
+    "id": "q016",
+    "group": "pair",
+    "messages": [
+      "Ищу игру на ПК. Интересуют стратегия, исследование"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "strategy",
+        "стратегия"
+      ],
+      [
+        "exploration",
+        "исследование"
+      ]
+    ]
+  },
+  {
+    "id": "q017",
+    "group": "pair",
+    "messages": [
+      "Ищу игру на ПК. Интересуют головоломка, приключение"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "puzzle",
+        "головоломки",
+        "головоломка"
+      ],
+      [
+        "adventure",
+        "приключение"
+      ]
+    ]
+  },
+  {
+    "id": "q018",
+    "group": "pair",
+    "messages": [
+      "Ищу игру на ПК. Интересуют выживание, аниме"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "survival",
+        "выживание"
+      ],
+      [
+        "anime",
+        "аниме"
+      ]
+    ]
+  },
+  {
+    "id": "q019",
+    "group": "pair",
+    "messages": [
+      "Ищу игру на ПК. Интересуют ролевая, мрачная"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "rpg",
+        "ролевая"
+      ],
+      [
+        "dark",
+        "мрачная",
+        "тёмная"
+      ]
+    ]
+  },
+  {
+    "id": "q020",
+    "group": "pair",
+    "messages": [
+      "Ищу игру на ПК. Интересуют сюжет, аниме"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "story rich",
+        "история",
+        "сюжет"
+      ],
+      [
+        "anime",
+        "аниме"
+      ]
+    ]
+  },
+  {
+    "id": "q021",
+    "group": "pair",
+    "messages": [
+      "Ищу игру на ПК. Интересуют экшен, мрачная"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "action",
+        "экшен"
+      ],
+      [
+        "dark",
+        "мрачная",
+        "тёмная"
+      ]
+    ]
+  },
+  {
+    "id": "q022",
+    "group": "pair",
+    "messages": [
+      "Ищу игру на ПК. Интересуют ролевая, атмосферная"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "rpg",
+        "ролевая"
+      ],
+      [
+        "atmospheric",
+        "атмосферная"
+      ]
+    ]
+  },
+  {
+    "id": "q023",
+    "group": "pair",
+    "messages": [
+      "Ищу игру на ПК. Интересуют симулятор, космос"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "simulation",
+        "симулятор"
+      ],
+      [
+        "space",
+        "космос"
+      ]
+    ]
+  },
+  {
+    "id": "q024",
+    "group": "pair",
+    "messages": [
+      "Ищу игру на ПК. Интересуют рогалик, пиксельная графика"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "roguelike",
+        "roguelite",
+        "рогалик"
+      ],
+      [
+        "pixel graphics",
+        "пиксель-арт"
+      ]
+    ]
+  },
+  {
+    "id": "q025",
+    "group": "pair",
+    "messages": [
+      "Ищу игру на ПК. Интересуют юмор, стелс"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "comedy",
+        "funny",
+        "юмор"
+      ],
+      [
+        "stealth",
+        "стелс"
+      ]
+    ]
+  },
+  {
+    "id": "q026",
+    "group": "pair",
+    "messages": [
+      "Ищу игру на ПК. Интересуют приключение, пошаговая"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "adventure",
+        "приключение"
+      ],
+      [
+        "turn-based",
+        "turn-based strategy",
+        "turn-based combat",
+        "turn-based tactics",
+        "пошаговая"
+      ]
+    ]
+  },
+  {
+    "id": "q027",
+    "group": "pair",
+    "messages": [
+      "Ищу игру на ПК. Интересуют приключение, стелс"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "adventure",
+        "приключение"
+      ],
+      [
+        "stealth",
+        "стелс"
+      ]
+    ]
+  },
+  {
+    "id": "q028",
+    "group": "pair",
+    "messages": [
+      "Ищу игру на ПК. Интересуют открытый мир, военная"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "open world",
+        "открытый мир"
+      ],
+      [
+        "war",
+        "война"
+      ]
+    ]
+  },
+  {
+    "id": "q029",
+    "group": "pair",
+    "messages": [
+      "Ищу игру на ПК. Интересуют атмосферная, детектив"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "atmospheric",
+        "атмосферная"
+      ],
+      [
+        "detective",
+        "детектив"
+      ]
+    ]
+  },
+  {
+    "id": "q030",
+    "group": "pair",
+    "messages": [
+      "Ищу игру на ПК. Интересуют открытый мир, фантастика"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "open world",
+        "открытый мир"
+      ],
+      [
+        "sci-fi",
+        "фантастика"
+      ]
+    ]
+  },
+  {
+    "id": "q031",
+    "group": "pair",
+    "messages": [
+      "Ищу игру на ПК. Интересуют стратегия, расслабляющая"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "strategy",
+        "стратегия"
+      ],
+      [
+        "relaxing",
+        "расслабляющая"
+      ]
+    ]
+  },
+  {
+    "id": "q032",
+    "group": "pair",
+    "messages": [
+      "Ищу игру на ПК. Интересуют фэнтези, аниме"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "fantasy",
+        "фэнтези"
+      ],
+      [
+        "anime",
+        "аниме"
+      ]
+    ]
+  },
+  {
+    "id": "q033",
+    "group": "pair",
+    "messages": [
+      "Ищу игру на ПК. Интересуют шутер, атмосферная"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "shooter",
+        "fps",
+        "шутер"
+      ],
+      [
+        "atmospheric",
+        "атмосферная"
+      ]
+    ]
+  },
+  {
+    "id": "q034",
+    "group": "pair",
+    "messages": [
+      "Ищу игру на ПК. Интересуют фантастика, космос"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "sci-fi",
+        "фантастика"
+      ],
+      [
+        "space",
+        "космос"
+      ]
+    ]
+  },
+  {
+    "id": "q035",
+    "group": "pair",
+    "messages": [
+      "Ищу игру на ПК. Интересуют хоррор, крафт"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "horror",
+        "хоррор",
+        "ужасы"
+      ],
+      [
+        "crafting",
+        "крафт"
+      ]
+    ]
+  },
+  {
+    "id": "q036",
+    "group": "pair",
+    "messages": [
+      "Ищу игру на ПК. Интересуют сюжет, приключение"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "story rich",
+        "история",
+        "сюжет"
+      ],
+      [
+        "adventure",
+        "приключение"
+      ]
+    ]
+  },
+  {
+    "id": "q037",
+    "group": "pair",
+    "messages": [
+      "Ищу игру на ПК. Интересуют головоломка, исследование"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "puzzle",
+        "головоломки",
+        "головоломка"
+      ],
+      [
+        "exploration",
+        "исследование"
+      ]
+    ]
+  },
+  {
+    "id": "q038",
+    "group": "pair",
+    "messages": [
+      "Ищу игру на ПК. Интересуют платформер, фантастика"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "platformer",
+        "2d platformer",
+        "3d platformer",
+        "платформер"
+      ],
+      [
+        "sci-fi",
+        "фантастика"
+      ]
+    ]
+  },
+  {
+    "id": "q039",
+    "group": "pair",
+    "messages": [
+      "Ищу игру на ПК. Интересуют экшен, аниме"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "action",
+        "экшен"
+      ],
+      [
+        "anime",
+        "аниме"
+      ]
+    ]
+  },
+  {
+    "id": "q040",
+    "group": "pair",
+    "messages": [
+      "Ищу игру на ПК. Интересуют выживание, атмосферная"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "survival",
+        "выживание"
+      ],
+      [
+        "atmospheric",
+        "атмосферная"
+      ]
+    ]
+  },
+  {
+    "id": "q041",
+    "group": "dialogue",
+    "messages": [
+      "Хочу игру на ПК, интересует шутер",
+      "А ещё важны атмосферная, военная"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "shooter",
+        "fps",
+        "шутер"
+      ],
+      [
+        "atmospheric",
+        "атмосферная"
+      ],
+      [
+        "war",
+        "война"
+      ]
+    ]
+  },
+  {
+    "id": "q042",
+    "group": "dialogue",
+    "messages": [
+      "Хочу игру на ПК, интересует ролевая",
+      "А ещё важны сюжет, приключение"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "rpg",
+        "ролевая"
+      ],
+      [
+        "story rich",
+        "история",
+        "сюжет"
+      ],
+      [
+        "adventure",
+        "приключение"
+      ]
+    ]
+  },
+  {
+    "id": "q043",
+    "group": "dialogue",
+    "messages": [
+      "Хочу игру на ПК, интересует стратегия",
+      "А ещё важны хоррор, космос"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "strategy",
+        "стратегия"
+      ],
+      [
+        "horror",
+        "хоррор",
+        "ужасы"
+      ],
+      [
+        "space",
+        "космос"
+      ]
+    ]
+  },
+  {
+    "id": "q044",
+    "group": "dialogue",
+    "messages": [
+      "Хочу игру на ПК, интересует симулятор",
+      "А ещё важны космос, пиксельная графика"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "simulation",
+        "симулятор"
+      ],
+      [
+        "space",
+        "космос"
+      ],
+      [
+        "pixel graphics",
+        "пиксель-арт"
+      ]
+    ]
+  },
+  {
+    "id": "q045",
+    "group": "dialogue",
+    "messages": [
+      "Хочу игру на ПК, интересует мрачная",
+      "А ещё важны приключение, расслабляющая"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "dark",
+        "мрачная",
+        "тёмная"
+      ],
+      [
+        "adventure",
+        "приключение"
+      ],
+      [
+        "relaxing",
+        "расслабляющая"
+      ]
+    ]
+  },
+  {
+    "id": "q046",
+    "group": "dialogue",
+    "messages": [
+      "Хочу игру на ПК, интересует атмосферная",
+      "А ещё важны юмор, приключение"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "atmospheric",
+        "атмосферная"
+      ],
+      [
+        "comedy",
+        "funny",
+        "юмор"
+      ],
+      [
+        "adventure",
+        "приключение"
+      ]
+    ]
+  },
+  {
+    "id": "q047",
+    "group": "dialogue",
+    "messages": [
+      "Хочу игру на ПК, интересует шутер",
+      "А ещё важны выживание, космос"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "shooter",
+        "fps",
+        "шутер"
+      ],
+      [
+        "survival",
+        "выживание"
+      ],
+      [
+        "space",
+        "космос"
+      ]
+    ]
+  },
+  {
+    "id": "q048",
+    "group": "dialogue",
+    "messages": [
+      "Хочу игру на ПК, интересует стратегия",
+      "А ещё важны рогалик, приключение"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "strategy",
+        "стратегия"
+      ],
+      [
+        "roguelike",
+        "roguelite",
+        "рогалик"
+      ],
+      [
+        "adventure",
+        "приключение"
+      ]
+    ]
+  },
+  {
+    "id": "q049",
+    "group": "dialogue",
+    "messages": [
+      "Хочу игру на ПК, интересует рогалик",
+      "А ещё важны юмор, пиксельная графика"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "roguelike",
+        "roguelite",
+        "рогалик"
+      ],
+      [
+        "comedy",
+        "funny",
+        "юмор"
+      ],
+      [
+        "pixel graphics",
+        "пиксель-арт"
+      ]
+    ]
+  },
+  {
+    "id": "q050",
+    "group": "dialogue",
+    "messages": [
+      "Хочу игру на ПК, интересует ролевая",
+      "А ещё важны сюжет, аниме"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "rpg",
+        "ролевая"
+      ],
+      [
+        "story rich",
+        "история",
+        "сюжет"
+      ],
+      [
+        "anime",
+        "аниме"
+      ]
+    ]
+  },
+  {
+    "id": "q051",
+    "group": "dialogue",
+    "messages": [
+      "Хочу игру на ПК, интересует стратегия",
+      "А ещё важны фантастика, расслабляющая"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "strategy",
+        "стратегия"
+      ],
+      [
+        "sci-fi",
+        "фантастика"
+      ],
+      [
+        "relaxing",
+        "расслабляющая"
+      ]
+    ]
+  },
+  {
+    "id": "q052",
+    "group": "dialogue",
+    "messages": [
+      "Хочу игру на ПК, интересует стратегия",
+      "А ещё важны юмор, приключение"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "strategy",
+        "стратегия"
+      ],
+      [
+        "comedy",
+        "funny",
+        "юмор"
+      ],
+      [
+        "adventure",
+        "приключение"
+      ]
+    ]
+  },
+  {
+    "id": "q053",
+    "group": "dialogue",
+    "messages": [
+      "Хочу игру на ПК, интересует симулятор",
+      "А ещё важны фэнтези, приключение"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "simulation",
+        "симулятор"
+      ],
+      [
+        "fantasy",
+        "фэнтези"
+      ],
+      [
+        "adventure",
+        "приключение"
+      ]
+    ]
+  },
+  {
+    "id": "q054",
+    "group": "dialogue",
+    "messages": [
+      "Хочу игру на ПК, интересует выживание",
+      "А ещё важны открытый мир, расслабляющая"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "survival",
+        "выживание"
+      ],
+      [
+        "open world",
+        "открытый мир"
+      ],
+      [
+        "relaxing",
+        "расслабляющая"
+      ]
+    ]
+  },
+  {
+    "id": "q055",
+    "group": "dialogue",
+    "messages": [
+      "Хочу игру на ПК, интересует выживание",
+      "А ещё важны экшен, открытый мир"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "survival",
+        "выживание"
+      ],
+      [
+        "action",
+        "экшен"
+      ],
+      [
+        "open world",
+        "открытый мир"
+      ]
+    ]
+  },
+  {
+    "id": "q056",
+    "group": "dialogue",
+    "messages": [
+      "Хочу игру на ПК, интересует хоррор",
+      "А ещё важны приключение, крафт"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "horror",
+        "хоррор",
+        "ужасы"
+      ],
+      [
+        "adventure",
+        "приключение"
+      ],
+      [
+        "crafting",
+        "крафт"
+      ]
+    ]
+  },
+  {
+    "id": "q057",
+    "group": "dialogue",
+    "messages": [
+      "Хочу игру на ПК, интересует шутер",
+      "А ещё важны платформер, хоррор"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "shooter",
+        "fps",
+        "шутер"
+      ],
+      [
+        "platformer",
+        "2d platformer",
+        "3d platformer",
+        "платформер"
+      ],
+      [
+        "horror",
+        "хоррор",
+        "ужасы"
+      ]
+    ]
+  },
+  {
+    "id": "q058",
+    "group": "dialogue",
+    "messages": [
+      "Хочу игру на ПК, интересует симулятор",
+      "А ещё важны сюжет, фантастика"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "simulation",
+        "симулятор"
+      ],
+      [
+        "story rich",
+        "история",
+        "сюжет"
+      ],
+      [
+        "sci-fi",
+        "фантастика"
+      ]
+    ]
+  },
+  {
+    "id": "q059",
+    "group": "dialogue",
+    "messages": [
+      "Хочу игру на ПК, интересует стратегия",
+      "А ещё важны рогалик, сюжет"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "strategy",
+        "стратегия"
+      ],
+      [
+        "roguelike",
+        "roguelite",
+        "рогалик"
+      ],
+      [
+        "story rich",
+        "история",
+        "сюжет"
+      ]
+    ]
+  },
+  {
+    "id": "q060",
+    "group": "dialogue",
+    "messages": [
+      "Хочу игру на ПК, интересует стратегия",
+      "А ещё важны головоломка, космос"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "strategy",
+        "стратегия"
+      ],
+      [
+        "puzzle",
+        "головоломки",
+        "головоломка"
+      ],
+      [
+        "space",
+        "космос"
+      ]
+    ]
+  },
+  {
+    "id": "q061",
+    "group": "negative",
+    "messages": [
+      "Ищу игру на ПК. Интересуют фантастика, расслабляющая, без хоррора"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "sci-fi",
+        "фантастика"
+      ],
+      [
+        "relaxing",
+        "расслабляющая"
+      ]
+    ],
+    "exclude": [
+      "horror",
+      "хоррор",
+      "ужасы"
+    ]
+  },
+  {
+    "id": "q062",
+    "group": "negative",
+    "messages": [
+      "Ищу игру на ПК. Интересуют юмор, открытый мир, без хоррора"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "comedy",
+        "funny",
+        "юмор"
+      ],
+      [
+        "open world",
+        "открытый мир"
+      ]
+    ],
+    "exclude": [
+      "horror",
+      "хоррор",
+      "ужасы"
+    ]
+  },
+  {
+    "id": "q063",
+    "group": "negative",
+    "messages": [
+      "Ищу игру на ПК. Интересуют головоломка, фэнтези, без хоррора"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "puzzle",
+        "головоломки",
+        "головоломка"
+      ],
+      [
+        "fantasy",
+        "фэнтези"
+      ]
+    ],
+    "exclude": [
+      "horror",
+      "хоррор",
+      "ужасы"
+    ]
+  },
+  {
+    "id": "q064",
+    "group": "negative",
+    "messages": [
+      "Ищу игру на ПК. Интересуют пиксельная графика, аниме, без хоррора"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "pixel graphics",
+        "пиксель-арт"
+      ],
+      [
+        "anime",
+        "аниме"
+      ]
+    ],
+    "exclude": [
+      "horror",
+      "хоррор",
+      "ужасы"
+    ]
+  },
+  {
+    "id": "q065",
+    "group": "negative",
+    "messages": [
+      "Ищу игру на ПК. Интересуют пошаговая, детектив, без хоррора"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "turn-based",
+        "turn-based strategy",
+        "turn-based combat",
+        "turn-based tactics",
+        "пошаговая"
+      ],
+      [
+        "detective",
+        "детектив"
+      ]
+    ],
+    "exclude": [
+      "horror",
+      "хоррор",
+      "ужасы"
+    ]
+  },
+  {
+    "id": "q066",
+    "group": "negative",
+    "messages": [
+      "Ищу игру на ПК. Интересуют рогалик, исследование, без хоррора"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "roguelike",
+        "roguelite",
+        "рогалик"
+      ],
+      [
+        "exploration",
+        "исследование"
+      ]
+    ],
+    "exclude": [
+      "horror",
+      "хоррор",
+      "ужасы"
+    ]
+  },
+  {
+    "id": "q067",
+    "group": "negative",
+    "messages": [
+      "Ищу игру на ПК. Интересуют выживание, юмор, без хоррора"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "survival",
+        "выживание"
+      ],
+      [
+        "comedy",
+        "funny",
+        "юмор"
+      ]
+    ],
+    "exclude": [
+      "horror",
+      "хоррор",
+      "ужасы"
+    ]
+  },
+  {
+    "id": "q068",
+    "group": "negative",
+    "messages": [
+      "Ищу игру на ПК. Интересуют стратегия, экшен, без хоррора"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "strategy",
+        "стратегия"
+      ],
+      [
+        "action",
+        "экшен"
+      ]
+    ],
+    "exclude": [
+      "horror",
+      "хоррор",
+      "ужасы"
+    ]
+  },
+  {
+    "id": "q069",
+    "group": "negative",
+    "messages": [
+      "Ищу игру на ПК. Интересуют стелс, военная, без хоррора"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "stealth",
+        "стелс"
+      ],
+      [
+        "war",
+        "война"
+      ]
+    ],
+    "exclude": [
+      "horror",
+      "хоррор",
+      "ужасы"
+    ]
+  },
+  {
+    "id": "q070",
+    "group": "negative",
+    "messages": [
+      "Ищу игру на ПК. Интересуют экшен, расслабляющая, без хоррора"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "action",
+        "экшен"
+      ],
+      [
+        "relaxing",
+        "расслабляющая"
+      ]
+    ],
+    "exclude": [
+      "horror",
+      "хоррор",
+      "ужасы"
+    ]
+  },
+  {
+    "id": "q071",
+    "group": "negative",
+    "messages": [
+      "Ищу игру на ПК. Интересуют юмор, мрачная, без хоррора"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "comedy",
+        "funny",
+        "юмор"
+      ],
+      [
+        "dark",
+        "мрачная",
+        "тёмная"
+      ]
+    ],
+    "exclude": [
+      "horror",
+      "хоррор",
+      "ужасы"
+    ]
+  },
+  {
+    "id": "q072",
+    "group": "negative",
+    "messages": [
+      "Ищу игру на ПК. Интересуют ролевая, расслабляющая, без хоррора"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "rpg",
+        "ролевая"
+      ],
+      [
+        "relaxing",
+        "расслабляющая"
+      ]
+    ],
+    "exclude": [
+      "horror",
+      "хоррор",
+      "ужасы"
+    ]
+  },
+  {
+    "id": "q073",
+    "group": "negative",
+    "messages": [
+      "Ищу игру на ПК. Интересуют исследование, сюжет, без хоррора"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "exploration",
+        "исследование"
+      ],
+      [
+        "story rich",
+        "история",
+        "сюжет"
+      ]
+    ],
+    "exclude": [
+      "horror",
+      "хоррор",
+      "ужасы"
+    ]
+  },
+  {
+    "id": "q074",
+    "group": "negative",
+    "messages": [
+      "Ищу игру на ПК. Интересуют головоломка, аниме, без хоррора"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "puzzle",
+        "головоломки",
+        "головоломка"
+      ],
+      [
+        "anime",
+        "аниме"
+      ]
+    ],
+    "exclude": [
+      "horror",
+      "хоррор",
+      "ужасы"
+    ]
+  },
+  {
+    "id": "q075",
+    "group": "negative",
+    "messages": [
+      "Ищу игру на ПК. Интересуют стратегия, юмор, без хоррора"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "strategy",
+        "стратегия"
+      ],
+      [
+        "comedy",
+        "funny",
+        "юмор"
+      ]
+    ],
+    "exclude": [
+      "horror",
+      "хоррор",
+      "ужасы"
+    ]
+  },
+  {
+    "id": "q076",
+    "group": "negative",
+    "messages": [
+      "Ищу игру на ПК. Интересуют головоломка, фантастика, без хоррора"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "puzzle",
+        "головоломки",
+        "головоломка"
+      ],
+      [
+        "sci-fi",
+        "фантастика"
+      ]
+    ],
+    "exclude": [
+      "horror",
+      "хоррор",
+      "ужасы"
+    ]
+  },
+  {
+    "id": "q077",
+    "group": "negative",
+    "messages": [
+      "Ищу игру на ПК. Интересуют космос, приключение, без хоррора"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "space",
+        "космос"
+      ],
+      [
+        "adventure",
+        "приключение"
+      ]
+    ],
+    "exclude": [
+      "horror",
+      "хоррор",
+      "ужасы"
+    ]
+  },
+  {
+    "id": "q078",
+    "group": "negative",
+    "messages": [
+      "Ищу игру на ПК. Интересуют шутер, аниме, без хоррора"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "shooter",
+        "fps",
+        "шутер"
+      ],
+      [
+        "anime",
+        "аниме"
+      ]
+    ],
+    "exclude": [
+      "horror",
+      "хоррор",
+      "ужасы"
+    ]
+  },
+  {
+    "id": "q079",
+    "group": "negative",
+    "messages": [
+      "Ищу игру на ПК. Интересуют шутер, экшен, без хоррора"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "shooter",
+        "fps",
+        "шутер"
+      ],
+      [
+        "action",
+        "экшен"
+      ]
+    ],
+    "exclude": [
+      "horror",
+      "хоррор",
+      "ужасы"
+    ]
+  },
+  {
+    "id": "q080",
+    "group": "negative",
+    "messages": [
+      "Ищу игру на ПК. Интересуют ролевая, космос, без хоррора"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "rpg",
+        "ролевая"
+      ],
+      [
+        "space",
+        "космос"
+      ]
+    ],
+    "exclude": [
+      "horror",
+      "хоррор",
+      "ужасы"
+    ]
+  },
+  {
+    "id": "q081",
+    "group": "time",
+    "messages": [
+      "Ищу игру на ПК. Интересуют хоррор, детектив, до 15 часов"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "horror",
+        "хоррор",
+        "ужасы"
+      ],
+      [
+        "detective",
+        "детектив"
+      ]
+    ],
+    "limit": 15
+  },
+  {
+    "id": "q082",
+    "group": "time",
+    "messages": [
+      "Ищу игру на ПК. Интересуют атмосферная, военная, до 15 часов"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "atmospheric",
+        "атмосферная"
+      ],
+      [
+        "war",
+        "война"
+      ]
+    ],
+    "limit": 15
+  },
+  {
+    "id": "q083",
+    "group": "time",
+    "messages": [
+      "Ищу игру на ПК. Интересуют хоррор, стелс, до 15 часов"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "horror",
+        "хоррор",
+        "ужасы"
+      ],
+      [
+        "stealth",
+        "стелс"
+      ]
+    ],
+    "limit": 15
+  },
+  {
+    "id": "q084",
+    "group": "time",
+    "messages": [
+      "Ищу игру на ПК. Интересуют фантастика, тактика, до 15 часов"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "sci-fi",
+        "фантастика"
+      ],
+      [
+        "tactical",
+        "тактика"
+      ]
+    ],
+    "limit": 15
+  },
+  {
+    "id": "q085",
+    "group": "time",
+    "messages": [
+      "Ищу игру на ПК. Интересуют хоррор, атмосферная, до 15 часов"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "horror",
+        "хоррор",
+        "ужасы"
+      ],
+      [
+        "atmospheric",
+        "атмосферная"
+      ]
+    ],
+    "limit": 15
+  },
+  {
+    "id": "q086",
+    "group": "time",
+    "messages": [
+      "Ищу игру на ПК. Интересуют платформер, аниме, до 15 часов"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "platformer",
+        "2d platformer",
+        "3d platformer",
+        "платформер"
+      ],
+      [
+        "anime",
+        "аниме"
+      ]
+    ],
+    "limit": 15
+  },
+  {
+    "id": "q087",
+    "group": "time",
+    "messages": [
+      "Ищу игру на ПК. Интересуют шутер, космос, до 15 часов"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "shooter",
+        "fps",
+        "шутер"
+      ],
+      [
+        "space",
+        "космос"
+      ]
+    ],
+    "limit": 15
+  },
+  {
+    "id": "q088",
+    "group": "time",
+    "messages": [
+      "Ищу игру на ПК. Интересуют фантастика, мрачная, до 15 часов"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "sci-fi",
+        "фантастика"
+      ],
+      [
+        "dark",
+        "мрачная",
+        "тёмная"
+      ]
+    ],
+    "limit": 15
+  },
+  {
+    "id": "q089",
+    "group": "time",
+    "messages": [
+      "Ищу игру на ПК. Интересуют шутер, фэнтези, до 15 часов"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "shooter",
+        "fps",
+        "шутер"
+      ],
+      [
+        "fantasy",
+        "фэнтези"
+      ]
+    ],
+    "limit": 15
+  },
+  {
+    "id": "q090",
+    "group": "time",
+    "messages": [
+      "Ищу игру на ПК. Интересуют фантастика, аниме, до 15 часов"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "sci-fi",
+        "фантастика"
+      ],
+      [
+        "anime",
+        "аниме"
+      ]
+    ],
+    "limit": 15
+  },
+  {
+    "id": "q091",
+    "group": "coop",
+    "messages": [
+      "Ищу игру на ПК. Интересуют выживание, хоррор, играем вместе"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "survival",
+        "выживание"
+      ],
+      [
+        "horror",
+        "хоррор",
+        "ужасы"
+      ]
+    ],
+    "coop": true
+  },
+  {
+    "id": "q092",
+    "group": "coop",
+    "messages": [
+      "Ищу игру на ПК. Интересуют стратегия, головоломка, играем вместе"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "strategy",
+        "стратегия"
+      ],
+      [
+        "puzzle",
+        "головоломки",
+        "головоломка"
+      ]
+    ],
+    "coop": true
+  },
+  {
+    "id": "q093",
+    "group": "coop",
+    "messages": [
+      "Ищу игру на ПК. Интересуют шутер, военная, играем вместе"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "shooter",
+        "fps",
+        "шутер"
+      ],
+      [
+        "war",
+        "война"
+      ]
+    ],
+    "coop": true
+  },
+  {
+    "id": "q094",
+    "group": "coop",
+    "messages": [
+      "Ищу игру на ПК. Интересуют выживание, военная, играем вместе"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "survival",
+        "выживание"
+      ],
+      [
+        "war",
+        "война"
+      ]
+    ],
+    "coop": true
+  },
+  {
+    "id": "q095",
+    "group": "coop",
+    "messages": [
+      "Ищу игру на ПК. Интересуют рогалик, расслабляющая, играем вместе"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "roguelike",
+        "roguelite",
+        "рогалик"
+      ],
+      [
+        "relaxing",
+        "расслабляющая"
+      ]
+    ],
+    "coop": true
+  },
+  {
+    "id": "q096",
+    "group": "coop",
+    "messages": [
+      "Ищу игру на ПК. Интересуют хоррор, фантастика, играем вместе"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "horror",
+        "хоррор",
+        "ужасы"
+      ],
+      [
+        "sci-fi",
+        "фантастика"
+      ]
+    ],
+    "coop": true
+  },
+  {
+    "id": "q097",
+    "group": "coop",
+    "messages": [
+      "Ищу игру на ПК. Интересуют стратегия, пиксельная графика, играем вместе"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "strategy",
+        "стратегия"
+      ],
+      [
+        "pixel graphics",
+        "пиксель-арт"
+      ]
+    ],
+    "coop": true
+  },
+  {
+    "id": "q098",
+    "group": "coop",
+    "messages": [
+      "Ищу игру на ПК. Интересуют приключение, аниме, играем вместе"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "adventure",
+        "приключение"
+      ],
+      [
+        "anime",
+        "аниме"
+      ]
+    ],
+    "coop": true
+  },
+  {
+    "id": "q099",
+    "group": "coop",
+    "messages": [
+      "Ищу игру на ПК. Интересуют фэнтези, открытый мир, играем вместе"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "fantasy",
+        "фэнтези"
+      ],
+      [
+        "open world",
+        "открытый мир"
+      ]
+    ],
+    "coop": true
+  },
+  {
+    "id": "q100",
+    "group": "coop",
+    "messages": [
+      "Ищу игру на ПК. Интересуют рогалик, юмор, играем вместе"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "roguelike",
+        "roguelite",
+        "рогалик"
+      ],
+      [
+        "comedy",
+        "funny",
+        "юмор"
+      ]
+    ],
+    "coop": true
+  },
+  {
+    "id": "q101",
+    "group": "free",
+    "messages": [
+      "Ищу игру на ПК. Интересуют детектив, бесплатно"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "detective",
+        "детектив"
+      ]
+    ],
+    "free": true
+  },
+  {
+    "id": "q102",
+    "group": "free",
+    "messages": [
+      "Ищу игру на ПК. Интересуют тактика, бесплатно"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "tactical",
+        "тактика"
+      ]
+    ],
+    "free": true
+  },
+  {
+    "id": "q103",
+    "group": "free",
+    "messages": [
+      "Ищу игру на ПК. Интересуют платформер, бесплатно"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "platformer",
+        "2d platformer",
+        "3d platformer",
+        "платформер"
+      ]
+    ],
+    "free": true
+  },
+  {
+    "id": "q104",
+    "group": "free",
+    "messages": [
+      "Ищу игру на ПК. Интересуют исследование, бесплатно"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "exploration",
+        "исследование"
+      ]
+    ],
+    "free": true
+  },
+  {
+    "id": "q105",
+    "group": "free",
+    "messages": [
+      "Ищу игру на ПК. Интересуют аниме, бесплатно"
+    ],
+    "platform": "PC",
+    "required": [
+      [
+        "anime",
+        "аниме"
+      ]
+    ],
+    "free": true
+  },
+  {
+    "id": "q106",
+    "group": "console",
+    "messages": [
+      "Ищу игру на Switch. Интересуют головоломка"
+    ],
+    "platform": "Switch",
+    "required": [
+      [
+        "puzzle",
+        "головоломки",
+        "головоломка"
+      ]
+    ]
+  },
+  {
+    "id": "q107",
+    "group": "console",
+    "messages": [
+      "Ищу игру на Switch. Интересуют платформер"
+    ],
+    "platform": "Switch",
+    "required": [
+      [
+        "platformer",
+        "2d platformer",
+        "3d platformer",
+        "платформер"
+      ]
+    ]
+  },
+  {
+    "id": "q108",
+    "group": "console",
+    "messages": [
+      "Ищу игру на Switch. Интересуют экшен"
+    ],
+    "platform": "Switch",
+    "required": [
+      [
+        "action",
+        "экшен"
+      ]
+    ]
+  },
+  {
+    "id": "q109",
+    "group": "console",
+    "messages": [
+      "Ищу игру на Switch. Интересуют исследование"
+    ],
+    "platform": "Switch",
+    "required": [
+      [
+        "exploration",
+        "исследование"
+      ]
+    ]
+  },
+  {
+    "id": "q110",
+    "group": "console",
+    "messages": [
+      "Ищу игру на Switch. Интересуют приключение"
+    ],
+    "platform": "Switch",
+    "required": [
+      [
+        "adventure",
+        "приключение"
+      ]
+    ]
+  },
+  {
+    "id": "q111",
+    "group": "console",
+    "messages": [
+      "Ищу игру на PlayStation. Интересуют головоломка"
+    ],
+    "platform": "PlayStation",
+    "required": [
+      [
+        "puzzle",
+        "головоломки",
+        "головоломка"
+      ]
+    ]
+  },
+  {
+    "id": "q112",
+    "group": "console",
+    "messages": [
+      "Ищу игру на PlayStation. Интересуют платформер"
+    ],
+    "platform": "PlayStation",
+    "required": [
+      [
+        "platformer",
+        "2d platformer",
+        "3d platformer",
+        "платформер"
+      ]
+    ]
+  },
+  {
+    "id": "q113",
+    "group": "console",
+    "messages": [
+      "Ищу игру на PlayStation. Интересуют экшен"
+    ],
+    "platform": "PlayStation",
+    "required": [
+      [
+        "action",
+        "экшен"
+      ]
+    ]
+  },
+  {
+    "id": "q114",
+    "group": "console",
+    "messages": [
+      "Ищу игру на PlayStation. Интересуют исследование"
+    ],
+    "platform": "PlayStation",
+    "required": [
+      [
+        "exploration",
+        "исследование"
+      ]
+    ]
+  },
+  {
+    "id": "q115",
+    "group": "console",
+    "messages": [
+      "Ищу игру на PlayStation. Интересуют приключение"
+    ],
+    "platform": "PlayStation",
+    "required": [
+      [
+        "adventure",
+        "приключение"
+      ]
+    ]
+  },
+  {
+    "id": "q116",
+    "group": "console",
+    "messages": [
+      "Ищу игру на Xbox. Интересуют головоломка"
+    ],
+    "platform": "Xbox",
+    "required": [
+      [
+        "puzzle",
+        "головоломки",
+        "головоломка"
+      ]
+    ]
+  },
+  {
+    "id": "q117",
+    "group": "console",
+    "messages": [
+      "Ищу игру на Xbox. Интересуют платформер"
+    ],
+    "platform": "Xbox",
+    "required": [
+      [
+        "platformer",
+        "2d platformer",
+        "3d platformer",
+        "платформер"
+      ]
+    ]
+  },
+  {
+    "id": "q118",
+    "group": "console",
+    "messages": [
+      "Ищу игру на Xbox. Интересуют экшен"
+    ],
+    "platform": "Xbox",
+    "required": [
+      [
+        "action",
+        "экшен"
+      ]
+    ]
+  },
+  {
+    "id": "q119",
+    "group": "console",
+    "messages": [
+      "Ищу игру на Xbox. Интересуют исследование"
+    ],
+    "platform": "Xbox",
+    "required": [
+      [
+        "exploration",
+        "исследование"
+      ]
+    ]
+  },
+  {
+    "id": "q120",
+    "group": "console",
+    "messages": [
+      "Ищу игру на Xbox. Интересуют приключение"
+    ],
+    "platform": "Xbox",
+    "required": [
+      [
+        "adventure",
+        "приключение"
+      ]
+    ]
+  }
+]

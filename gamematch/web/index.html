@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GameMatch AI — подбор игр</title>
+<meta name="color-scheme" content="light dark">
+<script>
+
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('gamematch.theme'); } catch (e) {}
+    if (!t) t = 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+<style>
+  :root {
+    --bg: #ffffff; --bg2: #f6f6f9; --panel: #f9f9fc; --text: #17171c; --muted: #6a6a77; --border: #e3e3ea;
+    --accent: #6366f1; --accent2: #8b5cf6; --accent-soft: rgba(99, 102, 241, .1);
+    --user: #eceeff; --card: #ffffff; --chip: #f0f0f6; --ok: #1f9d55; --bad: #d64545;
+    --shadow: 0 1px 2px rgba(20, 20, 40, .05), 0 10px 30px rgba(20, 20, 40, .07);
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  }
+  [data-theme="dark"] {
+    --bg: #1f1f25; --bg2: #16161a; --panel: #1a1a1f; --text: #ececf2; --muted: #9b9ba8; --border: #34343d;
+    --accent: #7c7ff5; --accent2: #a78bfa; --accent-soft: rgba(124, 127, 245, .16);
+    --user: #2c2e4d; --card: #272730; --chip: #33333d;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 30px rgba(0, 0, 0, .35);
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { font-family: var(--font); background: var(--bg); color: var(--text); font-size: 15px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  .app { display: flex; height: 100vh; height: 100dvh; }
+
+  
+  .sidebar { width: 272px; flex: none; background: var(--bg2); border-right: 1px solid var(--border); display: flex; flex-direction: column; padding: 14px 12px; transition: transform .25s ease; z-index: 30; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; padding: 4px 8px 14px; }
+  .logo { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; font-size: 18px; color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent2)); box-shadow: 0 4px 14px rgba(99, 102, 241, .4); }
+  .btn-new { display: flex; align-items: center; gap: 8px; width: 100%; padding: 10px 12px; border: 1px solid var(--border); background: var(--bg); border-radius: 12px; font-weight: 600; transition: .15s; }
+  .btn-new:hover { border-color: var(--accent); background: var(--accent-soft); }
+  .hist-title { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding: 18px 8px 6px; }
+  #history { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; margin: 0 -4px; padding: 0 4px; }
+  .hist-item { display: flex; align-items: center; gap: 6px; padding: 8px 10px; border-radius: 10px; border: 0; background: transparent; text-align: left; width: 100%; }
+  .hist-item:hover { background: var(--accent-soft); }
+  .hist-item.active { background: var(--accent-soft); font-weight: 600; }
+  .hist-item span.t { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hist-item .del { opacity: 0; border: 0; background: transparent; color: var(--muted); padding: 0 4px; border-radius: 6px; font-size: 16px; }
+  .hist-item:hover .del { opacity: 1; }
+  .hist-item .del:hover { color: var(--bad); }
+  .hist-empty { color: var(--muted); font-size: 13px; padding: 6px 10px; }
+  .side-foot { border-top: 1px solid var(--border); padding-top: 12px; display: grid; gap: 8px; }
+  .side-foot button { display: flex; align-items: center; gap: 8px; border: 0; background: transparent; padding: 8px 10px; border-radius: 10px; text-align: left; }
+  .side-foot button:hover { background: var(--accent-soft); }
+  .status { font-size: 12px; color: var(--muted); padding: 0 10px; }
+  .status b { color: var(--text); font-weight: 600; }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; background: var(--muted); }
+  .dot.on { background: var(--ok); }
+  .overlay { display: none; }
+
+  
+  .main { flex: 1; min-width: 0; display: flex; flex-direction: column; background: var(--bg); }
+  .topbar { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-bottom: 1px solid var(--border); min-height: 52px; }
+  .topbar .title { font-weight: 600; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .icon-btn { display: none; border: 0; background: transparent; font-size: 22px; padding: 2px 8px; border-radius: 8px; }
+  .scroll { flex: 1; overflow-y: auto; scroll-behavior: smooth; }
+  .thread { max-width: 860px; margin: 0 auto; padding: 20px 20px 8px; }
+
+  
+  .welcome { min-height: calc(100% - 20px); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 30px 0; }
+  .welcome .logo { width: 60px; height: 60px; font-size: 32px; border-radius: 18px; margin-bottom: 18px; }
+  .welcome h1 { font-size: 30px; margin: 0 0 8px; letter-spacing: -.02em; }
+  .welcome p { color: var(--muted); margin: 0 0 26px; max-width: 560px; }
+  .suggest { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; width: 100%; max-width: 760px; }
+  .suggest button { text-align: left; padding: 14px 16px; border: 1px solid var(--border); background: var(--card); border-radius: 14px; transition: .15s; display: flex; gap: 10px; align-items: flex-start; }
+  .suggest button:hover { border-color: var(--accent); transform: translateY(-1px); box-shadow: var(--shadow); }
+  .suggest .e { font-size: 22px; line-height: 1.2; }
+  .suggest .s { font-size: 14px; }
+  .suggest .s small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+
+  
+  .msg { display: flex; gap: 12px; margin: 18px 0; animation: rise .3s ease both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .msg.user { justify-content: flex-end; }
+  .msg.user .bubble { background: var(--user); padding: 10px 16px; border-radius: 18px 18px 4px 18px; max-width: 80%; white-space: pre-wrap; word-wrap: break-word; }
+  .avatar { width: 30px; height: 30px; border-radius: 9px; flex: none; display: grid; place-items: center; font-size: 16px; color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent2)); margin-top: 2px; }
+  .msg.bot .content { flex: 1; min-width: 0; }
+  .prose p { margin: 0 0 10px; }
+  .prose p:last-child { margin-bottom: 0; }
+  .prose ul { margin: 0 0 10px; padding-left: 22px; }
+  .prose code { background: var(--chip); padding: 1px 6px; border-radius: 6px; font-size: 13px; }
+  .note { color: var(--muted); font-size: 13px; margin-top: 10px; }
+  .typing { display: inline-flex; gap: 5px; padding: 10px 2px; }
+  .typing i { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); animation: bounce 1.2s infinite ease-in-out; }
+  .typing i:nth-child(2) { animation-delay: .15s; } .typing i:nth-child(3) { animation-delay: .3s; }
+  @keyframes bounce { 0%, 60%, 100% { transform: translateY(0); opacity: .4; } 30% { transform: translateY(-5px); opacity: 1; } }
+  .tools { display: flex; gap: 4px; margin-top: 8px; }
+  .tools button { border: 0; background: transparent; color: var(--muted); padding: 4px 8px; border-radius: 8px; font-size: 13px; }
+  .tools button:hover { background: var(--accent-soft); color: var(--text); }
+  .tools button.on { color: var(--accent); }
+  .quick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .quick button { border: 1px solid var(--border); background: var(--card); padding: 6px 13px; border-radius: 999px; font-size: 13px; transition: .15s; }
+  .quick button:hover { border-color: var(--accent); background: var(--accent-soft); }
+
+  
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; margin-top: 14px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow); animation: rise .4s ease both; }
+  .cover { position: relative; aspect-ratio: 460 / 215; background: var(--g); display: grid; place-items: center; overflow: hidden; }
+  .cover .emoji { font-size: 46px; filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .4)); }
+  .cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .cover .rank { position: absolute; top: 8px; left: 8px; background: rgba(0, 0, 0, .66); color: #fff; font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 8px; }
+  .cover .score { position: absolute; right: 8px; bottom: 8px; background: rgba(0, 0, 0, .66); color: #fff; font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 8px; }
+  .cbody { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .cbody h3 { margin: 0; font-size: 17px; line-height: 1.3; }
+  .cbody h3 small { font-weight: 400; color: var(--muted); font-size: 13px; }
+  .plats, .chips, .facts { display: flex; flex-wrap: wrap; gap: 6px; }
+  .plat { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); letter-spacing: .02em; }
+  .chip { font-size: 12px; padding: 2px 9px; border-radius: 999px; background: var(--chip); color: var(--text); }
+  .chip.g { background: var(--accent-soft); color: var(--accent); }
+  .fact { font-size: 12px; color: var(--muted); }
+  .fact b { color: var(--text); font-weight: 600; }
+  .why { font-size: 14px; margin: 0; }
+  .why b { color: var(--accent); }
+  .actions { display: flex; gap: 8px; margin-top: auto; padding-top: 4px; }
+  .actions button, .actions a { font-size: 13px; font-weight: 600; padding: 7px 12px; border-radius: 10px; border: 1px solid var(--border); background: transparent; text-decoration: none; color: var(--text); display: inline-flex; align-items: center; gap: 4px; }
+  .actions button.primary { background: linear-gradient(135deg, var(--accent), var(--accent2)); border-color: transparent; color: #fff; }
+  .actions button:hover, .actions a:hover { border-color: var(--accent); }
+  .details { border-top: 1px dashed var(--border); padding-top: 10px; font-size: 14px; }
+  .details p { margin: 0 0 8px; } .details .src { font-size: 12px; color: var(--muted); }
+  .skeleton { height: 12px; border-radius: 6px; background: linear-gradient(90deg, var(--chip), var(--border), var(--chip)); background-size: 200% 100%; animation: shimmer 1.2s infinite; margin: 8px 0; }
+  @keyframes shimmer { to { background-position: -200% 0; } }
+
+  
+  .composer-wrap { padding: 8px 16px calc(12px + env(safe-area-inset-bottom)); background: linear-gradient(to top, var(--bg) 70%, transparent); }
+  .platforms { max-width: 860px; margin: 0 auto 8px; display: flex; gap: 6px; overflow-x: auto; padding: 2px 4px; scrollbar-width: none; }
+  .platforms::-webkit-scrollbar { display: none; }
+  .platforms button { flex: none; border: 1px solid var(--border); background: var(--card); border-radius: 999px; padding: 4px 12px; font-size: 13px; transition: .15s; }
+  .platforms button:hover { border-color: var(--accent); }
+  .platforms button.on { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  .composer { max-width: 860px; margin: 0 auto; display: flex; align-items: flex-end; gap: 8px; background: var(--card); border: 1px solid var(--border); border-radius: 22px; padding: 8px 8px 8px 18px; box-shadow: var(--shadow); transition: border-color .15s; }
+  .composer:focus-within { border-color: var(--accent); }
+  .composer textarea { flex: 1; border: 0; outline: 0; resize: none; background: transparent; color: var(--text); font: inherit; max-height: 200px; padding: 8px 0; line-height: 1.5; }
+  .composer textarea::placeholder { color: var(--muted); }
+  #send { width: 38px; height: 38px; border-radius: 50%; border: 0; flex: none; font-size: 18px; font-weight: 700; color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent2)); transition: .15s; }
+  #send:disabled { opacity: .35; cursor: default; }
+  .hint { max-width: 860px; margin: 8px auto 0; text-align: center; font-size: 12px; color: var(--muted); }
+
+  
+  @media (max-width: 860px) {
+    .sidebar { position: fixed; inset: 0 auto 0 0; transform: translateX(-100%); box-shadow: var(--shadow); }
+    .sidebar.open { transform: none; }
+    .overlay.show { display: block; position: fixed; inset: 0; background: rgba(0, 0, 0, .4); z-index: 20; }
+    .icon-btn { display: block; }
+    .thread { padding: 14px 12px 4px; }
+    .welcome h1 { font-size: 24px; }
+    .msg.user .bubble { max-width: 92%; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+  
+:root{--accent:#5d43cb;--accent2:#8960df;--text:#171b2b;--bg:#f4f5fb;--bg2:#fff;--border:#dddfea;--muted:#60677a;--mint:#00755e}
+[data-theme=dark]{--bg:#10131e;--bg2:#0b0e18;--card:#191e2d;--panel:#161b2a;--text:#f4f5ff;--muted:#abb3cc;--border:#30374b;--accent:#a994ff;--accent2:#7954db;--chip:#242b3e;--user:#352d5c;--mint:#68e0bf;--shadow:0 10px 24px #07091438}
+.sidebar{padding:21px 16px}.logo,.avatar{font:900 13px monospace;letter-spacing:-1px;background:#7657df;color:white;border-radius:10px}
+.brand{font-size:19px;letter-spacing:-.7px}.btn-new,#send,.platforms button.on,.actions .primary{background:#694adb;color:white;border:0}
+.btn-new{margin:10px 0;padding:12px 16px}.btn-new:hover,#send:hover,.actions .primary:hover{background:#5436c5}
+.topbar{padding:13px 24px;min-height:64px}.metricsLink{display:inline-flex;align-items:center;gap:8px;color:var(--text);font-size:14px;font-weight:600;text-decoration:none;padding:7px 13px;border:1px solid var(--border);border-radius:10px;background:var(--card)}
+.metricsLink:hover{border-color:var(--accent)}.metricsLink svg{color:var(--mint)}
+.thread{max-width:1000px;padding:24px 32px}.welcome{padding:0;text-align:left;align-items:stretch}
+.scene{position:relative;isolation:isolate;overflow:hidden;padding:38px 32px;border-radius:24px;background:#22234a;color:white;min-height:214px;display:flex;flex-direction:column;justify-content:center}
+.scene svg{position:absolute;inset:0;width:100%;height:100%;z-index:-2}.scene:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#181937 0%,#1b1b3cdb 33%,transparent 78%);z-index:-1}
+.scene h1{max-width:65%;font-size:clamp(30px,3.8vw,48px);font-weight:750;line-height:1.04;letter-spacing:-.045em;margin:12px 0}
+.scene p{color:#d7dcfa;max-width:54%;margin:0;font-size:15px}.eyebrow{font:bold 11px monospace;letter-spacing:2px;color:#88f5cf}
+.welcome h2{font-size:17px;margin:24px 0 12px}.suggest{max-width:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.suggest button{align-items:center;min-height:82px;padding:14px;gap:14px}.suggest .e{width:42px;height:42px;display:grid;place-items:center;flex:none;border-radius:12px;background:var(--accent-soft);font:700 15px monospace;color:var(--accent)}
+.suggest .s{font-size:15px;font-weight:600;line-height:1.35}.suggest small{font-weight:400}.suggest button:after{content:"↗";margin-left:auto;color:var(--muted)}
+.composer,.platforms,.hint{max-width:936px}.composer-wrap{padding:10px 28px 14px}.composer{border-radius:18px;background:var(--card);padding:12px 14px}
+.platforms button{padding:6px 13px}.platforms button.on:hover{background:#5534b9}.card{border-radius:18px}.cbody{padding:17px;gap:10px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.runinfo{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12px;color:var(--muted);margin:7px 0}.runinfo b{color:var(--mint)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.content{min-width:0}.prose,.why,.details{overflow-wrap:anywhere}
+@media(max-width:720px){.topbar{padding:9px 12px}.thread{padding:14px}.scene{padding:24px 18px;min-height:175px}.scene h1{max-width:88%;font-size:31px}.scene p{font-size:13px;max-width:78%}.scene:before{background:linear-gradient(90deg,#171834,#17183465)}.cards,.suggest{grid-template-columns:1fr}.suggest button{min-height:64px;padding:11px}.composer-wrap{padding:8px 12px 10px}.metricsLink{padding:6px 9px}.hint{font-size:11px}.avatar{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar" aria-label="Чаты">
+    <div class="brand"><span class="logo">G+</span> GameMatch AI</div>
+    <button class="btn-new" id="newChat" type="button">＋ Новый чат</button>
+    <div class="hist-title">История</div>
+    <nav id="history"></nav>
+    <div class="side-foot">
+      <button id="themeBtn" type="button">◐　Сменить тему</button>
+      <div class="status" id="status">Подключаюсь…</div>
+    </div>
+  </aside>
+  <div class="overlay" id="overlay"></div>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="icon-btn" id="menuBtn" type="button" aria-label="Меню">☰</button>
+      <div class="title" id="chatTitle">Новый чат</div>
+    <a class="metricsLink" href="/metrics" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="2.7"><path d="M3 14V8 M8 14V2 M13 14V5"/></svg>Метрики ↗</a></header>
+    <section class="scroll" id="scroll"><div class="thread" id="thread"></div></section>
+    <footer class="composer-wrap">
+      <div class="platforms" id="platforms" role="group" aria-label="Платформа"></div>
+      <form class="composer" id="form" autocomplete="off">
+        <textarea id="input" maxlength="2000" rows="1" placeholder="Опишите игру своими словами: жанр, настроение, на что похоже…" aria-label="Сообщение"></textarea>
+        <button id="send" type="submit" aria-label="Отправить" disabled>↑</button>
+      </form>
+      <div class="hint">GameMatch AI может ошибаться — цену и наличие на платформе проверяйте в магазине.</div>
+    </footer>
+  </main>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var STORE = 'gamematch.chats.v2';
+  var PLATFORMS = [['any', 'Все платформы'], ['PC', 'ПК'], ['PlayStation', 'PlayStation'], ['Xbox', 'Xbox'], ['Switch', 'Switch'], ['Mobile', 'Телефон']];
+  var PLAT_SHORT = { PC: 'ПК', PlayStation: 'PlayStation', Xbox: 'Xbox', Switch: 'Switch', Mobile: 'Mobile' };
+  var SUGGEST = [
+    ['01','Космическая стратегия с исследованием','Жанр и сеттинг'],
+    ['02','Кооперативный платформер на ПК','Вместе с друзьями'],
+    ['03','Как Hollow Knight, но короче','По любимой игре'],
+    ['04','Детектив с сюжетом без хоррора','С исключениями']
+  ];
+  var ICONS = [['horror', '👻'], ['хоррор', '👻'], ['zombie', '🧟'], ['roguelike', '🎲'], ['рогалик', '🎲'], ['metroidvania', '🗺️'], ['souls', '⚔️'],
+    ['fps', '🔫'], ['shooter', '🔫'], ['шутер', '🔫'], ['racing', '🏎️'], ['гонки', '🏎️'], ['farming', '🌾'], ['ферма', '🌾'], ['city builder', '🏙️'],
+    ['strategy', '♟️'], ['стратег', '♟️'], ['puzzle', '🧩'], ['головолом', '🧩'], ['platformer', '🏃'], ['платформер', '🏃'], ['space', '🚀'], ['космос', '🚀'],
+    ['sports', '⚽'], ['спорт', '⚽'], ['survival', '🏕️'], ['выжива', '🏕️'], ['rpg', '🛡️'], ['ролев', '🛡️'], ['detective', '🕵️'], ['детектив', '🕵️'],
+    ['simulation', '🛠️'], ['симулятор', '🛠️'], ['adventure', '🧭'], ['action', '💥']];
+  var PRICE = { unknown: ['цена не указана', ''], free: ['Бесплатно', 'free'], low: ['Недорого', 'low'], mid: ['Средняя цена', 'mid'], high: ['Дорогая', 'high'] };
+  var DIFF = { easy: 'лёгкая', medium: 'средняя', hard: 'высокая' };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var thread = $('thread'), scroller = $('scroll'), input = $('input'), sendBtn = $('send');
+  var chats = [], current = null, busy = false, health = null;
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function uid() { return (window.crypto && crypto.randomUUID) ? crypto.randomUUID().replace(/-/g, '') : Math.random().toString(36).slice(2) + Date.now().toString(36); }
+
+  function load() { try { chats = JSON.parse(localStorage.getItem(STORE) || '[]'); } catch (e) { chats = []; } if (!Array.isArray(chats)) chats = []; }
+  function save() { try { localStorage.setItem(STORE, JSON.stringify(chats.slice(0, 60))); } catch (e) {  } }
+  function newChat() { var c = { id: uid(), sid: uid(), title: 'Новый чат', platform: 'any', pendingPlatform: false, messages: [], updated: Date.now() }; chats.unshift(c); return c; }
+  function openChat(c) { current = c; renderAll(); closeSidebar(); }
+
+  function md(text) {
+    var blocks = esc(text).split(/\n{2,}/), out = '';
+    blocks.forEach(function (b) {
+      var lines = b.split('\n');
+      if (lines.every(function (l) { return /^\s*([-•]|\d+\.)\s+/.test(l); })) {
+        out += '<ul>' + lines.map(function (l) { return '<li>' + inline(l.replace(/^\s*([-•]|\d+\.)\s+/, '')) + '</li>'; }).join('') + '</ul>';
+      } else { out += '<p>' + inline(lines.join('<br>')) + '</p>'; }
+    });
+    return out;
+    function inline(s) { return s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/`([^`]+)`/g, '<code>$1</code>'); }
+  }
+
+  function icon(g) {
+    var f = (g.genres || []).concat(g.tags || []).join(' ').toLowerCase();
+    for (var i = 0; i < ICONS.length; i++) if (f.indexOf(ICONS[i][0]) !== -1) return ICONS[i][1];
+    return '🎮';
+  }
+  function gradient(t) {
+    var h = 0; for (var i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) >>> 0;
+    return 'linear-gradient(135deg,hsl(' + (h % 360) + ',55%,34%),hsl(' + ((h >> 8) % 360) + ',60%,22%))';
+  }
+  function cardHTML(g, i) {
+    var plats = (g.platforms || []).map(function (p) { return '<span class="plat">' + esc(PLAT_SHORT[p] || p) + '</span>'; }).join('');
+    var chips = (g.genres || []).slice(0, 3).map(function (x) { return '<span class="chip g">' + esc(x) + '</span>'; }).join('') +
+      (g.tags || []).slice(0, 5).map(function (x) { return '<span class="chip">' + esc(x) + '</span>'; }).join('');
+    var pr = PRICE[g.price_tier] || PRICE.unknown;
+    var facts = '<span class="fact">⏱ ~<b>' + esc(g.hours) + ' ч</b> ' + (g.hours_source?'· сюжет':'· оценка') + '</span><span class="fact">💰 <b>' + esc(pr[0]) + '</b></span>' +
+      '<span class="fact">🎚 сложность: <b>' + esc(DIFF[g.difficulty] || '') + '</b></span>' + (g.coop ? '<span class="fact">👥 <b>есть кооператив</b></span>' : '');
+    var covers = esc(JSON.stringify(g.covers && g.covers.length ? g.covers : (g.cover_url ? [g.cover_url] : [])));
+    var link = g.store_url ? '<a href="' + esc(g.store_url) + '" target="_blank" rel="noopener noreferrer">' + (g.steam_appid ? 'Страница в Steam ↗' : 'Искать в Steam ↗') + '</a>' : '';
+    return '<article class="card" data-id="' + esc(g.id) + '" style="animation-delay:' + (i * 60) + 'ms">' +
+      '<div class="cover" style="--g:' + gradient(g.title) + '" data-covers="' + covers + '"><span class="emoji">' + icon(g) + '</span>' +
+      '<span class="rank">#' + (i + 1) + '</span><span class="score">★ ' + esc(g.rating) + '</span></div>' +
+      '<div class="cbody"><h3>' + esc(g.title) + (g.year ? ' <small>(' + esc(g.year) + ')</small>' : '') + '</h3>' +
+      '<div class="plats">' + plats + '</div><div class="chips">' + chips + '</div><div class="facts">' + facts + '</div>' +
+      (g.why ? '<p class="why"><b>Почему подходит:</b> ' + esc(g.why) + '</p>' : '') +
+      '<div class="actions"><button type="button" class="primary more">Подробнее</button>' + link + '</div>' +
+      '<div class="details" hidden></div></div></article>';
+  }
+
+  function initCover(el) {
+    var urls = []; try { urls = JSON.parse(el.getAttribute('data-covers') || '[]'); } catch (e) { urls = []; }
+    var idx = 0;
+    if (!urls.length) return;
+    var img = new Image();
+    img.alt = ''; img.referrerPolicy = 'no-referrer'; img.loading = 'lazy'; img.decoding = 'async';
+    img.onerror = function () { idx++; if (idx < urls.length) img.src = urls[idx]; else img.remove(); };
+    img.onload = function () { var em = el.querySelector('.emoji'); if (em) em.style.visibility = 'hidden'; };
+    img.src = urls[0];
+    el.insertBefore(img, el.firstChild);
+  }
+  function bindCards(root) {
+    root.querySelectorAll('.cover').forEach(initCover);
+    root.querySelectorAll('.card').forEach(function (card) {
+      var btn = card.querySelector('.more'), box = card.querySelector('.details'), loaded = false;
+      btn.addEventListener('click', function () {
+        var open = box.hidden; box.hidden = !open; btn.textContent = open ? 'Свернуть' : 'Подробнее';
+        if (open && !loaded) {
+          loaded = true; box.innerHTML = '<div class="skeleton"></div><div class="skeleton" style="width:85%"></div><div class="skeleton" style="width:60%"></div>';
+          fetch('/games/' + encodeURIComponent(card.getAttribute('data-id')) + '/describe', { method: 'POST' })
+            .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+            .then(function (d) {
+              box.innerHTML = md(d.text) + '<div class="src">' + (d.source === 'llm' ? 'Описание составлено ИИ по данным базы.' : 'Описание из базы данных (магазин, англ.).') + '</div>';
+            })
+            .catch(function () { loaded = false; box.innerHTML = '<p>Не удалось загрузить описание. Попробуйте ещё раз.</p>'; });
+        }
+      });
+    });
+  }
+
+  function quickReplies(m) {
+    if (!m.results || !m.results.length) return [];
+    if (m.trace && m.trace.indexOf('explain') !== -1) return ['Ещё варианты', 'Подешевле', 'Посложнее', 'Попроще', 'Покороче'];
+    return m.results.length === 1 ? ['Похожие на ' + m.results[0].title] : [];
+  }
+  function botHTML(m, idx, isLast) {
+    var results = m.results || [], isSearch = m.trace && m.trace.indexOf('explain') !== -1, body;
+    if (results.length && isSearch) {
+      var notes = String(m.text || '').split('\n').filter(function (l) { return /^(Учёл|Игр, подходящих|Я распознал)/.test(l.trim()) || /^Я распознал/.test(l.trim()); });
+      body = '<div class="prose"><p>Вот что я подобрал под ваш запрос:</p></div>';
+      var extra = String(m.text || '').split(/\n\n/).filter(function (b) { return /^Я распознал/.test(b.trim()); }).join('\n\n');
+      m._notes = notes.concat(extra ? [extra] : []);
+    } else { body = '<div class="prose">' + md(m.text || '') + '</div>'; m._notes = []; }
+    var cards = results.length ? '<div class="cards">' + results.map(cardHTML).join('') + '</div>' : '';
+    var note = (isSearch ? m._notes.filter(function (x) { return !/^Можно уточнить/.test(x); }) : []).map(function (n) { return '<div class="note">' + esc(n) + '</div>'; }).join('');
+    var q = isLast ? quickReplies(m).map(function (t) { return '<button type="button" data-q="' + esc(t) + '">' + esc(t) + '</button>'; }).join('') : '';
+    var tools = '<div class="tools"><button type="button" data-act="copy" title="Скопировать">⧉ Копировать</button>' +
+      '<button type="button" data-act="up" title="Полезно">👍</button><button type="button" data-act="down" title="Не то">👎</button></div>';
+    return '<div class="msg bot" data-i="' + idx + '"><div class="avatar">G+</div><div class="content">' + body + note +
+      (isSearch && m.ms!=null ? '<div class="runinfo"><b>Найдено игр · '+results.length+'</b><span>Подбор · '+esc(m.ms)+' мс</span><span>Объяснение · '+(m.source==='llm'?'LLM':m.source==='mixed'?'смешанное':'по данным каталога')+'</span></div>':'') + cards +
+      (q ? '<div class="quick">' + q + '</div>' : '') + tools + '</div></div>';
+  }
+  function userHTML(m) { return '<div class="msg user"><div class="bubble">' + esc(m.text) + '</div></div>'; }
+  function welcomeHTML() {
+    return `<div class="welcome"><div class="scene">
+    <svg viewBox="0 0 940 252" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+     <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#292056"/><stop offset=".54" stop-color="#895ad1"/><stop offset="1" stop-color="#f8a18e"/></linearGradient>
+     <linearGradient id="orb" x2="0" y2="1"><stop stop-color="#ffe4a9"/><stop offset="1" stop-color="#fa738c"/></linearGradient>
+     <path id="pine" d="M0 0l-7 14h4l-9 13h6l-11 17h14v11h6V44h14L6 27h6L3 14h4Z"/></defs>
+     <rect width="940" height="252" fill="url(#sky)"/>
+     <g fill="#fff9de"><path d="M623 28v16m-8-8h16m238 27v10m-5-5h10M570 95v10m-5-5h10" stroke="#fff9de" stroke-width="2"/>
+     <circle cx="727" cy="27" r="2"/><circle cx="887" cy="40" r="2"/><circle cx="670" cy="70" r="1.6"/><circle cx="552" cy="40" r="2"/></g>
+     <circle cx="765" cy="112" r="78" fill="#ffb799" opacity=".14"/><circle cx="765" cy="112" r="62" fill="url(#orb)"/>
+     <path fill="#7752b6" d="M330 185L528 94l45 21 51-34 46 45 42 17 47 29 65-48 21 5 53-47 60 41v155H330Z"/>
+     <path fill="#493985" d="M400 135l73-40 23 14 60 26 31-22 115 56 50 11 59-33 25-2 86-42 28 24v130H400Z"/>
+     <path fill="#e1a3cd" d="M580 180h320v80H580z"/><path fill="#9c7de2" d="M542 192h212l-42 5h-93l40 6h129l-53 5h-83l-29 6h149l-129 25H530Z"/>
+     <g fill="#242452"><path d="M360 122l125 12 82 35 113 40-48 18-158 27H300zM943 134l-58 24-36 24-43 8 63 9 74 40z"/>
+     <use href="#pine" x="581" y="126"/><use href="#pine" x="604" y="143"/><use href="#pine" x="900" y="110"/><use href="#pine" x="872" y="131"/></g>
+     <g fill="#111631"><path d="M430 157l132 54 85 11 73 32H420zM950 138l-48 57-93 14-67 46h215z"/>
+     <use href="#pine" transform="translate(926 68) scale(2.4)"/><use href="#pine" transform="translate(886 136) scale(1.4)"/><use href="#pine" transform="translate(530 84) scale(2.6)"/></g>
+    </svg><div class="eyebrow">GAMEMATCH / ПОДБОР ИГР</div><h1>Во что сыграем?</h1>
+    <p>Назовите любимую игру или опишите настроение. Уточнить подборку можно в следующем сообщении.</p></div>
+    <h2>С чего начать</h2>` +
+      '<div class="suggest">' + SUGGEST.map(function (s) { return '<button type="button" data-q="' + esc(s[1]) + '"><span class="e">' + s[0] + '</span><span class="s">' + esc(s[1]) + '<small>' + esc(s[2]) + '</small></span></button>'; }).join('') + '</div></div>';
+  }
+  function renderThread() {
+    if (!current.messages.length) { thread.innerHTML = welcomeHTML(); return; }
+    var n = current.messages.length;
+    thread.innerHTML = current.messages.map(function (m, i) { return m.role === 'user' ? userHTML(m) : botHTML(m, i, i === n - 1); }).join('');
+    bindCards(thread);
+  }
+  function renderHistory() {
+    var h = $('history');
+    var list = chats.filter(function (c) { return c.messages.length; });
+    if (!list.length) { h.innerHTML = '<div class="hist-empty">Пока пусто — задайте первый вопрос.</div>'; return; }
+    h.innerHTML = list.map(function (c) {
+      return '<button type="button" class="hist-item' + (c === current ? ' active' : '') + '" data-id="' + c.id + '"><span class="t">' + esc(c.title) + '</span><span class="del" data-del="' + c.id + '" title="Удалить">×</span></button>';
+    }).join('');
+  }
+  function renderPlatforms() {
+    $('platforms').innerHTML = PLATFORMS.map(function (p) { return '<button type="button" data-p="' + p[0] + '" class="' + (current.platform === p[0] ? 'on' : '') + '">' + esc(p[1]) + '</button>'; }).join('');
+  }
+  function renderAll() {
+    $('chatTitle').textContent = current.title;
+    renderThread(); renderHistory(); renderPlatforms(); scrollBottom(true); input.focus();
+  }
+  function scrollBottom(instant) { requestAnimationFrame(function () { scroller.style.scrollBehavior = instant ? 'auto' : 'smooth'; var last=thread.lastElementChild; if(!current.messages.length) scroller.scrollTop=0; else if(last && last.classList.contains('bot')) last.scrollIntoView({block:'start'}); else scroller.scrollTop=scroller.scrollHeight; }); }
+
+  function setBusy(v) { busy = v; sendBtn.disabled = v || !input.value.trim(); }
+  function send(text) {
+    text = (text || '').trim();
+    if (!text || busy) return;
+    var chat = current;
+    if (!chat.messages.length) { chat.title = text.length > 42 ? text.slice(0, 40) + '…' : text; }
+    chat.messages.push({ role: 'user', text: text }); chat.updated = Date.now();
+    input.value = ''; autosize(); setBusy(true);
+    renderThread(); $('chatTitle').textContent = chat.title; renderHistory();
+    var typing = document.createElement('div'); typing.className = 'msg bot'; typing.id = 'typing';
+    typing.innerHTML = '<div class="avatar">G+</div><div class="content"><span class="typing"><i></i><i></i><i></i></span></div>';
+    thread.appendChild(typing); scrollBottom();
+
+    var body = { session_id: chat.sid, message: text };
+    if (chat.pendingPlatform) { body.platform = chat.platform; chat.pendingPlatform = false; }
+    fetch('/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { if (!r.ok) { return r.json().catch(function () { return {}; }).then(function (j) { throw new Error(j.detail || ('HTTP ' + r.status)); }); } return r.json(); })
+      .then(function (d) { chat.messages.push({ role: 'bot', text: d.reply, results: d.results || [], trace: d.trace || [], ms:d.latency_ms, source:d.explain_source }); })
+      .catch(function (e) { chat.messages.push({ role: 'bot', text: 'Не получилось получить ответ: ' + e.message + '\n\nПроверьте, что сервер запущен (в терминале должны быть сообщения), и попробуйте ещё раз. Подробности ошибки — в окне терминала.', results: [], trace: [], error: text }); })
+      .then(function () { save(); if (current === chat) { renderThread(); renderHistory(); scrollBottom(); } setBusy(false); input.focus(); });
+  }
+
+  function autosize() { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 200) + 'px'; }
+  input.addEventListener('input', function () { autosize(); sendBtn.disabled = busy || !input.value.trim(); });
+  input.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); send(input.value); } });
+  $('form').addEventListener('submit', function (e) { e.preventDefault(); send(input.value); });
+  $('newChat').addEventListener('click', function () { if (current.messages.length) { current = newChat(); save(); } renderAll(); closeSidebar(); });
+  $('themeBtn').addEventListener('click', function () {
+    var t = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', t); try { localStorage.setItem('gamematch.theme', t); } catch (e) {}
+  });
+  function closeSidebar() { $('sidebar').classList.remove('open'); $('overlay').classList.remove('show'); }
+  $('menuBtn').addEventListener('click', function () { $('sidebar').classList.add('open'); $('overlay').classList.add('show'); });
+  $('overlay').addEventListener('click', closeSidebar);
+
+  $('platforms').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-p]'); if (!b) return;
+    current.platform = b.getAttribute('data-p'); current.pendingPlatform = true; save(); renderPlatforms();
+  });
+  $('history').addEventListener('click', function (e) {
+    var del = e.target.closest('[data-del]');
+    if (del) {
+      e.stopPropagation(); var id = del.getAttribute('data-del'), c = chats.filter(function (x) { return x.id === id; })[0];
+      if (c) { fetch('/sessions/' + c.sid, { method: 'DELETE' }).catch(function () {}); }
+      chats = chats.filter(function (x) { return x.id !== id; });
+      if (current.id === id) current = chats[0] || newChat();
+      if (chats.indexOf(current) === -1) chats.unshift(current);
+      save(); renderAll(); return;
+    }
+    var it = e.target.closest('[data-id]'); if (!it) return;
+    var found = chats.filter(function (x) { return x.id === it.getAttribute('data-id'); })[0]; if (found) openChat(found);
+  });
+  thread.addEventListener('click', function (e) {
+    var q = e.target.closest('[data-q]'); if (q) { send(q.getAttribute('data-q')); return; }
+    var act = e.target.closest('[data-act]'); if (!act) return;
+    var msgEl = act.closest('.msg'), m = current.messages[+msgEl.getAttribute('data-i')], kind = act.getAttribute('data-act');
+    if (kind === 'copy') {
+      var txt = m.text + (m.results && m.results.length ? '\n\n' + m.results.map(function (g, i) { return (i + 1) + '. ' + g.title + ' (' + g.year + ') — ' + g.why; }).join('\n') : '');
+      (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function () { act.textContent = '✓ Скопировано'; }).catch(function () { act.textContent = 'Не удалось'; });
+      setTimeout(function () { act.textContent = '⧉ Копировать'; }, 1600);
+    } else {
+      var up = kind === 'up'; act.classList.add('on');
+      fetch('/feedback', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ session_id: current.sid, rating: up ? 5 : 1, comment: up ? 'thumbs up' : 'thumbs down' }) }).catch(function () {});
+    }
+  });
+
+  function status() {
+    fetch('/health').then(function (r) { return r.json(); }).then(function (h) {
+      if (h.status === 'loading') { $('status').innerHTML = '<span class="dot"></span>Загружаю базу игр… (при первом запуске с ключом OpenAI это 1–2 минуты)'; setTimeout(status, 2500); return; }
+      if (h.status === 'error') { $('status').innerHTML = '<span class="dot"></span>Ошибка запуска: ' + esc(h.error); return; }
+      health = h; var n = (h.games || 0).toLocaleString('ru-RU'), pl = h.platforms || {};
+      var multi = Object.keys(pl).filter(function (k) { return pl[k] > 0; }).map(function (k) { return PLAT_SHORT[k] || k; }).join(', ');
+      $('status').innerHTML = '<div><span class="dot on"></span><b>' + n + '</b> игр в базе</div><div style="margin-top:4px">Платформы: ' + esc(multi) + '</div>' +
+        '<div style="margin-top:4px">' + (h.llm ? 'Языковая модель подключена' : 'Режим без языковой модели: понимаю запросы по правилам') + (h.embedder_fallback ? '<div style="margin-top:4px">⚠ Эмбеддинги OpenAI недоступны — поиск локальный</div>' : '') + '</div>';
+    }).catch(function () { $('status').innerHTML = '<span class="dot"></span>Сервер недоступен'; });
+  }
+  load();
+  current = chats.filter(function (c) { return !c.messages.length; })[0] || newChat();
+  if (chats.indexOf(current) === -1) chats.unshift(current);
+  renderAll(); status();
+})();
+</script>
+</body>
+</html>

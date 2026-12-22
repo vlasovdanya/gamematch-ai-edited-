@@ -1,0 +1,2826 @@
+{
+  "total": {
+    "n": 120,
+    "precision": 1.0,
+    "ceiling": 1.0
+  },
+  "groups": {
+    "console": {
+      "n": 15,
+      "precision": 1.0,
+      "ceiling": 1.0
+    },
+    "coop": {
+      "n": 10,
+      "precision": 1.0,
+      "ceiling": 1.0
+    },
+    "dialogue": {
+      "n": 20,
+      "precision": 1.0,
+      "ceiling": 1.0
+    },
+    "free": {
+      "n": 5,
+      "precision": 1.0,
+      "ceiling": 1.0
+    },
+    "negative": {
+      "n": 20,
+      "precision": 1.0,
+      "ceiling": 1.0
+    },
+    "pair": {
+      "n": 40,
+      "precision": 1.0,
+      "ceiling": 1.0
+    },
+    "time": {
+      "n": 10,
+      "precision": 1.0,
+      "ceiling": 1.0
+    }
+  },
+  "rows": [
+    {
+      "id": "q001",
+      "group": "pair",
+      "query": [
+        "Ищу игру на ПК. Интересуют стелс, расслабляющая"
+      ],
+      "available": 5,
+      "ids": [
+        "way-of-the-hunter",
+        "thehunter-call-of-the-wild",
+        "death-stranding-director-s-cut",
+        "timelie",
+        "chants-of-sennaar"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q002",
+      "group": "pair",
+      "query": [
+        "Ищу игру на ПК. Интересуют ролевая, детектив"
+      ],
+      "available": 48,
+      "ids": [
+        "disco-elysium",
+        "train-no-7",
+        "back-to-the-dawn",
+        "murdered-soul-suspect",
+        "sanfu"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q003",
+      "group": "pair",
+      "query": [
+        "Ищу игру на ПК. Интересуют исследование, стелс"
+      ],
+      "available": 73,
+      "ids": [
+        "thief-simulator",
+        "pizza-possum",
+        "crimson-snow-2023",
+        "snufkin-melody-of-moominvalley",
+        "ghost-of-a-tale"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q004",
+      "group": "pair",
+      "query": [
+        "Ищу игру на ПК. Интересуют мрачная, приключение"
+      ],
+      "available": 346,
+      "ids": [
+        "come-with-me",
+        "lisa-the-painful",
+        "metal-hellsinger",
+        "reminiscence",
+        "salt-and-sanctuary"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q005",
+      "group": "pair",
+      "query": [
+        "Ищу игру на ПК. Интересуют шутер, сюжет"
+      ],
+      "available": 221,
+      "ids": [
+        "hitman-absolution",
+        "stalcraft-x",
+        "red-trigger",
+        "call-of-duty-4-modern-warfare-2007",
+        "walking-zombie-2"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q006",
+      "group": "pair",
+      "query": [
+        "Ищу игру на ПК. Интересуют юмор, фантастика"
+      ],
+      "available": 133,
+      "ids": [
+        "the-longest-journey",
+        "iron-brigade",
+        "aperture-hand-lab",
+        "iron-sky-invasion",
+        "gravitas"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q007",
+      "group": "pair",
+      "query": [
+        "Ищу игру на ПК. Интересуют головоломка, космос"
+      ],
+      "available": 62,
+      "ids": [
+        "outer-wilds",
+        "opus-the-day-we-found-earth",
+        "still-there",
+        "gravitas",
+        "blackhole"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q008",
+      "group": "pair",
+      "query": [
+        "Ищу игру на ПК. Интересуют выживание, сюжет"
+      ],
+      "available": 156,
+      "ids": [
+        "the-planet-crafter",
+        "miasmata",
+        "crashlands",
+        "the-planet-crafter-prologue",
+        "the-lord-of-the-rings-return-to-moria"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q009",
+      "group": "pair",
+      "query": [
+        "Ищу игру на ПК. Интересуют исследование, расслабляющая"
+      ],
+      "available": 209,
+      "ids": [
+        "a-short-hike",
+        "alchemy-garden",
+        "mandagon",
+        "a-building-full-of-cats",
+        "smushi-come-home"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q010",
+      "group": "pair",
+      "query": [
+        "Ищу игру на ПК. Интересуют хоррор, космос"
+      ],
+      "available": 44,
+      "ids": [
+        "alien-isolation",
+        "dead-space",
+        "m-a-r-s",
+        "system-shock-2",
+        "system-shock"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q011",
+      "group": "pair",
+      "query": [
+        "Ищу игру на ПК. Интересуют аниме, гонки"
+      ],
+      "available": 8,
+      "ids": [
+        "team-sonic-racing",
+        "sonic-sega-all-stars-racing",
+        "initial-drift-online",
+        "kanjozoku-game-online-street-racing-drift",
+        "zup-4"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q012",
+      "group": "pair",
+      "query": [
+        "Ищу игру на ПК. Интересуют экшен, хоррор"
+      ],
+      "available": 580,
+      "ids": [
+        "resident-evil-2-remake",
+        "pilgrim",
+        "devil-daggers",
+        "doom",
+        "cultic"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q013",
+      "group": "pair",
+      "query": [
+        "Ищу игру на ПК. Интересуют стратегия, сюжет"
+      ],
+      "available": 278,
+      "ids": [
+        "hitman-absolution",
+        "songs-of-conquest",
+        "egypt-old-kingdom",
+        "age-of-empires-iii-definitive-edition",
+        "brutal-orchestra"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q014",
+      "group": "pair",
+      "query": [
+        "Ищу игру на ПК. Интересуют пошаговая, аниме"
+      ],
+      "available": 112,
+      "ids": [
+        "ii",
+        "chained-echoes",
+        "things-as-they-are",
+        "super-robot-wars-30",
+        "library-of-ruina"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q015",
+      "group": "pair",
+      "query": [
+        "Ищу игру на ПК. Интересуют выживание, гонки"
+      ],
+      "available": 16,
+      "ids": [
+        "andarilho",
+        "zombie-driver-hd",
+        "my-summer-car",
+        "distance",
+        "bro-falls"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q016",
+      "group": "pair",
+      "query": [
+        "Ищу игру на ПК. Интересуют стратегия, исследование"
+      ],
+      "available": 209,
+      "ids": [
+        "fallen-enchantress-legendary-heroes",
+        "boris-and-the-dark-survival",
+        "word-game",
+        "mind-path-to-thalamus-enhanced-edition",
+        "a-monster-s-expedition"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q017",
+      "group": "pair",
+      "query": [
+        "Ищу игру на ПК. Интересуют головоломка, приключение"
+      ],
+      "available": 813,
+      "ids": [
+        "outer-wilds",
+        "tunic",
+        "mandagon",
+        "labyrinth-city-pierre-the-maze-detective",
+        "the-witness"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q018",
+      "group": "pair",
+      "query": [
+        "Ищу игру на ПК. Интересуют выживание, аниме"
+      ],
+      "available": 20,
+      "ids": [
+        "palworld",
+        "craftopia",
+        "dragon-quest-builders-2",
+        "faeria",
+        "made-in-abyss-binary-star-falling-into-darkness"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q019",
+      "group": "pair",
+      "query": [
+        "Ищу игру на ПК. Интересуют ролевая, мрачная"
+      ],
+      "available": 110,
+      "ids": [
+        "brutal-orchestra",
+        "sunless-sea",
+        "lords-of-the-fallen-2014",
+        "tails-noir-prologue",
+        "blade-of-darkness"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q020",
+      "group": "pair",
+      "query": [
+        "Ищу игру на ПК. Интересуют сюжет, аниме"
+      ],
+      "available": 314,
+      "ids": [
+        "milk-outside-a-bag-of-milk-outside-a-bag-of-milk",
+        "greyfox-rpg",
+        "pesterquest",
+        "vivid-stasis",
+        "atelier-sophie-2-the-alchemist-of-the-mysterious-dream"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q021",
+      "group": "pair",
+      "query": [
+        "Ищу игру на ПК. Интересуют экшен, мрачная"
+      ],
+      "available": 276,
+      "ids": [
+        "cultic",
+        "devil-daggers",
+        "metal-hellsinger",
+        "gatekeeper",
+        "the-braves"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q022",
+      "group": "pair",
+      "query": [
+        "Ищу игру на ПК. Интересуют ролевая, атмосферная"
+      ],
+      "available": 557,
+      "ids": [
+        "disco-elysium",
+        "the-witcher-3",
+        "cyberpunk-2077",
+        "hades-ii",
+        "out-there-edition"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q023",
+      "group": "pair",
+      "query": [
+        "Ищу игру на ПК. Интересуют симулятор, космос"
+      ],
+      "available": 156,
+      "ids": [
+        "dune-imperium",
+        "sins-of-a-solar-empire-rebellion",
+        "spore",
+        "exo-one",
+        "pixel-starships"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q024",
+      "group": "pair",
+      "query": [
+        "Ищу игру на ПК. Интересуют рогалик, пиксельная графика"
+      ],
+      "available": 179,
+      "ids": [
+        "dead-cells",
+        "vampire-survivors",
+        "enter-the-gungeon",
+        "exit-the-gungeon",
+        "undermine"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q025",
+      "group": "pair",
+      "query": [
+        "Ищу игру на ПК. Интересуют юмор, стелс"
+      ],
+      "available": 67,
+      "ids": [
+        "hitman-world-of-assassination",
+        "white-noise-2",
+        "of-guards-and-thieves",
+        "snufkin-melody-of-moominvalley",
+        "the-greatest-penguin-heist-of-all-time"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q026",
+      "group": "pair",
+      "query": [
+        "Ищу игру на ПК. Интересуют приключение, пошаговая"
+      ],
+      "available": 288,
+      "ids": [
+        "wakfu",
+        "druidstone-the-secret-of-the-menhir-forest",
+        "nexomon",
+        "dead-age",
+        "chained-echoes"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q027",
+      "group": "pair",
+      "query": [
+        "Ищу игру на ПК. Интересуют приключение, стелс"
+      ],
+      "available": 236,
+      "ids": [
+        "hitman-absolution",
+        "crysis-3",
+        "thief-simulator",
+        "desperados-iii",
+        "panicore"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q028",
+      "group": "pair",
+      "query": [
+        "Ищу игру на ПК. Интересуют открытый мир, военная"
+      ],
+      "available": 96,
+      "ids": [
+        "vega-conflict",
+        "mount-blade",
+        "manor-lords",
+        "dino-d-day",
+        "mount-blade-ii-bannerlord"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q029",
+      "group": "pair",
+      "query": [
+        "Ищу игру на ПК. Интересуют атмосферная, детектив"
+      ],
+      "available": 112,
+      "ids": [
+        "disco-elysium",
+        "return-of-the-obra-dinn",
+        "orwell-keeping-an-eye-on-you",
+        "the-operator",
+        "unheard-voices-of-crime"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q030",
+      "group": "pair",
+      "query": [
+        "Ищу игру на ПК. Интересуют открытый мир, фантастика"
+      ],
+      "available": 239,
+      "ids": [
+        "cyberpunk-2077",
+        "under-the-waves",
+        "empyrion-galactic-survival",
+        "breathedge",
+        "x3-terran-conflict"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q031",
+      "group": "pair",
+      "query": [
+        "Ищу игру на ПК. Интересуют стратегия, расслабляющая"
+      ],
+      "available": 150,
+      "ids": [
+        "biped",
+        "summerhouse",
+        "no-time-to-relax",
+        "sudoku-universe",
+        "agrou"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q032",
+      "group": "pair",
+      "query": [
+        "Ищу игру на ПК. Интересуют фэнтези, аниме"
+      ],
+      "available": 213,
+      "ids": [
+        "majotori",
+        "tyrion-cuthbert-attorney-of-the-arcane",
+        "naruto-shippuden-ultimate-ninja-storm-4",
+        "faith-of-danschant",
+        "chrono-trigger"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q033",
+      "group": "pair",
+      "query": [
+        "Ищу игру на ПК. Интересуют шутер, атмосферная"
+      ],
+      "available": 454,
+      "ids": [
+        "stalcraft-x",
+        "natural-selection-2",
+        "deep-rock-galactic",
+        "nightmare-reaper",
+        "hitman-absolution"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q034",
+      "group": "pair",
+      "query": [
+        "Ищу игру на ПК. Интересуют фантастика, космос"
+      ],
+      "available": 333,
+      "ids": [
+        "alien-isolation",
+        "second-galaxy",
+        "infraspace",
+        "event-0",
+        "dune-imperium"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q035",
+      "group": "pair",
+      "query": [
+        "Ищу игру на ПК. Интересуют хоррор, крафт"
+      ],
+      "available": 41,
+      "ids": [
+        "the-forest",
+        "days-gone",
+        "don-t-starve",
+        "how-to-survive-third-person-standalone",
+        "sons-of-the-forest"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q036",
+      "group": "pair",
+      "query": [
+        "Ищу игру на ПК. Интересуют сюжет, приключение"
+      ],
+      "available": 1321,
+      "ids": [
+        "hellblade-senua-s-sacrifice-vr-edition",
+        "aperture-desk-job",
+        "hitman-absolution",
+        "underground-blossom",
+        "mandagon"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q037",
+      "group": "pair",
+      "query": [
+        "Ищу игру на ПК. Интересуют головоломка, исследование"
+      ],
+      "available": 323,
+      "ids": [
+        "tunic",
+        "outer-wilds",
+        "mandagon",
+        "labyrinth-city-pierre-the-maze-detective",
+        "the-witness"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q038",
+      "group": "pair",
+      "query": [
+        "Ищу игру на ПК. Интересуют платформер, фантастика"
+      ],
+      "available": 122,
+      "ids": [
+        "ratchet-clank-rift-apart",
+        "boson-x",
+        "katana-zero",
+        "gravitas",
+        "sonic-adventure-2"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q039",
+      "group": "pair",
+      "query": [
+        "Ищу игру на ПК. Интересуют экшен, аниме"
+      ],
+      "available": 355,
+      "ids": [
+        "mullet-madjack",
+        "touhou-kouryudou-unconnected-marketeers",
+        "project-nimbus-complete-edition",
+        "mirage-feathers",
+        "lethal-league-blaze"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q040",
+      "group": "pair",
+      "query": [
+        "Ищу игру на ПК. Интересуют выживание, атмосферная"
+      ],
+      "available": 354,
+      "ids": [
+        "subnautica",
+        "state-of-decay-yose",
+        "among-trees",
+        "breathedge",
+        "sons-of-the-forest"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q041",
+      "group": "dialogue",
+      "query": [
+        "Хочу игру на ПК, интересует шутер",
+        "А ещё важны атмосферная, военная"
+      ],
+      "available": 51,
+      "ids": [
+        "red-orchestra-2-heroes-of-stalingrad-with-rising-storm",
+        "easy-red-2",
+        "rise-of-liberty",
+        "call-of-duty-4-modern-warfare-2007",
+        "isonzo"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q042",
+      "group": "dialogue",
+      "query": [
+        "Хочу игру на ПК, интересует ролевая",
+        "А ещё важны сюжет, приключение"
+      ],
+      "available": 552,
+      "ids": [
+        "edge-of-eternity",
+        "undermine",
+        "lisa-the-painful",
+        "starcom-unknown-space",
+        "assassin-s-creed-unity"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q043",
+      "group": "dialogue",
+      "query": [
+        "Хочу игру на ПК, интересует стратегия",
+        "А ещё важны хоррор, космос"
+      ],
+      "available": 6,
+      "ids": [
+        "duskers",
+        "aliens-dark-descent",
+        "unfortunate-spacemen",
+        "space-hulk-deathwing",
+        "among-us-vr"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q044",
+      "group": "dialogue",
+      "query": [
+        "Хочу игру на ПК, интересует симулятор",
+        "А ещё важны космос, пиксельная графика"
+      ],
+      "available": 9,
+      "ids": [
+        "space-haven",
+        "particle-fleet-emergence",
+        "halcyon-6-starbase-commander",
+        "cosmoteer-starship-architect-commander",
+        "pixel-starships"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q045",
+      "group": "dialogue",
+      "query": [
+        "Хочу игру на ПК, интересует мрачная",
+        "А ещё важны приключение, расслабляющая"
+      ],
+      "available": 6,
+      "ids": [
+        "panelki",
+        "pools",
+        "strange-horticulture",
+        "mutazione",
+        "the-last-campfire"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q046",
+      "group": "dialogue",
+      "query": [
+        "Хочу игру на ПК, интересует атмосферная",
+        "А ещё важны юмор, приключение"
+      ],
+      "available": 252,
+      "ids": [
+        "choice-of-life-middle-ages",
+        "call-of-juarez-gunslinger",
+        "the-longest-journey",
+        "lisa-the-painful",
+        "just-cause-3"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q047",
+      "group": "dialogue",
+      "query": [
+        "Хочу игру на ПК, интересует шутер",
+        "А ещё важны выживание, космос"
+      ],
+      "available": 25,
+      "ids": [
+        "bit-blaster-xl",
+        "deep-rock-galactic",
+        "system-shock",
+        "dead-effect",
+        "dead-space-2008"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q048",
+      "group": "dialogue",
+      "query": [
+        "Хочу игру на ПК, интересует стратегия",
+        "А ещё важны рогалик, приключение"
+      ],
+      "available": 97,
+      "ids": [
+        "inscryption",
+        "project-zero",
+        "ftl-faster-than-light",
+        "legend-creatures",
+        "dead-age"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q049",
+      "group": "dialogue",
+      "query": [
+        "Хочу игру на ПК, интересует рогалик",
+        "А ещё важны юмор, пиксельная графика"
+      ],
+      "available": 29,
+      "ids": [
+        "enter-the-gungeon",
+        "streets-of-rogue",
+        "exit-the-gungeon",
+        "undermine",
+        "voidigo"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q050",
+      "group": "dialogue",
+      "query": [
+        "Хочу игру на ПК, интересует ролевая",
+        "А ещё важны сюжет, аниме"
+      ],
+      "available": 181,
+      "ids": [
+        "faith-of-danschant",
+        "the-legend-of-heroes-trails-from-zero",
+        "limbus-company",
+        "chrono-trigger",
+        "bleach-brave-souls"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q051",
+      "group": "dialogue",
+      "query": [
+        "Хочу игру на ПК, интересует стратегия",
+        "А ещё важны фантастика, расслабляющая"
+      ],
+      "available": 7,
+      "ids": [
+        "slipways",
+        "before-we-leave",
+        "hardspace-shipbreaker",
+        "dystopika",
+        "tower-tactics-liberation"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q052",
+      "group": "dialogue",
+      "query": [
+        "Хочу игру на ПК, интересует стратегия",
+        "А ещё важны юмор, приключение"
+      ],
+      "available": 167,
+      "ids": [
+        "the-game-of-life",
+        "dungeons-2",
+        "back-to-the-dawn",
+        "kerbal-space-program",
+        "kingdom-rush-tower-defense"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q053",
+      "group": "dialogue",
+      "query": [
+        "Хочу игру на ПК, интересует симулятор",
+        "А ещё важны фэнтези, приключение"
+      ],
+      "available": 95,
+      "ids": [
+        "lucy-the-eternity-she-wished-for",
+        "choice-of-life-middle-ages",
+        "disney-dreamlight-valley",
+        "legendary-tales",
+        "age-of-mythology-extended-edition"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q054",
+      "group": "dialogue",
+      "query": [
+        "Хочу игру на ПК, интересует выживание",
+        "А ещё важны открытый мир, расслабляющая"
+      ],
+      "available": 26,
+      "ids": [
+        "above-snakes",
+        "above-snakes-prologue",
+        "i-am-future-cozy-apocalypse-survival",
+        "loddlenaut",
+        "among-trees"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q055",
+      "group": "dialogue",
+      "query": [
+        "Хочу игру на ПК, интересует выживание",
+        "А ещё важны экшен, открытый мир"
+      ],
+      "available": 313,
+      "ids": [
+        "the-forest",
+        "the-infected",
+        "scrap-mechanic",
+        "andarilho",
+        "palworld"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q056",
+      "group": "dialogue",
+      "query": [
+        "Хочу игру на ПК, интересует хоррор",
+        "А ещё важны приключение, крафт"
+      ],
+      "available": 35,
+      "ids": [
+        "don-t-starve",
+        "the-forest",
+        "days-gone",
+        "darkwood",
+        "sons-of-the-forest"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q057",
+      "group": "dialogue",
+      "query": [
+        "Хочу игру на ПК, интересует шутер",
+        "А ещё важны платформер, хоррор"
+      ],
+      "available": 14,
+      "ids": [
+        "in-sound-mind",
+        "i-am-alive",
+        "deadbolt",
+        "shadow-man-remastered",
+        "deadly-30"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q058",
+      "group": "dialogue",
+      "query": [
+        "Хочу игру на ПК, интересует симулятор",
+        "А ещё важны сюжет, фантастика"
+      ],
+      "available": 39,
+      "ids": [
+        "gnosia",
+        "ace-combat-7-skies-unknown",
+        "cat-interstellar",
+        "the-station",
+        "homeworld-3"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q059",
+      "group": "dialogue",
+      "query": [
+        "Хочу игру на ПК, интересует стратегия",
+        "А ещё важны рогалик, сюжет"
+      ],
+      "available": 35,
+      "ids": [
+        "inscryption",
+        "brutal-orchestra",
+        "change-a-homeless-survival-experience",
+        "curious-expedition",
+        "cogmind"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q060",
+      "group": "dialogue",
+      "query": [
+        "Хочу игру на ПК, интересует стратегия",
+        "А ещё важны головоломка, космос"
+      ],
+      "available": 18,
+      "ids": [
+        "osmos",
+        "slipways",
+        "waveform",
+        "infinifactory",
+        "hardspace-shipbreaker"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q061",
+      "group": "negative",
+      "query": [
+        "Ищу игру на ПК. Интересуют фантастика, расслабляющая, без хоррора"
+      ],
+      "available": 27,
+      "ids": [
+        "slipways",
+        "spaceengine",
+        "loddlenaut",
+        "bigscreen-beta",
+        "opus-the-day-we-found-earth"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q062",
+      "group": "negative",
+      "query": [
+        "Ищу игру на ПК. Интересуют юмор, открытый мир, без хоррора"
+      ],
+      "available": 235,
+      "ids": [
+        "just-cause-4-reloaded",
+        "a-monster-s-expedition",
+        "hitman-world-of-assassination",
+        "marble-world",
+        "postal-4-no-regerts"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q063",
+      "group": "negative",
+      "query": [
+        "Ищу игру на ПК. Интересуют головоломка, фэнтези, без хоррора"
+      ],
+      "available": 136,
+      "ids": [
+        "chrono-cross-the-radical-dreamers-edition",
+        "overlord",
+        "superbrothers-sword-sworcery-ep",
+        "jusant",
+        "tyrion-cuthbert-attorney-of-the-arcane"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q064",
+      "group": "negative",
+      "query": [
+        "Ищу игру на ПК. Интересуют пиксельная графика, аниме, без хоррора"
+      ],
+      "available": 123,
+      "ids": [
+        "final-fantasy",
+        "chained-echoes",
+        "things-as-they-are",
+        "sword-of-convallaria",
+        "camera-obscura"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q065",
+      "group": "negative",
+      "query": [
+        "Ищу игру на ПК. Интересуют пошаговая, детектив, без хоррора"
+      ],
+      "available": 6,
+      "ids": [
+        "persona-4-golden",
+        "digimon-story-cyber-sleuth-complete-edition",
+        "this-is-the-police-2",
+        "persona-3-reload",
+        "clue-cluedo-classic-edition"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q066",
+      "group": "negative",
+      "query": [
+        "Ищу игру на ПК. Интересуют рогалик, исследование, без хоррора"
+      ],
+      "available": 56,
+      "ids": [
+        "rogue-legacy",
+        "foregone",
+        "everspace",
+        "out-there-edition",
+        "kingdom-new-lands"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q067",
+      "group": "negative",
+      "query": [
+        "Ищу игру на ПК. Интересуют выживание, юмор, без хоррора"
+      ],
+      "available": 85,
+      "ids": [
+        "crashlands",
+        "scrap-mechanic",
+        "the-escapists",
+        "cluckmech-oasis",
+        "project-winter"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q068",
+      "group": "negative",
+      "query": [
+        "Ищу игру на ПК. Интересуют стратегия, экшен, без хоррора"
+      ],
+      "available": 726,
+      "ids": [
+        "battlerite",
+        "hitman-absolution",
+        "circle-empires-rivals",
+        "ghostrunner",
+        "gunz-2-the-second-duel"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q069",
+      "group": "negative",
+      "query": [
+        "Ищу игру на ПК. Интересуют стелс, военная, без хоррора"
+      ],
+      "available": 33,
+      "ids": [
+        "raid-world-war-ii",
+        "six-days-in-fallujah",
+        "crysis-3-remastered",
+        "tom-clancy-s-ghost-recon",
+        "commandos-2-men-of-courage"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q070",
+      "group": "negative",
+      "query": [
+        "Ищу игру на ПК. Интересуют экшен, расслабляющая, без хоррора"
+      ],
+      "available": 126,
+      "ids": [
+        "lost-ember",
+        "raji-an-ancient-epic",
+        "oik",
+        "zup-3",
+        "euro-truck-simulator"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q071",
+      "group": "negative",
+      "query": [
+        "Ищу игру на ПК. Интересуют юмор, мрачная, без хоррора"
+      ],
+      "available": 19,
+      "ids": [
+        "come-with-me",
+        "oddworld-abe-s-exoddus",
+        "little-inferno",
+        "oddworld-abe-s-oddysee",
+        "nyan-cat-lost-in-space"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q072",
+      "group": "negative",
+      "query": [
+        "Ищу игру на ПК. Интересуют ролевая, расслабляющая, без хоррора"
+      ],
+      "available": 100,
+      "ids": [
+        "stardew-valley",
+        "i-am-future-cozy-apocalypse-survival",
+        "yaoling-mythical-journey",
+        "rpg-mo",
+        "roots-of-pacha"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q073",
+      "group": "negative",
+      "query": [
+        "Ищу игру на ПК. Интересуют исследование, сюжет, без хоррора"
+      ],
+      "available": 348,
+      "ids": [
+        "cave-story",
+        "firmament",
+        "mandagon",
+        "rime",
+        "a-juggler-s-tale"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q074",
+      "group": "negative",
+      "query": [
+        "Ищу игру на ПК. Интересуют головоломка, аниме, без хоррора"
+      ],
+      "available": 45,
+      "ids": [
+        "tyrion-cuthbert-attorney-of-the-arcane",
+        "resonance-of-the-ocean",
+        "train-no-7",
+        "neva",
+        "no-case-should-remain-unsolved"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q075",
+      "group": "negative",
+      "query": [
+        "Ищу игру на ПК. Интересуют стратегия, юмор, без хоррора"
+      ],
+      "available": 310,
+      "ids": [
+        "no-time-to-relax",
+        "tricky-towers",
+        "forts",
+        "animal-revolt-battle-simulator",
+        "crusaders-of-the-lost-idols"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q076",
+      "group": "negative",
+      "query": [
+        "Ищу игру на ПК. Интересуют головоломка, фантастика, без хоррора"
+      ],
+      "available": 102,
+      "ids": [
+        "hardspace-shipbreaker",
+        "still-there",
+        "gravitas",
+        "lightmatter",
+        "the-longest-journey"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q077",
+      "group": "negative",
+      "query": [
+        "Ищу игру на ПК. Интересуют космос, приключение, без хоррора"
+      ],
+      "available": 174,
+      "ids": [
+        "spaceplan",
+        "grow-up",
+        "exo-one",
+        "spore",
+        "space-pirates-and-zombies-2"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q078",
+      "group": "negative",
+      "query": [
+        "Ищу игру на ПК. Интересуют шутер, аниме, без хоррора"
+      ],
+      "available": 45,
+      "ids": [
+        "mullet-madjack",
+        "rise-of-liberty",
+        "touhou-kouryudou-unconnected-marketeers",
+        "jigoku-kisetsukan-sense-of-the-seasons",
+        "snezhinka-sentinel-girls2"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q079",
+      "group": "negative",
+      "query": [
+        "Ищу игру на ПК. Интересуют шутер, экшен, без хоррора"
+      ],
+      "available": 877,
+      "ids": [
+        "doom-eternal",
+        "left-4-dead-2",
+        "i-am-your-beast",
+        "air-brawl",
+        "mullet-madjack"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q080",
+      "group": "negative",
+      "query": [
+        "Ищу игру на ПК. Интересуют ролевая, космос, без хоррора"
+      ],
+      "available": 83,
+      "ids": [
+        "star-wars-knights-of-the-old-republic-ii-the-sith-lords",
+        "elite-dangerous",
+        "mass-effect-2007",
+        "star-trek-timelines",
+        "mass-effect-3-n7-digital-deluxe-edition-2012"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q081",
+      "group": "time",
+      "query": [
+        "Ищу игру на ПК. Интересуют хоррор, детектив, до 15 часов"
+      ],
+      "available": 30,
+      "ids": [
+        "demonologist",
+        "gabriel-knight-sins-of-the-fathers-20th-anniversary-edition",
+        "enigmatis-2-the-mists-of-ravenwood",
+        "cube-escape-paradox",
+        "enigmatis-the-ghosts-of-maple-creek"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q082",
+      "group": "time",
+      "query": [
+        "Ищу игру на ПК. Интересуют атмосферная, военная, до 15 часов"
+      ],
+      "available": 15,
+      "ids": [
+        "valiant-hearts-the-great-war-soldats-inconnus-m-moires-de-la-grande-guerre",
+        "battlefield-3",
+        "call-of-duty-4-modern-warfare-2007",
+        "world-war-3",
+        "11-11-memories-retold"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q083",
+      "group": "time",
+      "query": [
+        "Ищу игру на ПК. Интересуют хоррор, стелс, до 15 часов"
+      ],
+      "available": 29,
+      "ids": [
+        "alien-isolation",
+        "observer-system-redux",
+        "crimson-snow-2023",
+        "dark-hours-prologue",
+        "vladik-brutal"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q084",
+      "group": "time",
+      "query": [
+        "Ищу игру на ПК. Интересуют фантастика, тактика, до 15 часов"
+      ],
+      "available": 5,
+      "ids": [
+        "star-wars-battlefront-ii",
+        "midnight-ghost-hunt",
+        "star-wars-battlefront-classic-collection",
+        "the-forever-winter",
+        "crysis-2-remastered"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q085",
+      "group": "time",
+      "query": [
+        "Ищу игру на ПК. Интересуют хоррор, атмосферная, до 15 часов"
+      ],
+      "available": 267,
+      "ids": [
+        "resident-evil-2-remake",
+        "alien-isolation",
+        "vertigo-remastered",
+        "content-warning",
+        "reminiscence"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q086",
+      "group": "time",
+      "query": [
+        "Ищу игру на ПК. Интересуют платформер, аниме, до 15 часов"
+      ],
+      "available": 49,
+      "ids": [
+        "out-there-somewhere",
+        "tevi",
+        "forgotton-anne",
+        "freedom-planet",
+        "mega-man-11"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q087",
+      "group": "time",
+      "query": [
+        "Ищу игру на ПК. Интересуют шутер, космос, до 15 часов"
+      ],
+      "available": 28,
+      "ids": [
+        "star-wars-jedi-knight-dark-forces-ii",
+        "star-wars-jedi-knight-ii-jedi-outcast",
+        "space-pirate-trainer",
+        "tribes-3-rivals",
+        "star-wars-battlefront-ii"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q088",
+      "group": "time",
+      "query": [
+        "Ищу игру на ПК. Интересуют фантастика, мрачная, до 15 часов"
+      ],
+      "available": 20,
+      "ids": [
+        "lightmatter",
+        "the-callisto-protocol",
+        "oddworld-abe-s-exoddus",
+        "soma",
+        "the-fall"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q089",
+      "group": "time",
+      "query": [
+        "Ищу игру на ПК. Интересуют шутер, фэнтези, до 15 часов"
+      ],
+      "available": 22,
+      "ids": [
+        "metal-hellsinger",
+        "amid-evil",
+        "rez-infinite",
+        "turok",
+        "shadow-warrior-3-definitive-edition"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q090",
+      "group": "time",
+      "query": [
+        "Ищу игру на ПК. Интересуют фантастика, аниме, до 15 часов"
+      ],
+      "available": 32,
+      "ids": [
+        "steins-gate",
+        "out-there-somewhere",
+        "opus-the-day-we-found-earth",
+        "acceleration-of-suguri-2",
+        "earth-defense-force-5"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q091",
+      "group": "coop",
+      "query": [
+        "Ищу игру на ПК. Интересуют выживание, хоррор, играем вместе"
+      ],
+      "available": 128,
+      "ids": [
+        "resident-evil-revelations-2",
+        "nation-red",
+        "killing-floor",
+        "vade-retro-exorcist",
+        "depth"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q092",
+      "group": "coop",
+      "query": [
+        "Ищу игру на ПК. Интересуют стратегия, головоломка, играем вместе"
+      ],
+      "available": 33,
+      "ids": [
+        "space-farmers",
+        "door-kickers",
+        "terrascape",
+        "polarity",
+        "the-escapists-2"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q093",
+      "group": "coop",
+      "query": [
+        "Ищу игру на ПК. Интересуют шутер, военная, играем вместе"
+      ],
+      "available": 102,
+      "ids": [
+        "sniper-elite-v2",
+        "call-of-duty-modern-warfare-2-2009",
+        "battlefield-4",
+        "raid-world-war-ii",
+        "warmode"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q094",
+      "group": "coop",
+      "query": [
+        "Ищу игру на ПК. Интересуют выживание, военная, играем вместе"
+      ],
+      "available": 26,
+      "ids": [
+        "warmode",
+        "age-of-conquest-iv",
+        "homefront-the-revolution",
+        "call-of-duty-world-at-war",
+        "myth-of-empires"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q095",
+      "group": "coop",
+      "query": [
+        "Ищу игру на ПК. Интересуют рогалик, расслабляющая, играем вместе"
+      ],
+      "available": 5,
+      "ids": [
+        "vampire-survivors",
+        "crab-champions",
+        "jianghu-survivor",
+        "quest-hunter",
+        "moon-hunters"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q096",
+      "group": "coop",
+      "query": [
+        "Ищу игру на ПК. Интересуют хоррор, фантастика, играем вместе"
+      ],
+      "available": 61,
+      "ids": [
+        "content-warning",
+        "alien-breed-impact",
+        "dead-space-3",
+        "lethal-company",
+        "inside-the-backrooms"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q097",
+      "group": "coop",
+      "query": [
+        "Ищу игру на ПК. Интересуют стратегия, пиксельная графика, играем вместе"
+      ],
+      "available": 43,
+      "ids": [
+        "police-stories",
+        "mindustry",
+        "sword-of-convallaria",
+        "songs-of-conquest",
+        "8-bit-armies"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q098",
+      "group": "coop",
+      "query": [
+        "Ищу игру на ПК. Интересуют приключение, аниме, играем вместе"
+      ],
+      "available": 76,
+      "ids": [
+        "aegis-defenders",
+        "spiral-knights",
+        "wakfu",
+        "code-vein",
+        "toukiden-2"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q099",
+      "group": "coop",
+      "query": [
+        "Ищу игру на ПК. Интересуют фэнтези, открытый мир, играем вместе"
+      ],
+      "available": 119,
+      "ids": [
+        "oddsparks-an-automation-adventure",
+        "runes-of-magic",
+        "dungeons-dragons-online",
+        "the-black-masses",
+        "lego-the-hobbit"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q100",
+      "group": "coop",
+      "query": [
+        "Ищу игру на ПК. Интересуют рогалик, юмор, играем вместе"
+      ],
+      "available": 21,
+      "ids": [
+        "rampage-knights",
+        "enter-the-gungeon",
+        "streets-of-rogue",
+        "pizza-possum",
+        "toejam-earl-back-in-the-groove"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q101",
+      "group": "free",
+      "query": [
+        "Ищу игру на ПК. Интересуют детектив, бесплатно"
+      ],
+      "available": 25,
+      "ids": [
+        "bad-dream-fever",
+        "the-monster-inside",
+        "the-murder-of-sonic-the-hedgehog",
+        "cube-escape-paradox",
+        "tails-noir-prologue"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q102",
+      "group": "free",
+      "query": [
+        "Ищу игру на ПК. Интересуют тактика, бесплатно"
+      ],
+      "available": 106,
+      "ids": [
+        "phobies",
+        "warbands-bushido",
+        "hades-star",
+        "clatter",
+        "duelyst-ii"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q103",
+      "group": "free",
+      "query": [
+        "Ищу игру на ПК. Интересуют платформер, бесплатно"
+      ],
+      "available": 110,
+      "ids": [
+        "mandagon",
+        "gravitas",
+        "tukoni-prologue",
+        "the-murder-of-sonic-the-hedgehog",
+        "i-wanna-maker"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q104",
+      "group": "free",
+      "query": [
+        "Ищу игру на ПК. Интересуют исследование, бесплатно"
+      ],
+      "available": 187,
+      "ids": [
+        "mandagon",
+        "never-split-the-party",
+        "doronko-wanko",
+        "carto",
+        "skye"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q105",
+      "group": "free",
+      "query": [
+        "Ищу игру на ПК. Интересуют аниме, бесплатно"
+      ],
+      "available": 123,
+      "ids": [
+        "genshin-impact",
+        "vtuber-maker",
+        "sword-of-convallaria",
+        "zenith-nexus",
+        "resonance-of-the-ocean"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q106",
+      "group": "console",
+      "query": [
+        "Ищу игру на Switch. Интересуют головоломка"
+      ],
+      "available": 8,
+      "ids": [
+        "limbo",
+        "inside",
+        "return-of-the-obra-dinn",
+        "into-the-breach",
+        "tunic"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q107",
+      "group": "console",
+      "query": [
+        "Ищу игру на Switch. Интересуют платформер"
+      ],
+      "available": 9,
+      "ids": [
+        "gris",
+        "limbo",
+        "inside",
+        "celeste",
+        "it-takes-two"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q108",
+      "group": "console",
+      "query": [
+        "Ищу игру на Switch. Интересуют экшен"
+      ],
+      "available": 11,
+      "ids": [
+        "hotline-miami",
+        "hades",
+        "cuphead",
+        "sonic-mania",
+        "doom-eternal"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q109",
+      "group": "console",
+      "query": [
+        "Ищу игру на Switch. Интересуют исследование"
+      ],
+      "available": 11,
+      "ids": [
+        "metroid-dread",
+        "subnautica",
+        "sea-of-stars",
+        "zelda-botw",
+        "terraria"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q110",
+      "group": "console",
+      "query": [
+        "Ищу игру на Switch. Интересуют приключение"
+      ],
+      "available": 12,
+      "ids": [
+        "zelda-botw",
+        "subnautica",
+        "sea-of-stars",
+        "terraria",
+        "a-short-hike"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q111",
+      "group": "console",
+      "query": [
+        "Ищу игру на PlayStation. Интересуют головоломка"
+      ],
+      "available": 7,
+      "ids": [
+        "portal-2",
+        "limbo",
+        "inside",
+        "return-of-the-obra-dinn",
+        "outer-wilds"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q112",
+      "group": "console",
+      "query": [
+        "Ищу игру на PlayStation. Интересуют платформер"
+      ],
+      "available": 8,
+      "ids": [
+        "gris",
+        "limbo",
+        "inside",
+        "celeste",
+        "it-takes-two"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q113",
+      "group": "console",
+      "query": [
+        "Ищу игру на PlayStation. Интересуют экшен"
+      ],
+      "available": 17,
+      "ids": [
+        "hotline-miami",
+        "hades",
+        "god-of-war-2018",
+        "sekiro",
+        "dark-souls-3"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q114",
+      "group": "console",
+      "query": [
+        "Ищу игру на PlayStation. Интересуют исследование"
+      ],
+      "available": 13,
+      "ids": [
+        "subnautica",
+        "forza-horizon-5",
+        "sea-of-stars",
+        "stray",
+        "outer-wilds"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q115",
+      "group": "console",
+      "query": [
+        "Ищу игру на PlayStation. Интересуют приключение"
+      ],
+      "available": 17,
+      "ids": [
+        "subnautica",
+        "forza-horizon-5",
+        "sea-of-stars",
+        "stray",
+        "outer-wilds"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q116",
+      "group": "console",
+      "query": [
+        "Ищу игру на Xbox. Интересуют головоломка"
+      ],
+      "available": 7,
+      "ids": [
+        "portal-2",
+        "limbo",
+        "inside",
+        "return-of-the-obra-dinn",
+        "outer-wilds"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q117",
+      "group": "console",
+      "query": [
+        "Ищу игру на Xbox. Интересуют платформер"
+      ],
+      "available": 8,
+      "ids": [
+        "gris",
+        "limbo",
+        "inside",
+        "celeste",
+        "it-takes-two"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q118",
+      "group": "console",
+      "query": [
+        "Ищу игру на Xbox. Интересуют экшен"
+      ],
+      "available": 15,
+      "ids": [
+        "hades",
+        "sekiro",
+        "dark-souls-3",
+        "cuphead",
+        "resident-evil-2-remake"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q119",
+      "group": "console",
+      "query": [
+        "Ищу игру на Xbox. Интересуют исследование"
+      ],
+      "available": 14,
+      "ids": [
+        "subnautica",
+        "valheim",
+        "forza-horizon-5",
+        "sea-of-stars",
+        "stray"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    },
+    {
+      "id": "q120",
+      "group": "console",
+      "query": [
+        "Ищу игру на Xbox. Интересуют приключение"
+      ],
+      "available": 14,
+      "ids": [
+        "subnautica",
+        "forza-horizon-5",
+        "sea-of-stars",
+        "stray",
+        "outer-wilds"
+      ],
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "precision": 1.0
+    }
+  ]
+}

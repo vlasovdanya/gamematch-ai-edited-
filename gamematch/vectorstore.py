@@ -7,13 +7,13 @@ import numpy as np
 log = logging.getLogger(__name__)
 
 try:
-    import faiss  # type: ignore
-except Exception:  # pragma: no cover
+    import faiss
+except Exception:
     faiss = None
 
 
 class VectorIndex:
-    """Поиск по косинусному сходству (векторы должны быть L2-нормированы)."""
+
 
     def __init__(self, vectors: np.ndarray):
         self.vectors = np.ascontiguousarray(vectors, dtype=np.float32)

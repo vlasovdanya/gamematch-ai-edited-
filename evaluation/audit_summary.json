@@ -1,0 +1,42 @@
+{
+  "baseline_repeat.json": {
+    "unchanged_labels": 0.532,
+    "original": 0.532,
+    "original_unique": 0.5,
+    "bilingual_any": 0.918,
+    "bilingual_all_explicit": 0.5267,
+    "original_references": 0.3556
+  },
+  "report_iteration2.json": {
+    "unchanged_labels": 0.592,
+    "original": 0.592,
+    "original_unique": 0.5172,
+    "bilingual_any": 1.0,
+    "bilingual_all_explicit": 0.87,
+    "original_references": 0.6111
+  },
+  "v2_localized.json": {
+    "unchanged_labels": 0.344,
+    "original": 1.0,
+    "original_unique": 1.0,
+    "bilingual_any": 1.0,
+    "bilingual_all_explicit": 0.87,
+    "original_references": 1.0
+  },
+  "v3_raw.json": {
+    "unchanged_labels": 0.592,
+    "original": 0.592,
+    "original_unique": 0.5172,
+    "bilingual_any": 1.0,
+    "bilingual_all_explicit": 0.87,
+    "original_references": 0.6111
+  },
+  "v3_localized.json": {
+    "unchanged_labels": 0.344,
+    "original": 1.0,
+    "original_unique": 1.0,
+    "bilingual_any": 1.0,
+    "bilingual_all_explicit": 0.87,
+    "original_references": 1.0
+  }
+}

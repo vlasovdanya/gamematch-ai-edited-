@@ -1,19 +1,36 @@
 from __future__ import annotations
 
+from collections import Counter
+from pathlib import Path
 from typing import Literal
 
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
 from . import __version__
-from .service import get_agent, save_feedback
+import logging
+import threading
+
+from .service import _state, get_agent, is_ready, save_feedback, warm_up
 
 app = FastAPI(title="GameMatch AI", version=__version__)
+log = logging.getLogger(__name__)
+
+
+@app.on_event("startup")
+def _startup() -> None:
+    threading.Thread(target=warm_up, daemon=True).start()
+
+
+WEB_DIR = Path(__file__).resolve().parent / "web"
+_describe_cache: dict[str, dict] = {}
 
 
 class ChatIn(BaseModel):
     session_id: str = Field("default", max_length=100)
     message: str = Field(..., min_length=1, max_length=2000)
+    platform: Literal["PC", "PlayStation", "Xbox", "Switch", "Mobile", "any"] | None = None
 
 
 class SearchIn(BaseModel):
@@ -32,19 +49,37 @@ class FeedbackIn(BaseModel):
     comment: str = Field("", max_length=500)
 
 
+@app.get("/", include_in_schema=False)
+def index() -> FileResponse:
+    return FileResponse(WEB_DIR / "index.html")
+
+
+@app.get("/metrics", include_in_schema=False)
+def metrics() -> FileResponse:
+    return FileResponse(WEB_DIR / "metrics.html")
+
+
 @app.get("/health")
 def health() -> dict:
+    if not is_ready():
+        return {"status": "error" if _state["error"] else "loading", "version": __version__, "error": _state["error"]}
     a = get_agent()
+    platforms = Counter(p for g in a.catalog.games for p in g.platforms)
     return {
-        "status": "ok", "version": __version__, "games": len(a.catalog.games),
+        "status": "ok", "version": __version__, "games": len(a.catalog.games), "platforms": dict(platforms),
         "graph_engine": a.engine, "llm": a.llm.available,
         "embedder": a.catalog.embedder.name, "index": a.catalog.index.backend,
+        "embedder_fallback": a.catalog.fallback_reason,
     }
 
 
 @app.post("/chat")
 def chat(body: ChatIn) -> dict:
-    return get_agent().chat(body.session_id, body.message).to_dict()
+    try:
+        return get_agent().chat(body.session_id, body.message, body.platform).to_dict()
+    except Exception as exc:
+        log.exception("Ошибка в /chat")
+        raise HTTPException(status_code=500, detail=f"{type(exc).__name__}: {str(exc)[:300]}") from exc
 
 
 @app.post("/search")
@@ -62,6 +97,23 @@ def game(game_id: str) -> dict:
     if g is None:
         raise HTTPException(status_code=404, detail="Игра не найдена")
     return g.to_dict()
+
+
+@app.post("/games/{game_id}/describe")
+def describe(game_id: str) -> dict:
+
+    from .explain import describe_game
+
+    a = get_agent()
+    g = a.catalog.by_id.get(game_id)
+    if g is None:
+        raise HTTPException(status_code=404, detail="Игра не найдена")
+    if game_id not in _describe_cache:
+        text, source = describe_game(a.llm, g, a.catalog.titles)
+        _describe_cache[game_id] = {"id": game_id, "text": text, "source": source}
+        if len(_describe_cache) > 500:
+            _describe_cache.pop(next(iter(_describe_cache)))
+    return _describe_cache[game_id]
 
 
 @app.post("/feedback")

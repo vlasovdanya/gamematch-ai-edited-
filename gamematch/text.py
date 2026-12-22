@@ -16,7 +16,7 @@ def tokens(text: str) -> list[str]:
     return [t for t in _TOKEN.findall(text.lower().replace("ё", "е")) if t not in STOP]
 
 
-# Небольшой словарь синонимов (по основам из 4 букв), чтобы «вдвоём» находило «кооператив».
+
 SYNONYMS = {
     "вдво": "кооп", "друз": "кооп", "друг": "кооп", "вмес": "кооп", "напа": "кооп",
     "ужас": "хорр", "жутк": "стра", "спок": "расс", "стре": "шуте", "ребе": "дете",
@@ -25,14 +25,21 @@ SYNONYMS = {
 
 
 def stem(token: str, n: int = 4) -> str:
-    """Грубый «стеммер»: обрезаем слово до n символов («атмосферная»/«атмосферное» → «атмо»)
-    и заменяем несколько частых синонимов. Для русского языка этого достаточно для демо-режима."""
+
+
     s = token[:n]
     return SYNONYMS.get(s, s)
 
 
 def stems(text: str) -> list[str]:
     return [stem(t) for t in tokens(text)]
+
+
+def expanded_stems(text: str) -> list[str]:
+
+    from .lexicon import expand_query
+
+    return stems(expand_query(text))
 
 
 def norm_title(text: str) -> str:

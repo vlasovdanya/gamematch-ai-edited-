@@ -1,0 +1,55 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GameMatch · Метрики поиска</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10131e;color:#f5f6ff;font:15px/1.5 "Segoe UI",sans-serif}main{max-width:1120px;padding:26px 32px 56px;margin:auto}
+header,.row,.pair,nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #363952;padding-bottom:19px}strong{font-size:18px}i{font:900 15px monospace;background:#7555dd;padding:9px;border-radius:10px;margin-right:8px}h1{font-size:clamp(28px,4vw,44px);line-height:1.15;letter-spacing:-.04em;margin:28px 0 8px}h2{font-size:20px;letter-spacing:-.02em;margin:0 0 14px}p{margin:7px 0;color:#b9c3df}button,input,select{font:inherit;color:inherit;background:#1a2032;border:1px solid #3c435d;padding:8px 13px;border-radius:10px;max-width:100%}button,select,summary{cursor:pointer}button:hover,select:hover{border-color:#b9a2ff}button[aria-pressed=true]{background:#6849d5;border-color:#9678ff}nav{justify-content:flex-start;margin:22px 0 14px}small,.dim{font-size:13px;color:#b6bfd9}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
+section,.tile,details{background:#191e2e;border:1px solid #30364c;border-radius:18px;padding:20px}.tile b{display:block;font-size:clamp(26px,3vw,40px);font-variant-numeric:tabular-nums;letter-spacing:-.04em;margin:3px 0}.tile:first-child{background:linear-gradient(130deg,#2c2851,#272342);border-color:#564981}.tile:first-child b,.positive{color:#7ce6c8}
+.pair{display:grid;grid-template-columns:1.45fr 1fr;align-items:stretch;margin-bottom:14px}.bar{display:grid;gap:10px;grid-template-columns:110px 1fr 64px;align-items:center;margin:15px 0;font-size:14px}.track{background:#30374c;height:12px;border-radius:4px;position:relative}.track:after{content:"";position:absolute;left:85%;top:-4px;height:20px;border-left:1px dashed white}.track span{display:block;height:100%;background:#a18af7;border-radius:4px}.bar b{text-align:right;font-variant-numeric:tabular-nums}.big{font-size:27px;font-weight:650;color:#c5b7ff}.filters{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}input[type=search]{flex:1;min-width:160px}label{display:flex;align-items:center;gap:6px}input[type=checkbox]{accent-color:#8865ff;width:17px;height:17px}
+details{padding:0;border-radius:0;border:0;border-top:1px solid #363b53}summary{padding:14px 0}summary b{float:right;margin-left:10px}.bad{color:#ffb29f}ol{padding-left:24px}li{margin:7px 0}.info{margin-top:16px;background:none}.info summary{font-weight:bold}code{overflow-wrap:anywhere}a{color:#ad9aff}
+@media(max-width:780px){main{padding:16px}.grid{grid-template-columns:1fr 1fr}.pair{grid-template-columns:1fr}.tile,section{padding:14px}.bar{grid-template-columns:94px 1fr 54px;font-size:13px}.filters>*{width:100%}}
+@media print{body,main,section,.tile,.tile:first-child,details{background:white!important;color:black!important}p,small,.big,.dim,.tile b,.positive,.bad{color:black!important}nav,button,.filters,#rows{display:none}.track span{print-color-adjust:exact}}
+</style>
+<main><header><strong><i>G+</i> GameMatch AI</strong><span class="dim">Офлайн-проверка · 22.12.2026</span><button id="export">Скачать результаты ↓</button></header>
+<h1>Качество рекомендаций</h1>
+<p>Для каждой игры проверяем все условия сценария по исходному каталогу. Пустое место в пятёрке считается промахом.</p>
+<nav><button id="test">Контроль · 60 запросов</button><button id="dev">Разработка · 40 запросов</button></nav>
+<p id="desc"></p><div class="grid" id="tiles"></div>
+<div class="pair"><section><div class="row"><h2>Precision@5 по группам</h2><small>┆ Цель 85%</small></div><div id="bars"></div></section>
+<section><h2>Откуда берутся промахи</h2><div id="loss"></div></section></div>
+<section><div class="row"><h2>Проверка каждой пятёрки</h2><small id="count"></small></div>
+<div class="filters"><input id="q" type="search" placeholder="Поиск по запросу или игре" aria-label="Поиск"><select id="group" aria-label="Группа"></select><label><input id="miss" type="checkbox">Только с промахами</label></div>
+<div id="rows"></div></section>
+<details class="info"><summary>Методика и ограничения</summary>
+<p>Два набора составлены вручную в ходе разработки с помощью ИИ. Сначала на 40 запросах исправляли поиск, затем использовали 60 отдельных запросов без последующей подстройки. Это не опрос пользователей и не независимая экспертная оценка. Контрольные 60 запросов нельзя считать новой выборкой после дальнейшей настройки по ним.</p>
+<p>Precision@5 — средняя доля подходящих игр среди первых пяти. Hit@5 — доля запросов хотя бы с одной подходящей игрой. P95 — время, в которое уложились 95% последних ответов на прогретом сервере без сети и отрисовки. Измеряется вызов Python. Загрузка каталога не входит.</p>
+<p>В каждом сценарии проверяются только перечисленные признаки. Разделитель | означает допустимые варианты, ! — исключение, ~ — исключение исходной игры, h — предел часов. Измеряется соответствие каталогу. Данные о времени и цене могут быть неточны. В запросах по образцу сходство представлено отдельными признаками. Указанная платформа проверяется на уровне семейства устройств.</p>
+<p>Старый тест на 100 диалогах с 42 повторами проверял хотя бы один тег. Его результат после локализации нельзя сравнивать с текущей метрикой. Судья RAGAS и облачная LLM в этом запуске не использовались.</p></details>
+</main>
+<script type="application/json" id="payload">{}</script>
+<script>
+const data=JSON.parse(document.getElementById('payload').textContent);
+const el=id=>document.getElementById(id), pct=n=>(100*n).toLocaleString('ru-RU',{maximumFractionDigits:1})+'%',esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+let current,mode;
+function show(key){
+ mode=key;current=data[key].after; const t=current.total,b=data[key].before.total;
+ for(const id of ['test','dev'])el(id).setAttribute('aria-pressed',String(key===id));
+ el('desc').textContent=key==='test'?'Отложенные запросы. Поиск зафиксирован до замера.':'На этих примерах исправляли поиск. Используйте их для разбора изменений.';
+ const n=t.n*5, ceiling=current.rows.reduce((a,r)=>a+Math.min(5,r.available),0);
+ el('tiles').innerHTML=[['Precision@5',pct(t.p5),t.hits+' из '+n+' позиций'],['Предыдущая версия',pct(b.p5),b.hits+' из '+n+' позиций'],['Hit@5',pct(t.hit5),Math.round(t.hit5*t.n)+' из '+t.n+' запросов'],['Время P95',Math.round(t.p95_ms)+' мс','Последняя реплика']].map(([label,v,h])=>'<div class="tile">'+label+'<b>'+v+'</b><small>'+h+'</small></div>').join('');
+ el('bars').innerHTML=Object.entries(current.groups).map(([k,v])=>'<div class="bar"><span>'+esc(k)+' <small>· '+v.n+'</small></span><div class="track"><span style="width:'+100*v.p5+'%"></span></div><b>'+pct(v.p5)+'</b></div>').join('');
+ el('loss').innerHTML='<div class="big">'+(n-t.hits)+' из '+n+' позиций</div><p><b>'+(n-ceiling)+'</b> невозможно заполнить по правилам теста. В каталоге слишком мало совпадений.</p><p><b>'+(ceiling-t.hits)+'</b> можно улучшить поиском. В каталоге найдутся подходящие игры.</p><p>Потолок на этом наборе · <b>'+pct(t.ceiling)+'</b></p>';
+ el('group').innerHTML='<option value="">Все группы</option>'+Object.keys(current.groups).map(g=>'<option>'+esc(g)+'</option>').join('');
+ el('q').value='';el('miss').checked=false;draw()
+}
+function draw(){
+ const query=el('q').value.trim().toLowerCase(),group=el('group').value;
+ const rows=current.rows.filter(r=>(!group||r.group===group)&&(!el('miss').checked||r.hits<5)&&[r.query,...r.games.map(g=>g.title)].join(' ').toLowerCase().includes(query));
+ el('count').textContent='Показано '+rows.length+' из '+current.rows.length;
+ el('rows').innerHTML=rows.map(r=>'<details><summary><b class="'+(r.hits===5?'positive':'bad')+'">'+r.hits+'/5</b>'+esc(r.query.replaceAll(' // ',' → '))+'</summary><small>'+esc(r.group)+' · В каталоге подходят '+r.available+' · '+r.ms+' мс</small><p>Условия · <code>'+esc(r.criteria)+'</code></p><ol>'+Array.from({length:5},(_,i)=>{const g=r.games[i];return '<li>'+(g?esc(g.title)+(g.failed.length?' <span class="bad"> · Не выполнено · '+esc(g.failed.join(', '))+'</span>':' <span class="positive"> ✓</span>'):'Нет результата')+'</li>'}).join('')+'</ol></details>').join('')||'<p>Ничего не найдено. Измените условия поиска.</p>'
+}
+for(const id of ['test','dev'])el(id).onclick=()=>show(id);
+for(const id of ['group','q','miss'])el(id).oninput=draw;
+el('export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data[mode],null,2)],{type:'application/json'}));a.download='gamematch-'+mode+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+show('test')
+</script></html>

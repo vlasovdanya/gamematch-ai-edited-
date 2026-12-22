@@ -30,13 +30,16 @@ class Embedder(ABC):
 
 
 class OpenAIEmbedder(Embedder):
-    """Эмбеддинги OpenAI через langchain-openai."""
+
 
     def __init__(self, settings: Settings):
         from langchain_openai import OpenAIEmbeddings
 
         self.name = f"openai-{settings.embed_model}"
-        self._emb = OpenAIEmbeddings(model=settings.embed_model, api_key=settings.openai_api_key)
+
+
+        self._emb = OpenAIEmbeddings(model=settings.embed_model, api_key=settings.openai_api_key,
+                                     check_embedding_ctx_length=False, timeout=30, max_retries=1)
 
     def embed_documents(self, texts: list[str]) -> np.ndarray:
         out: list[list[float]] = []
@@ -49,8 +52,8 @@ class OpenAIEmbedder(Embedder):
 
 
 class LocalEmbedder(Embedder):
-    """Лёгкий TF-IDF с хешированием (только numpy). Работает без интернета и ключей.
-    Качество ниже, чем у OpenAI, но для разработки, тестов и демо без ключа достаточно."""
+
+
 
     name = "local-tfidf"
 
@@ -92,6 +95,6 @@ def get_embedder(settings: Settings) -> Embedder:
     if settings.use_openai:
         try:
             return OpenAIEmbedder(settings)
-        except Exception as exc:  # нет пакета, неверный ключ и т.п.
+        except Exception as exc:
             log.warning("OpenAI-эмбеддинги недоступны (%s), включаю локальный режим", exc)
     return LocalEmbedder()

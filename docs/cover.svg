@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 252" preserveAspectRatio="xMaxYMid slice" role="img">
+     <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#292056"/><stop offset=".54" stop-color="#895ad1"/><stop offset="1" stop-color="#f8a18e"/></linearGradient>
+     <linearGradient id="orb" x2="0" y2="1"><stop stop-color="#ffe4a9"/><stop offset="1" stop-color="#fa738c"/></linearGradient>
+     <path id="pine" d="M0 0l-7 14h4l-9 13h6l-11 17h14v11h6V44h14L6 27h6L3 14h4Z"/></defs>
+     <rect width="940" height="252" fill="url(#sky)"/>
+     <g fill="#fff9de"><path d="M623 28v16m-8-8h16m238 27v10m-5-5h10M570 95v10m-5-5h10" stroke="#fff9de" stroke-width="2"/>
+     <circle cx="727" cy="27" r="2"/><circle cx="887" cy="40" r="2"/><circle cx="670" cy="70" r="1.6"/><circle cx="552" cy="40" r="2"/></g>
+     <circle cx="765" cy="112" r="78" fill="#ffb799" opacity=".14"/><circle cx="765" cy="112" r="62" fill="url(#orb)"/>
+     <path fill="#7752b6" d="M330 185L528 94l45 21 51-34 46 45 42 17 47 29 65-48 21 5 53-47 60 41v155H330Z"/>
+     <path fill="#493985" d="M400 135l73-40 23 14 60 26 31-22 115 56 50 11 59-33 25-2 86-42 28 24v130H400Z"/>
+     <path fill="#e1a3cd" d="M580 180h320v80H580z"/><path fill="#9c7de2" d="M542 192h212l-42 5h-93l40 6h129l-53 5h-83l-29 6h149l-129 25H530Z"/>
+     <g fill="#242452"><path d="M360 122l125 12 82 35 113 40-48 18-158 27H300zM943 134l-58 24-36 24-43 8 63 9 74 40z"/>
+     <use href="#pine" x="581" y="126"/><use href="#pine" x="604" y="143"/><use href="#pine" x="900" y="110"/><use href="#pine" x="872" y="131"/></g>
+     <g fill="#111631"><path d="M430 157l132 54 85 11 73 32H420zM950 138l-48 57-93 14-67 46h215z"/>
+     <use href="#pine" transform="translate(926 68) scale(2.4)"/><use href="#pine" transform="translate(886 136) scale(1.4)"/><use href="#pine" transform="translate(530 84) scale(2.6)"/></g><defs><linearGradient id="veil"><stop stop-color="#151532"/><stop offset="1" stop-color="#171530" stop-opacity="0"/></linearGradient></defs>
+<rect width="635" height="252" fill="url(#veil)"/>
+<g font-family="Arial, sans-serif" fill="#ffffff"><text x="44" y="62" font-size="14" letter-spacing="3" fill="#ffd7ab">LLM AGENTS   /   V5</text><text x="40" y="137" font-weight="700" font-size="59">GameMatch AI</text><text x="44" y="183" font-size="21">Диалоговый подбор видеоигр</text></g></svg>

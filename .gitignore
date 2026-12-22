@@ -7,3 +7,10 @@ evaluation/report.json
 venv/
 .DS_Store
 .streamlit/secrets.toml
+.local-runtime/
+results/
+
+.env.*
+!.env.example
+*.log
+evaluation/pending.json
