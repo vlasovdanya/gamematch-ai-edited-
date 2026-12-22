@@ -35,7 +35,7 @@ jobs:
           name: search-results
           path: results/
   pilot:
-    if: github.event_name == 'workflow_dispatch' || (github.head_ref == 'gamematch-v6-check' && github.event.pull_request.head.repo.full_name == github.repository)
+    if: github.event_name == 'workflow_dispatch' || ((github.head_ref == 'gamematch-v6-check' || github.head_ref == 'gamematch-v6-stabilization') && github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 40
     services:
