@@ -68,6 +68,19 @@ def normalize_plan_intent(plan: dict[str, Any], text: str, find_titles) -> dict[
     """Prevent preference queries from being misrouted to game-info/compare."""
     out = dict(plan)
     kind = out.get("intent")
+    if kind == "chat":
+        search_cues = bool(re.search(
+            r"(?:подбери|посоветуй|порекомендуй|ищу|хочу\\s+(?:игру|во\\s+что)|нужна\\s+игра|какую\\s+игру|recommend|looking\\s+for\\s+a\\s+game|want\\s+to\\s+play)",
+            text, re.I
+        ))
+        has_search_payload = any(out.get(key) for key in (
+            "games", "include_tags", "exclude_tags", "query_en", "platform",
+            "difficulty", "budget", "coop", "max_hours"
+        ))
+        if search_cues or has_search_payload:
+            out["intent"] = "search"
+            out["reply"] = None
+        return out
     if kind not in {"game_info", "compare"}:
         return out
 
