@@ -39,7 +39,7 @@ class SearchIn(BaseModel):
     budget: Literal["free", "low", "mid", "high"] | None = None
     difficulty: Literal["easy", "medium", "hard"] | None = None
     coop: bool | None = None
-    max_hours: float | None = Field(None, gt=0)
+    max_hours: float | None = Field(None, gt=0, allow_inf_nan=False)
     k: int = Field(5, ge=1, le=20)
 
 
