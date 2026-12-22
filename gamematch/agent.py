@@ -26,7 +26,9 @@ class AgentState(TypedDict, total=False):
     user_text: str
     profile: Profile
     action: str
-    answer: dict
+    direct_answer: dict
+    used_plan: bool
+    candidate_count: int
     need_description: bool
     exclude_shown: bool
     candidates: list
@@ -48,6 +50,8 @@ class AgentReply:
     trace: list[str] = field(default_factory=list)
     latency_ms: int = 0
     explain_source: str = "template"
+
+    diagnostics: dict = field(default_factory=dict)
 
     def to_dict(self) -> dict:
         return self.__dict__.copy()
@@ -90,8 +94,9 @@ class GameMatchAgent:
             g.add_edge("retrieve", "rank")
             g.add_edge("rank", "explain")
             g.add_edge("explain", END)
+            graph = g.compile()
             self.engine = "langgraph"
-            return g.compile().invoke
+            return graph.invoke
         except Exception as exc:
             log.info("LangGraph недоступен (%s) — использую встроенный исполнитель графа", exc)
 
@@ -116,7 +121,7 @@ class GameMatchAgent:
             plan = self._llm_plan(text, p)
             intent = self._intent_from_plan(plan)
         if intent is not None:
-            return {"action": "answer", "answer": intent, "trace": trace}
+            return {"action": "answer", "direct_answer": intent, "trace": trace}
 
 
         found = extract_rules(text)
@@ -171,7 +176,7 @@ class GameMatchAgent:
         else:
             action, need_desc = "search", False
         return {
-            "action": action, "need_description": need_desc,
+            "used_plan": bool(plan), "action": action, "need_description": need_desc,
             "exclude_shown": wants_more(text) and bool(p.shown),
             "weak": not understood and not self.llm.available,
             "trace": trace,
@@ -224,7 +229,7 @@ class GameMatchAgent:
         cands = [c for c in cands if c.game.id not in exclude]
         max_hours = effective_max_hours(p, self.catalog.by_id)
         filtered, relaxed = apply_filters(cands, p, max_hours, need=self.settings.top_k)
-        return {"candidates": filtered, "relaxed": relaxed, "max_hours": max_hours,
+        return {"candidate_count": len(cands), "candidates": filtered, "relaxed": relaxed, "max_hours": max_hours,
                 "trace": [*state.get("trace", []), "retrieve"]}
 
     def n_rank(self, state: AgentState) -> dict:
@@ -251,7 +256,7 @@ class GameMatchAgent:
 
     def n_answer(self, state: AgentState) -> dict:
 
-        ans = state["answer"]
+        ans = state["direct_answer"]
         trace = [*state.get("trace", []), "answer"]
         kind, games = ans["intent"], ans.get("games", [])
         if kind == "chat":
@@ -345,6 +350,11 @@ class GameMatchAgent:
             results=state.get("results", []),
             needs_clarification=state.get("action") == "clarify",
             profile=profile.summary(),
+            diagnostics=dict(engine=self.engine, index=self.catalog.index.backend,
+                embedder=self.catalog.embedder.name, plan=bool(state.get("used_plan")),
+                model=getattr(self.llm,"model",self.settings.llm_model) if state.get("used_plan") or state.get("explain_source") in ("llm","mixed") else None,
+                candidates=state.get("candidate_count"), filtered=len(state.get("candidates",[])),
+                relaxed=state.get("relaxed",[]), hours=state.get("max_hours")),
             trace=state.get("trace", []),
             latency_ms=int((time.perf_counter() - t0) * 1000),
             explain_source=state.get("explain_source", "template"),

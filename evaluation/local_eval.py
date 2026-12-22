@@ -103,7 +103,7 @@ def collect(agent,case,rec,db):
     hits=sum(all(check(db[gid],cond) for cond in case["criteria"].split(";")) for gid in set(ids))
     return dict(id=case["id"],user_input=case["query"].replace(" // ","\n"),reference=reference(case),
         response=reply.reply,retrieved_contexts=contexts,ids=ids,precision_at_5=hits/5,
-        all_llm=valid,explanation_source=reply.explain_source,calls=list(rec.calls),
+        diagnostics=reply.diagnostics,trace=reply.trace,all_llm=valid,explanation_source=reply.explain_source,calls=list(rec.calls),
         agent_seconds=round(time.perf_counter()-started,3),scores={},errors={})
 
 
@@ -111,6 +111,10 @@ def summarize(rows,expected):
     completed=[r for r in rows if all(k in r["scores"] and math.isfinite(r["scores"][k]) for k in METRICS)]
     complete=len(completed)==len(rows)==expected
     return dict(expected=expected,attempted=len(rows),full_llm=sum(r["all_llm"] for r in rows),
+        input_tokens=sum(c["meta"].get("prompt_eval_count") or 0 for r in rows for c in r["calls"]),
+        output_tokens=sum(c["meta"].get("eval_count") or 0 for r in rows for c in r["calls"]),
+        calls=sum(len(r["calls"]) for r in rows),
+        agent_p95_seconds=sorted(r["agent_seconds"] for r in rows)[math.ceil(len(rows)*.95)-1] if rows else None,
         scored=len(completed),ragas_complete=complete,
         precision_at_5=mean(r["precision_at_5"] for r in rows) if len(rows)==expected else None,
         ragas_mean={k:mean(r["scores"][k] for r in completed) for k in METRICS} if complete else None)
