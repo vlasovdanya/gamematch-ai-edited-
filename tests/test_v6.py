@@ -112,3 +112,13 @@ class IntentNormalizationTests(unittest.TestCase):
         result = normalize_plan_intent(plan, "а что за игра Несуществующая игра XYZ?", self.finder)
         self.assertEqual(result["intent"], "game_info")
         self.assertEqual(result["games"], ["Несуществующая игра XYZ"])
+
+    def test_thanks_followed_by_search_is_not_short_thanks(self):
+        query = "Спасибо, а теперь подбери игру с головоломками"
+        result = normalize_plan_intent(
+            {"intent": "chat", "reply": "Пожалуйста!"},
+            query,
+            self.finder,
+        )
+        self.assertEqual(result["intent"], "search")
+        self.assertIsNone(result["reply"])
