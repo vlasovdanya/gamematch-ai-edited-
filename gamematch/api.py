@@ -78,7 +78,7 @@ def metrics() -> FileResponse:
 @app.get("/health")
 def health() -> dict:
     if not is_ready():
-        return {"status": "error" if _state["error"] else "loading", "version": __version__, "error": _state["error"]}
+        return {"status": "error" if _state["error"] else "loading", "version": __version__}
     a = get_agent()
     platforms = Counter(p for g in a.catalog.games for p in g.platforms)
     return {
