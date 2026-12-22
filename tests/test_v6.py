@@ -60,6 +60,17 @@ class IntentNormalizationTests(unittest.TestCase):
         titles = {"hades": self.hades, "celeste": self.celeste}
         return [game for title, game in titles.items() if title in text.lower()]
 
+    def test_search_request_cannot_become_chat(self):
+        plan = {"intent": "chat", "reply": "Могу поболтать."}
+        result = normalize_plan_intent(plan, "Посоветуй игру с красивым сюжетом", self.finder)
+        self.assertEqual(result["intent"], "search")
+        self.assertIsNone(result["reply"])
+
+    def test_plain_chat_stays_chat(self):
+        plan = {"intent": "chat", "reply": "Привет!"}
+        result = normalize_plan_intent(plan, "Привет!", self.finder)
+        self.assertEqual(result["intent"], "chat")
+
     def test_preference_query_cannot_be_game_info(self):
         plan = {"intent": "game_info", "games": []}
         result = normalize_plan_intent(plan, "Хочу стратегию с интересным сюжетом", self.finder)
