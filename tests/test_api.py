@@ -16,6 +16,30 @@ class ChatApiTests(unittest.TestCase):
         self.assertNotIn("error", result)
         self.assertNotIn("secret database path", str(result))
 
+    def test_health_loading_response_is_minimal(self):
+        with patch.object(api, "is_ready", return_value=False), patch.object(
+            api, "_state", {"ready": False, "error": ""}
+        ):
+            result = api.health()
+        self.assertEqual(result, {"status": "loading", "version": api.__version__})
+
+    def test_search_forwards_validated_filters(self):
+        class FakeAgent:
+            def search(self, query, **kwargs):
+                return [{"query": query, "filters": kwargs}]
+
+        with patch.object(api, "get_agent", return_value=FakeAgent()):
+            result = api.search(api.SearchIn(
+                query=" cozy puzzle ", platform="PC", budget="free",
+                difficulty="easy", coop=False, max_hours=12, k=7,
+            ))
+
+        self.assertEqual(result["results"][0]["query"], "cozy puzzle")
+        self.assertEqual(result["results"][0]["filters"], {
+            "platform": "PC", "budget": "free", "difficulty": "easy",
+            "coop": False, "max_hours": 12.0, "k": 7,
+        })
+
     def test_chat_returns_agent_reply(self):
         class FakeAgent:
             def chat(self, session_id, message, platform):
