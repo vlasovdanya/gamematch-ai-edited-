@@ -97,5 +97,22 @@ class ChatApiTests(unittest.TestCase):
             api.ChatIn(message="x" * 2001, session_id="test")
 
 
+    def test_chat_session_id_is_trimmed(self):
+        request = api.ChatIn(session_id="  session-1  ", message="hello")
+        self.assertEqual(request.session_id, "session-1")
+
+    def test_chat_rejects_whitespace_only_session_id(self):
+        with self.assertRaises(ValueError):
+            api.ChatIn(session_id="   ", message="hello")
+
+    def test_feedback_session_id_is_trimmed(self):
+        request = api.FeedbackIn(session_id="  session-1  ", rating=5)
+        self.assertEqual(request.session_id, "session-1")
+
+    def test_feedback_rejects_whitespace_only_session_id(self):
+        with self.assertRaises(ValueError):
+            api.FeedbackIn(session_id="   ", rating=5)
+
+
 if __name__ == "__main__":
     unittest.main()
