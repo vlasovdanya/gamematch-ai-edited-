@@ -85,17 +85,17 @@ def normalize_plan_intent(plan: dict[str, Any], text: str, find_titles) -> dict[
         r"(?:что\s+за\s+игра|что\s+такое|информация\s+об\s+игре|расскажи\s+про\s+игру)\b",
         text, re.I
     ))
-    valid = (
-        kind == "game_info" and explicit_info and (
-            len(unique_titles) == 1 or (not unique_titles and explicit_unknown_info)
-        )
-    ) or (
-        kind == "compare" and explicit_compare and len(unique_titles) >= 2
+    valid_info = kind == "game_info" and explicit_info and (
+        len(unique_titles) == 1 or (not unique_titles and explicit_unknown_info)
     )
-    if not valid:
+    valid_compare = kind == "compare" and explicit_compare and len(unique_titles) >= 2
+    if not (valid_info or valid_compare):
         out["intent"] = "search"
         out["games"] = []
         out["reply"] = None
+    elif titles:
+        # Trust titles actually found in the user's message, not model-invented names.
+        out["games"] = [game.title for game in titles[:3 if valid_compare else 1]]
     return out
 
 def clean_plan(data: dict | None, all_tags: dict[str, str]) -> dict[str, Any]:
