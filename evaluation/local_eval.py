@@ -211,6 +211,9 @@ async def main():
         else:
             row=report["rows"][i]
         print(row["id"],row["explanation_source"],row["all_llm"],flush=True)
+        print("Проверка",row["diagnostics"],"игры",row["ids"],"Precision@5",row["precision_at_5"],flush=True)
+        for call in row["calls"]:
+            print(call["kind"],call["meta"],(call["response"] or {}).get("intent"),call["error"],flush=True)
         if i==0 and not row["all_llm"]:
             sys.exit("Пилот не пройден. Проверьте протокол вызовов в "+str(path))
     if not args.agent_only:
@@ -234,7 +237,7 @@ async def main():
                 save(path,report)
                 print(row["id"],name,row["scores"].get(name,"FAILED"),flush=True)
     save(path,report)
-    print(report["summary"])
+    print(report["summary"],flush=True)
     if not args.agent_only and not report["summary"]["ragas_complete"]:
         sys.exit("Неполная оценка. Повторите запуск для пропущенных метрик.")
     if report["summary"]["full_llm"]<args.limit:

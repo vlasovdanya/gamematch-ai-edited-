@@ -31,3 +31,19 @@ class DemoTests(unittest.TestCase):
         ref=self.agent.catalog.by_id["hollow-knight"]
         self.assertEqual(len(answer.results),5)
         self.assertTrue(all(g["id"]!=ref.id and g["hours"]<ref.hours for g in answer.results))
+
+class NativeToolsTests(unittest.TestCase):
+    def test_allowed_tool(self):
+        from unittest.mock import patch
+        from gamematch.llm import OllamaLLM
+        from gamematch.planner import PLAN_SYSTEM
+        import os
+        model=OllamaLLM(replace(get_settings(),force_offline=True))
+        model._available=True
+        fn={"name":"search_games","arguments":{"platform":"PC","query_en":"puzzle"}}
+        result={"done":True,"message":{"tool_calls":[{"function":fn}]}}
+        with patch.dict(os.environ,{"GAMEMATCH_TOOLS":"1"}),patch.object(model,"request",return_value=result) as req:
+            self.assertEqual(model.json(PLAN_SYSTEM,"{}")["intent"],"search")
+            self.assertEqual(req.call_args.args[1]["tools"][0]["function"]["name"],"search_games")
+            fn["name"]="unknown"
+            self.assertIsNone(model.json(PLAN_SYSTEM,"{}"))

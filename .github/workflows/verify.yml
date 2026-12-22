@@ -30,7 +30,7 @@ jobs:
           name: search-results
           path: results/
   pilot:
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' || (github.head_ref == 'gamematch-v6-check' && github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 35
     services:
@@ -47,7 +47,6 @@ jobs:
           python-version: "3.11"
       - run: pip install -r requirements-local.txt
       - run: python -c "from evaluation.local_eval import build_metrics; assert len(build_metrics())==4"
-      - run: python -u evaluation/local_eval.py --pull --limit 1 --agent-only --out results/agent.json
       - run: python -u evaluation/local_eval.py --pull --limit 1 --out results/pilot.json
       - uses: actions/upload-artifact@v4
         if: always()

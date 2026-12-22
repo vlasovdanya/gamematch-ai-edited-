@@ -64,7 +64,7 @@ def clean_plan(data: dict | None, all_tags: dict[str, str]) -> dict[str, Any]:
         return {}
     out: dict[str, Any] = {}
     intent = data.get("intent")
-    if intent in {"search", "game_info", "compare", "chat"}:
+    if isinstance(intent,str) and intent in {"search", "game_info", "compare", "chat"}:
         out["intent"] = intent
     if isinstance(data.get("reply"), str) and data["reply"].strip():
         out["reply"] = data["reply"].strip()[:1200]
@@ -80,7 +80,7 @@ def clean_plan(data: dict | None, all_tags: dict[str, str]) -> dict[str, Any]:
     allowed = {"platform": {"PC", "PlayStation", "Xbox", "Switch", "Mobile"}, "difficulty": {"easy", "medium", "hard"},
                "budget": {"free", "low", "mid", "high"}}
     for key, values in allowed.items():
-        if data.get(key) in values:
+        if isinstance(data.get(key),str) and data.get(key) in values:
             out[key] = data[key]
     if isinstance(data.get("coop"), bool):
         out["coop"] = data["coop"]

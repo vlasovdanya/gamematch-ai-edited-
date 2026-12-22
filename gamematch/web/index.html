@@ -334,6 +334,7 @@
     function row(name,value){fields.push('<dt>'+esc(name)+'</dt><dd>'+esc(value)+'</dd>');}
     row('Движок',d.engine+' · '+d.index+' · '+d.embedder);
     row('Разбор запроса',d.plan?'План модели':'Правила');
+    if(d.tool) row('Вызов инструмента',d.tool);
     if(d.model) row('Модель',d.model);
     if(tags.length) row('Условия',tags.join(' · '));
     if(p.refs && p.refs.length) row('Ориентиры',p.refs.join(', '));

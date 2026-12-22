@@ -27,6 +27,7 @@ class AgentState(TypedDict, total=False):
     profile: Profile
     action: str
     direct_answer: dict
+    native_search: bool
     used_plan: bool
     candidate_count: int
     need_description: bool
@@ -176,7 +177,7 @@ class GameMatchAgent:
         else:
             action, need_desc = "search", False
         return {
-            "used_plan": bool(plan), "action": action, "need_description": need_desc,
+            "native_search": bool(plan.get("_native_search")), "used_plan": bool(plan), "action": action, "need_description": need_desc,
             "exclude_shown": wants_more(text) and bool(p.shown),
             "weak": not understood and not self.llm.available,
             "trace": trace,
@@ -186,7 +187,11 @@ class GameMatchAgent:
         if not hasattr(self, "_plan_system"):
             self._plan_system = PLAN_SYSTEM.replace("{vocab}", ", ".join(self.catalog.tag_vocab()))
         user = json.dumps({"message": text, "history": p.notes[-3:], "already_known": p.summary()}, ensure_ascii=False)
-        return clean_plan(self.llm.json(self._plan_system, user), self.catalog.all_tags)
+        raw=self.llm.json(self._plan_system,user)
+        plan=clean_plan(raw,self.catalog.all_tags)
+        if getattr(self.llm,"last_meta",{}).get("tool")=="search_games" and plan.get("intent")=="search":
+            plan["_native_search"]=True
+        return plan
 
     def _intent_from_plan(self, plan: dict) -> dict | None:
         kind = plan.get("intent")
@@ -350,8 +355,9 @@ class GameMatchAgent:
             results=state.get("results", []),
             needs_clarification=state.get("action") == "clarify",
             profile=profile.summary(),
-            diagnostics=dict(engine=self.engine, index=self.catalog.index.backend,
-                embedder=self.catalog.embedder.name, plan=bool(state.get("used_plan")),
+            diagnostics=dict(engine=self.engine, index=getattr(getattr(self.catalog,"index",None),"backend",None),
+                tool="search_games" if state.get("native_search") and "retrieve" in state.get("trace",[]) else None,
+                embedder=getattr(getattr(self.catalog,"embedder",None),"name",None), plan=bool(state.get("used_plan")),
                 model=getattr(self.llm,"model",self.settings.llm_model) if state.get("used_plan") or state.get("explain_source") in ("llm","mixed") else None,
                 candidates=state.get("candidate_count"), filtered=len(state.get("candidates",[])),
                 relaxed=state.get("relaxed",[]), hours=state.get("max_hours")),
