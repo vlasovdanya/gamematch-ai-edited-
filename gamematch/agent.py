@@ -13,7 +13,7 @@ from .data import DIFFICULTY_LABEL
 from .explain import describe_game, explain
 from .llm import LLM, NullLLM
 from .lexicon import matched_concepts, negated_words
-from .planner import PLAN_SYSTEM, HELP_TEXT, clean_plan, rule_intent
+from .planner import PLAN_SYSTEM, HELP_TEXT, clean_plan, normalize_plan_intent, rule_intent
 from .profile import (
     PLATFORM_LABEL, QUESTION_TEXT, Profile, extract_rules, is_reset, split_reference, wants_more,
 )
@@ -120,6 +120,7 @@ class GameMatchAgent:
         plan: dict = {}
         if intent is None and self.llm.available:
             plan = self._llm_plan(text, p)
+            plan = normalize_plan_intent(plan, text, self.catalog.find_titles_in_text)
             intent = self._intent_from_plan(plan)
         if intent is not None:
             return {"action": "answer", "direct_answer": intent, "trace": trace}
