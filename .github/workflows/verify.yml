@@ -23,13 +23,14 @@ jobs:
           python-version: "3.11"
       - run: pip install numpy
       - run: python -u evaluation/verify.py
+      - run: python -u evaluation/challenge.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: search-results
           path: results/
   pilot:
-    if: github.event_name == 'workflow_dispatch' || (github.head_ref == 'gamematch-v6-check' && github.event.pull_request.head.repo.full_name == github.repository)
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 35
     services:
