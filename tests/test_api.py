@@ -27,6 +27,14 @@ class ChatApiTests(unittest.TestCase):
         self.assertEqual(caught.exception.detail, "Внутренняя ошибка сервера")
         self.assertNotIn("secret internal detail", caught.exception.detail)
 
+    def test_chat_rejects_whitespace_only_message(self):
+        with self.assertRaises(ValueError):
+            api.ChatIn(message="   ", session_id="test")
+
+    def test_search_rejects_whitespace_only_query(self):
+        with self.assertRaises(ValueError):
+            api.SearchIn(query="   ")
+
     def test_search_rejects_non_finite_duration(self):
         for value in (float("nan"), float("inf"), float("-inf")):
             with self.subTest(value=value):
