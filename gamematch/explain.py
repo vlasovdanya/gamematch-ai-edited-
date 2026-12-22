@@ -12,7 +12,7 @@ _SERVICE_FIELDS = {"steam_appid", "popularity", "image", "cover_url", "store_url
 
 SYSTEM = (
     "Ты консультант по видеоиграм. Тебе дан запрос игрока и JSON с играми из базы. "
-    "Для КАЖДОЙ игры напиши 1–2 предложения по-русски: почему она подходит именно этому игроку. "
+    "Для КАЖДОЙ игры напиши одно короткое предложение по-русски о совпадении её тегов с запросом. Не пиши названия, цифры и английские слова. "
     "Используй ТОЛЬКО факты из JSON. Не упоминай другие игры, не придумывай факты и числа. "
     'Верни JSON вида {"explanations": {"<id игры>": "<текст>"}}.'
 )
@@ -94,11 +94,25 @@ def explain(llm: LLM, ranked: list[Ranked], query: str, refs: list[Game], titles
 
     allowed = {norm_title(n) for g in refs for n in (g.title, *g.aliases)}
     used = 0
+    retry=[]
     for r in ranked:
         text = expl.get(r.game.id)
         if guard(text, r.game, query, titles, allowed):
             result[r.game.id] = text.strip()
             used += 1
+        else:
+            retry.append(r.game)
+    if retry and getattr(llm,"repair_explanations",False):
+        failed={g.id for g in retry}
+        reduced=dict(query=query,games=[g for g in payload["games"] if g["id"] in failed])
+        repair=llm.json(SYSTEM+" Предыдущий текст не прошёл проверку. Сформулируй иначе, без имён, чисел и цитат. Используй только жанры и теги.",json.dumps(reduced,ensure_ascii=False))
+        answers=repair.get("explanations") if isinstance(repair,dict) else None
+        if isinstance(answers,dict):
+            for game in retry:
+                text=answers.get(game.id)
+                if guard(text,game,query,titles,allowed):
+                    result[game.id]=text.strip()
+                    used+=1
     source = "llm" if used == len(ranked) else ("mixed" if used else "template")
     return result, source
 

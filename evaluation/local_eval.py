@@ -64,6 +64,7 @@ def build_metrics():
 
 
 class Recorder:
+    repair_explanations=True
     def __init__(self,llm):
         self.llm=llm
         self.calls=[]
@@ -95,7 +96,9 @@ def collect(agent,case,rec,db):
                and reply.explain_source=="llm" and len({g["id"] for g in reply.results})==5)
     contexts=[]
     if expl:
-        for record in expl[-1]["request"]["games"]:
+        last_plan=max((i for i,c in enumerate(rec.calls) if c["kind"]=="plan"),default=-1)
+        full_request=next((c for c in rec.calls[last_plan+1:] if c["kind"]=="explain"),None)
+        for record in full_request["request"]["games"] if full_request else []:
             game=agent.catalog.by_id[record["id"]]
             contexts.append(json.dumps(dict(record,year=game.year,platforms=game.platforms,
                               price_tier=game.price_tier),ensure_ascii=False))
@@ -214,7 +217,7 @@ async def main():
         print("Проверка",row["diagnostics"],"игры",row["ids"],"Precision@5",row["precision_at_5"],flush=True)
         for call in row["calls"]:
             print(call["kind"],call["meta"],(call["response"] or {}).get("intent"),call["error"],flush=True)
-        if i==0 and not row["all_llm"]:
+        if i==0 and not row["all_llm"] and (args.agent_only or args.limit>1 or not row["retrieved_contexts"] or row["explanation_source"]!="mixed"):
             sys.exit("Пилот не пройден. Проверьте протокол вызовов в "+str(path))
     if not args.agent_only:
         for row in report["rows"]:

@@ -77,6 +77,7 @@ class NullLLM:
         return None
 
 class OllamaLLM(LLM):
+    repair_explanations=True
     def __init__(self, settings: Settings):
         self.base = (settings.llm_base_url or "http://127.0.0.1:11434").rstrip("/")
         self.model = settings.llm_model if settings.llm_model != "gpt-4o-mini" else "qwen2.5:3b"
