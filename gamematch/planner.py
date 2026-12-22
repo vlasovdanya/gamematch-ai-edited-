@@ -109,7 +109,6 @@ def normalize_plan_intent(plan: dict[str, Any], text: str, find_titles) -> dict[
         out["games"] = []
         out["reply"] = None
     elif titles:
-        # Trust titles actually found in the user's message, not model-invented names.
         out["games"] = [game.title for game in titles[:3 if valid_compare else 1]]
     return out
 
@@ -136,7 +135,6 @@ def filter_plan_tags(plan: dict[str, Any], context: str, all_tags: dict[str, str
                 continue
             tag_words = set(re.findall(r"[a-zа-яё0-9]+", canonical.lower().replace("-", " ")))
             meaningful = {word for word in tag_words if len(word) >= 3}
-            # A negated preference must never survive as a positive include tag.
             if key == "include_tags" and meaningful.intersection(negative_words):
                 continue
             normalized_tag = re.sub(r"[^a-zа-яё0-9]+", " ", canonical.lower()).strip()
