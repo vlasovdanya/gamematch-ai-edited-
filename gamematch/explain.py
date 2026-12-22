@@ -10,6 +10,39 @@ from .text import expanded_stems, norm_title, stems
 
 _SERVICE_FIELDS = {"steam_appid", "popularity", "image", "cover_url", "store_url", "covers", "details", "id"}
 
+_TAG_RU = {
+    "action": "экшен", "adventure": "приключения", "rpg": "ролевая игра",
+    "strategy": "стратегия", "indie": "независимая игра", "simulation": "симулятор",
+    "casual": "казуальная игра", "puzzle": "головоломки", "platformer": "платформер",
+    "horror": "ужасы", "survival": "выживание", "open world": "открытый мир",
+    "story rich": "насыщенный сюжет", "atmospheric": "атмосферная", "co-op": "кооператив",
+    "online co-op": "сетевой кооператив", "local co-op": "локальный кооператив",
+    "singleplayer": "одиночная игра", "multiplayer": "многопользовательская игра",
+    "first-person": "от первого лица", "third person": "от третьего лица",
+    "rogue-like": "рогалик", "roguelike": "рогалик", "roguelite": "рогалик",
+    "metroidvania": "метроидвания", "souls-like": "соулс-лайк",
+    "turn-based": "пошаговые бои", "deckbuilding": "создание колоды",
+    "visual novel": "визуальная новелла", "city builder": "строительство города",
+    "sandbox": "песочница", "stealth": "скрытность", "racing": "гонки",
+    "sports": "спорт", "fighting": "файтинги", "point & click": "квест",
+    "anime": "аниме", "fantasy": "фэнтези", "sci-fi": "научная фантастика",
+    "pixel graphics": "пиксельная графика", "choices matter": "значимые решения",
+    "female protagonist": "главная героиня", "great soundtrack": "хороший саундтрек",
+}
+
+
+def _russian_features(values) -> list[str]:
+    result = []
+    for value in values:
+        key = str(value).strip().lower()
+        translated = _TAG_RU.get(key)
+        if translated is None and re.search(r"[а-яё]", key, re.I) and not re.search(r"[a-z]", key, re.I):
+            translated = key
+        if translated and translated not in result:
+            result.append(translated)
+    return result
+
+
 SYSTEM = (
     "Ты консультант по видеоиграм. Тебе дан запрос игрока и JSON с играми из базы. "
     "Для КАЖДОЙ игры напиши одно короткое предложение по-русски о совпадении её тегов с запросом. Не пиши названия, цифры и английские слова. "
@@ -39,17 +72,14 @@ def shared_with(game: Game, ref: Game) -> list[str]:
 
 
 def template_explanation(game: Game, query: str, refs: list[Game]) -> str:
-    parts = []
-    feats = matched_features(game, query)
-    for ref in refs:
-        common = shared_with(game, ref)
-        if len(common) >= 2:
-            parts.append(f"Похожа на {ref.title}: общее — {', '.join(common[:3])}.")
-            break
-    if feats:
-        parts.append("Совпадает по запросу: " + ", ".join(feats) + ".")
-    first = re.split(r"(?<=[.!?])\s", game.description, maxsplit=1)[0]
-    parts.append(first)
+    features = _russian_features(matched_features(game, query))
+    genres = _russian_features(game.genres)
+    if features:
+        parts = ["Подходит по запросу: " + ", ".join(features[:3]) + "."]
+    else:
+        parts = ["Может подойти по сочетанию игровых особенностей."]
+    if genres:
+        parts.append("Жанры: " + ", ".join(genres[:3]) + ".")
     parts.append(f"Примерно {game.hours:g} ч, сложность — {DIFFICULTY_LABEL[game.difficulty]}.")
     return " ".join(parts)
 
@@ -57,6 +87,8 @@ def template_explanation(game: Game, query: str, refs: list[Game]) -> str:
 def guard(text: str, game: Game, query: str, titles: dict[str, str], allowed_titles: set[str]) -> bool:
 
     if not isinstance(text, str) or not (10 <= len(text) <= 600):
+        return False
+    if re.search(r"[A-Za-z]", text):
         return False
     low = norm_title(text)
     padded = f" {low} "
