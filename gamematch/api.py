@@ -79,7 +79,7 @@ def chat(body: ChatIn) -> dict:
         return get_agent().chat(body.session_id, body.message, body.platform).to_dict()
     except Exception as exc:
         log.exception("Ошибка в /chat")
-        raise HTTPException(status_code=500, detail=f"{type(exc).__name__}: {str(exc)[:300]}") from exc
+        raise HTTPException(status_code=500, detail="Внутренняя ошибка сервера") from exc
 
 
 @app.post("/search")
