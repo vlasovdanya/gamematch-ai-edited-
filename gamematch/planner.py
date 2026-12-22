@@ -74,15 +74,21 @@ def normalize_plan_intent(plan: dict[str, Any], text: str, find_titles) -> dict[
     titles = find_titles(text) or []
     unique_titles = {getattr(game, "id", str(game)) for game in titles}
     explicit_info = bool(re.search(
-        r"(?:расскажи|опиши|что\\s+(?:за\\s+игра|такое)|инфо|информация|подробнее|о\\s+чём|про\\s+что|tell\\s+me\\s+about|what\\s+is)\\b",
+        r"(?:расскажи|опиши|что\s+(?:за\s+игра|такое)|инфо|информация|подробнее|о\s+чём|про\s+что|tell\s+me\s+about|what\s+is)\b",
         text, re.I
     ))
     explicit_compare = bool(re.search(
-        r"(?:сравни|сравнить|compare|\\bvs\\.?\\b|versus)", text, re.I
+        r"(?:сравни|сравнить|compare|\bvs\\.?\b|versus)", text, re.I
     ))
 
+    explicit_unknown_info = bool(re.search(
+        r"(?:что\s+за\s+игра|что\s+такое|информация\s+об\s+игре|расскажи\s+про\s+игру)\b",
+        text, re.I
+    ))
     valid = (
-        kind == "game_info" and explicit_info and len(unique_titles) == 1
+        kind == "game_info" and explicit_info and (
+            len(unique_titles) == 1 or (not unique_titles and explicit_unknown_info)
+        )
     ) or (
         kind == "compare" and explicit_compare and len(unique_titles) >= 2
     )
