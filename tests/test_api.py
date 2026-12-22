@@ -78,6 +78,18 @@ class ChatApiTests(unittest.TestCase):
         request = api.SearchIn(query="cozy puzzle", max_hours=12.5)
         self.assertEqual(request.max_hours, 12.5)
 
+    def test_search_rejects_non_positive_duration(self):
+        for value in (0, -1):
+            with self.subTest(value=value):
+                with self.assertRaises(ValueError):
+                    api.SearchIn(query="cozy puzzle", max_hours=value)
+
+    def test_search_rejects_out_of_range_k(self):
+        for value in (0, 21):
+            with self.subTest(value=value):
+                with self.assertRaises(ValueError):
+                    api.SearchIn(query="cozy puzzle", k=value)
+
     def test_chat_input_limits_are_enforced(self):
         with self.assertRaises(ValueError):
             api.ChatIn(message="", session_id="test")
