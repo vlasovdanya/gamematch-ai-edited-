@@ -68,7 +68,11 @@ _CONCEPTS: list[tuple[str, str]] = [
 ]
 
 _COMPILED = [(re.compile(p), add) for p, add in _CONCEPTS]
-_NEGATION = re.compile(r"(?:^|\s)(?:не|без|нет|никаких)\s+(?:слишком\s+|очень\s+|особо\s+)?$")
+_NEGATION = re.compile(
+    r"(?:^|\s)(?:не|без|нет|никаких)\s+"
+    r"(?:(?:хочу|хотелось\s+бы|нужны?|люблю|нравится|интересуют|предлагай|рекомендуй)\s+)?"
+    r"(?:слишком\s+|очень\s+|особо\s+)?$"
+)
 
 
 def _norm(text: str) -> str:
