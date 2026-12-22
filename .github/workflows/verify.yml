@@ -51,7 +51,7 @@ jobs:
   pilot:
     if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref_name == 'gamematch-v6-stabilization') || ((github.head_ref == 'gamematch-v6-check' || github.head_ref == 'gamematch-v6-stabilization') && github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 360
     env:
       OLLAMA_URL: http://127.0.0.1:11434
       LOCAL_AGENT: qwen2.5:3b
@@ -83,7 +83,8 @@ jobs:
           exit 1
       - name: Run Ollama agent smoke test
         run: python -u evaluation/local_eval.py --pull --limit 1 --agent-only --out results/pilot.json
-      - if: inputs.run_full
+      - name: Run full 60-scenario LLM and RAGAS evaluation
+        if: inputs.run_full || (github.event_name == 'push' && github.ref_name == 'gamematch-v6-stabilization')
         run: python -u evaluation/local_eval.py --pull --limit 60 --out results/full.json
       - uses: actions/upload-artifact@v4
         if: always()
