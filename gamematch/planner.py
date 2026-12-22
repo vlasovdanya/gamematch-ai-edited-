@@ -78,7 +78,7 @@ def normalize_plan_intent(plan: dict[str, Any], text: str, find_titles) -> dict[
         text, re.I
     ))
     explicit_compare = bool(re.search(
-        r"(?:сравни|сравнить|compare|\bvs\\.?\b|versus)", text, re.I
+        r"(?:сравни|сравнить|compare|\bvs\.?\b|versus)", text, re.I
     ))
 
     explicit_unknown_info = bool(re.search(
