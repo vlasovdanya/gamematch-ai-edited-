@@ -3,7 +3,7 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from .lexicon import expand_query
+from .lexicon import expand_query, negated_words
 
 PLAN_SYSTEM = (
     "Ты — модуль понимания запросов поисковой системы по видеоиграм (все платформы). Пользователь пишет свободно, "
@@ -119,8 +119,10 @@ def filter_plan_tags(plan: dict[str, Any], context: str, all_tags: dict[str, str
     out = dict(plan)
     expanded = expand_query(context).lower().replace("_", " ")
     normalized_expanded = re.sub(r"[^a-zа-яё0-9]+", " ", expanded).strip()
-    words = set(re.findall(r"[a-zа-яё0-9]+", normalized_expanded))
-    for key in ("include_tags", "exclude_tags"):
+    negative_expanded = " ".join(negated_words(context)).lower()
+    normalized_negative = re.sub(r"[^a-zа-яё0-9]+", " ", negative_expanded).strip()
+    for key, source in (("include_tags", normalized_expanded), ("exclude_tags", normalized_negative)):
+        source_words = set(re.findall(r"[a-zа-яё0-9]+", source))
         values = out.get(key)
         if not isinstance(values, list):
             continue
@@ -134,7 +136,7 @@ def filter_plan_tags(plan: dict[str, Any], context: str, all_tags: dict[str, str
             tag_words = set(re.findall(r"[a-zа-яё0-9]+", canonical.lower().replace("-", " ")))
             meaningful = {word for word in tag_words if len(word) >= 3}
             normalized_tag = re.sub(r"[^a-zа-яё0-9]+", " ", canonical.lower()).strip()
-            if normalized_tag and (normalized_tag in normalized_expanded or (meaningful and meaningful.intersection(words))):
+            if normalized_tag and (normalized_tag in source or (meaningful and meaningful.intersection(source_words))):
                 kept.append(canonical)
         out[key] = list(dict.fromkeys(kept))[:10]
     return out
