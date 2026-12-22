@@ -32,6 +32,14 @@ class ChatIn(BaseModel):
     message: str = Field(..., min_length=1, max_length=2000)
     platform: Literal["PC", "PlayStation", "Xbox", "Switch", "Mobile", "any"] | None = None
 
+    @field_validator("session_id")
+    @classmethod
+    def session_id_must_contain_text(cls, value: str) -> str:
+        value = value.strip()
+        if not value:
+            raise ValueError("Идентификатор сессии не должен быть пустым")
+        return value
+
     @field_validator("message")
     @classmethod
     def message_must_contain_text(cls, value: str) -> str:
@@ -63,6 +71,14 @@ class FeedbackIn(BaseModel):
     session_id: str = Field("default", max_length=100)
     rating: int = Field(..., ge=1, le=5)
     comment: str = Field("", max_length=500)
+
+    @field_validator("session_id")
+    @classmethod
+    def session_id_must_contain_text(cls, value: str) -> str:
+        value = value.strip()
+        if not value:
+            raise ValueError("Идентификатор сессии не должен быть пустым")
+        return value
 
 
 @app.get("/", include_in_schema=False)
