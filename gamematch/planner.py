@@ -70,7 +70,7 @@ def normalize_plan_intent(plan: dict[str, Any], text: str, find_titles) -> dict[
     kind = out.get("intent")
     if kind == "chat":
         search_cues = bool(re.search(
-            r"(?:подбери|посоветуй|порекомендуй|ищу|хочу\\s+(?:игру|во\\s+что)|нужна\\s+игра|какую\\s+игру|recommend|looking\\s+for\\s+a\\s+game|want\\s+to\\s+play)",
+            r"(?:подбери|посоветуй|порекомендуй|ищу|хочу\s+(?:игру|во\s+что)|нужна\s+игра|какую\s+игру|recommend|looking\s+for\s+a\s+game|want\s+to\s+play)",
             text, re.I
         ))
         has_search_payload = any(out.get(key) for key in (
