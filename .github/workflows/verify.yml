@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       run_full:
-        description: "После пилота выполнить все 60 сценариев RAGAS (долгий запуск)"
+        description: "Запустить полный 60-сценарный LLM и RAGAS прогон (долгий запуск)"
         type: boolean
         default: false
 permissions:
@@ -84,7 +84,7 @@ jobs:
       - name: Run Ollama agent smoke test
         run: python -u evaluation/local_eval.py --pull --limit 1 --agent-only --out results/pilot.json
       - name: Run full 60-scenario LLM and RAGAS evaluation
-        if: inputs.run_full || (github.event_name == 'push' && github.ref_name == 'gamematch-v6-stabilization')
+        if: github.event_name == 'workflow_dispatch' && inputs.run_full
         run: python -u evaluation/local_eval.py --pull --limit 60 --out results/full.json
       - uses: actions/upload-artifact@v4
         if: always()
