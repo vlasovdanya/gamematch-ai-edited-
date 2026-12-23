@@ -25,9 +25,14 @@ _TAG_RU = {
     "visual novel": "визуальная новелла", "city builder": "строительство города",
     "sandbox": "песочница", "stealth": "скрытность", "racing": "гонки",
     "sports": "спорт", "fighting": "файтинги", "point & click": "квест",
-    "anime": "аниме", "fantasy": "фэнтези", "sci-fi": "научная фантастика",
-    "pixel graphics": "пиксельная графика", "choices matter": "значимые решения",
-    "female protagonist": "главная героиня", "great soundtrack": "хороший саундтрек",
+    "anime": "аниме", "fantasy": "фэнтези", "dark fantasy": "тёмное фэнтези",
+    "sci-fi": "научная фантастика", "pixel graphics": "пиксельная графика",
+    "choices matter": "значимые решения", "female protagonist": "главная героиня",
+    "great soundtrack": "хороший саундтрек", "4x": "глобальная стратегия",
+    "4x strategy": "глобальная стратегия", "grand strategy": "глобальная стратегия",
+    "turn-based strategy": "пошаговая стратегия",
+    "real time strategy": "стратегия в реальном времени",
+    "real-time strategy": "стратегия в реальном времени",
 }
 
 
@@ -43,10 +48,21 @@ def _russian_features(values) -> list[str]:
     return result
 
 
+def _quality_game_facts(game: Game) -> dict:
+    """Give Quality Agent only localized, catalog-backed genre and tag facts."""
+    return {
+        "id": game.id,
+        "genres": _russian_features(game.genres),
+        "tags": _russian_features(game.tags),
+    }
+
+
 SYSTEM = (
     "Ты консультант по видеоиграм и Quality Agent Ангелины. Тебе дан запрос игрока и JSON с играми из базы. "
-    "Для КАЖДОЙ игры напиши одно короткое предложение по-русски о совпадении её тегов с запросом. Не пиши названия, цифры и английские слова. "
-    "Используй ТОЛЬКО факты из JSON. Не упоминай другие игры, не придумывай факты и числа. "
+    "Поля genres и tags уже переведены на русский язык; используй только эти значения как факты. "
+    "Для КАЖДОЙ игры напиши одно короткое предложение по-русски о совпадении её тегов с запросом. "
+    "Не пиши названия игр, идентификаторы, цифры и английские слова. Не копируй английские слова из запроса. "
+    "Используй ТОЛЬКО факты из JSON. Не упоминай другие игры и не придумывай факты. "
     'Верни JSON вида {"explanations": {"<id игры>": "<текст>"}}.'
 )
 
@@ -114,10 +130,7 @@ def explain(llm: LLM, ranked: list[Ranked], query: str, refs: list[Game], titles
 
     payload = {
         "query": query,
-        "games": [
-            {k: v for k, v in r.game.to_dict().items() if k in ("id", "title", "genres", "tags", "description", "hours", "difficulty", "coop")}
-            for r in ranked
-        ],
+        "games": [_quality_game_facts(r.game) for r in ranked],
     }
     data = llm.json(SYSTEM, json.dumps(payload, ensure_ascii=False))
     expl = (data or {}).get("explanations") if isinstance(data, dict) else None
@@ -137,7 +150,7 @@ def explain(llm: LLM, ranked: list[Ranked], query: str, refs: list[Game], titles
     if retry and getattr(llm,"repair_explanations",False):
         failed={g.id for g in retry}
         reduced=dict(query=query,games=[g for g in payload["games"] if g["id"] in failed])
-        repair=llm.json(SYSTEM+" Предыдущий текст не прошёл проверку. Сформулируй иначе, без имён, чисел и цитат. Используй только жанры и теги.",json.dumps(reduced,ensure_ascii=False))
+        repair=llm.json(SYSTEM+" Предыдущий текст не прошёл проверку. Сформулируй иначе, без имён, цифр и цитат. Используй только русские жанры и теги из JSON.",json.dumps(reduced,ensure_ascii=False))
         answers=repair.get("explanations") if isinstance(repair,dict) else None
         if isinstance(answers,dict):
             for game in retry:

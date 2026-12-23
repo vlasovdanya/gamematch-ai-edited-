@@ -8,6 +8,7 @@ import subprocess
 import sys
 import time
 import urllib.request
+from urllib.error import HTTPError
 import zipfile
 from pathlib import Path
 
@@ -126,6 +127,34 @@ def start_server():
     raise RuntimeError("Не удалось запустить Ollama")
 
 
+def ensure_model(name):
+    """Download only the chat model required by the demo and verify it is installed."""
+    payload = json.dumps({"model": name}).encode()
+    request = urllib.request.Request(
+        BASE + "/api/show", data=payload, headers={"Content-Type": "application/json"}
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            json.load(response)
+        print(f"Модель {name} уже установлена.", flush=True)
+        return
+    except HTTPError as exc:
+        if exc.code != 404:
+            raise
+
+    print(f"Загрузка модели {name} через Ollama…", flush=True)
+    pull_payload = json.dumps({"model": name, "stream": False}).encode()
+    pull_request = urllib.request.Request(
+        BASE + "/api/pull", data=pull_payload, headers={"Content-Type": "application/json"}
+    )
+    with urllib.request.urlopen(pull_request, timeout=7200) as response:
+        result = json.load(response)
+    if result.get("status") != "success":
+        raise RuntimeError(f"Ollama не подтвердила установку модели {name}: {result}")
+    with urllib.request.urlopen(request, timeout=30) as response:
+        json.load(response)
+
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--pilot-only",action="store_true")
@@ -146,16 +175,17 @@ def main():
     server=start_server()
     env=dict(os.environ,OLLAMA_URL=BASE,OPENBLAS_NUM_THREADS="1")
     try:
-        if quick:
-            env["PYTHONPATH"]=str(RUNTIME/"quick")+os.pathsep+env.get("PYTHONPATH","")
-            run(sys.executable,"-u","evaluation/local_eval.py","--pull","--agent-only","--limit","1","--out",f"results/agent-{time.time_ns()}.json",env=env)
-        if args.agent_only:
-            return
         if args.chat:
-            env.update(GAMEMATCH_LLM_PROVIDER="ollama",GAMEMATCH_LLM_MODEL="qwen2.5:3b",
+            model="qwen2.5:3b"
+            ensure_model(model)
+            env.update(GAMEMATCH_LLM_PROVIDER="ollama",GAMEMATCH_LLM_MODEL=model,
                        GAMEMATCH_LLM_BASE_URL=BASE,GAMEMATCH_OFFLINE="0",OPENAI_API_KEY="",
                        GAMEMATCH_LLM_API_KEY="",GAMEMATCH_DATA=str(ROOT/"data/games_steam.csv"))
             run(sys.executable,"demo.py","--local-llm",env=env)
+        elif args.agent_only:
+            env["PYTHONPATH"]=str(RUNTIME/"quick")+os.pathsep+env.get("PYTHONPATH","")
+            run(sys.executable,"-u","evaluation/local_eval.py","--pull","--agent-only","--limit","1",
+                "--out",f"results/agent-{time.time_ns()}.json",env=env)
         else:
             run(PY,"-u","evaluation/local_eval.py","--pull","--limit","1","--out","results/pilot.json",env=env)
             if not args.pilot_only:

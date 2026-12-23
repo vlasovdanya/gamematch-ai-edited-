@@ -2,11 +2,13 @@ import json
 import unittest
 from unittest.mock import patch
 from dataclasses import replace
+from types import SimpleNamespace
 from gamematch.llm import OllamaLLM
 from gamematch.config import get_settings
-from gamematch.explain import guard
+from gamematch.explain import guard, _quality_game_facts
 from gamematch.data import load_games
-from evaluation.local_eval import summarize, reference, METRICS
+from evaluation.local_eval import (summarize, reference, METRICS, classify_agent,
+                                   validate_agent_calls)
 
 
 class LocalTests(unittest.TestCase):
@@ -40,3 +42,60 @@ class LocalTests(unittest.TestCase):
         text=reference({'criteria':'PC;coop;!horror;h12;free;~Portal 2'})
         for value in ['PC','кооператив','horror','12','Бесплатная','Portal 2']:
             self.assertIn(value,text)
+
+    def test_classifies_each_specialist_by_system_prompt(self):
+        prompts = {
+            "planner": "Ты — модуль понимания запросов поисковой системы",
+            "retrieval": "Ты — Retrieval Agent Михаила",
+            "ranking": "Ты — Ranking Agent Данила",
+            "quality": "Ты консультант по видеоиграм и Quality Agent Ангелины",
+        }
+        for role, prompt in prompts.items():
+            with self.subTest(role=role):
+                self.assertEqual(classify_agent(prompt), role)
+        self.assertEqual(classify_agent("unknown prompt"), "unknown")
+
+    def test_quality_facts_are_localized_before_llm_call(self):
+        game = SimpleNamespace(
+            id="sample-game",
+            genres=["Dark Fantasy", "4X"],
+            tags=["Action", "Fantasy"],
+        )
+        facts = _quality_game_facts(game)
+        self.assertEqual(facts, {
+            "id": "sample-game",
+            "genres": ["тёмное фэнтези", "глобальная стратегия"],
+            "tags": ["экшен", "фэнтези"],
+        })
+        for value in facts["genres"] + facts["tags"]:
+            self.assertNotRegex(value, r"[A-Za-z]")
+
+    def test_four_agent_validation_rejects_missing_or_invalid_calls(self):
+        calls = [
+            {"agent": "planner", "meta": {"done": True}, "response": {"intent": "search"}, "error": ""},
+            {"agent": "retrieval", "meta": {"done": True}, "response": {"queries": ["cozy exploration game"]}, "error": ""},
+            {"agent": "ranking", "meta": {"done": True}, "response": {"ordered_ids": ["one", "two"]}, "error": ""},
+            {"agent": "quality", "meta": {"done": True}, "response": {"explanations": {"one": "Подходит по игровым особенностям."}}, "error": ""},
+        ]
+        sources = {role: "llm" for role in ("planner", "retrieval", "ranking", "quality")}
+        self.assertTrue(all(validate_agent_calls(calls, sources, 1).values()))
+
+        missing = [call for call in calls if call["agent"] != "retrieval"]
+        self.assertFalse(validate_agent_calls(missing, sources, 1)["retrieval"])
+
+        invalid = [dict(call) for call in calls]
+        invalid[2] = {**invalid[2], "response": {"ordered_ids": ["one", "one"]}}
+        self.assertFalse(validate_agent_calls(invalid, sources, 1)["ranking"])
+
+    def test_four_agent_validation_rejects_fallback_sources(self):
+        calls = [
+            {"agent": "planner", "meta": {"done": True}, "response": {"intent": "search"}, "error": ""},
+            {"agent": "retrieval", "meta": {"done": True}, "response": {"queries": ["cozy exploration game"]}, "error": ""},
+            {"agent": "ranking", "meta": {"done": True}, "response": {"ordered_ids": ["one", "two"]}, "error": ""},
+            {"agent": "quality", "meta": {"done": True}, "response": {"explanations": {"one": "Подходит по игровым особенностям."}}, "error": ""},
+        ]
+        sources = {"planner": "llm", "retrieval": "vector", "ranking": "deterministic", "quality": "template"}
+        status = validate_agent_calls(calls, sources, 1)
+        self.assertFalse(status["retrieval"])
+        self.assertFalse(status["ranking"])
+        self.assertFalse(status["quality"])
