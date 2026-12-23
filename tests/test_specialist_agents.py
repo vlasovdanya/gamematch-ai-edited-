@@ -36,7 +36,7 @@ class SpecialistAgentStructureTest(unittest.TestCase):
     def test_offline_pipeline_still_returns_recommendations(self):
         reply = self.agent.chat(
             "four-agent-offline",
-            "Хочу кооперативную игру на ПК, лёгкую, любой бюджет",
+            "Хочу сложную тактическую RPG на ПК с пошаговыми боями",
         )
         self.assertTrue(reply.results)
         self.assertEqual(reply.trace, ["understand", "retrieve", "rank", "explain"])
@@ -59,13 +59,13 @@ class FourLLMAgentsTest(unittest.TestCase):
             payload = json.loads(user)
             if system.startswith("Ты — модуль понимания"):
                 return {
-                    "intent": "search", "query_en": "cozy relaxing adventure exploration",
+                    "intent": "search", "query_en": "turn-based tactical role-playing game",
                     "games": [], "include_tags": [], "exclude_tags": [],
-                    "platform": "PC", "difficulty": None, "budget": None,
+                    "platform": "PC", "difficulty": "hard", "budget": None,
                     "coop": None, "max_hours": None, "shorter": False,
                 }
             if system.startswith("Ты — Retrieval Agent"):
-                return {"queries": ["cozy adventure exploration game", "relaxing story-driven game"]}
+                return {"queries": ["turn-based tactical RPG on PC", "challenging tactical role-playing game"]}
             if system.startswith("Ты — Ranking Agent"):
                 if self.invalid_ranking:
                     return {"ordered_ids": ["made-up-game-id"] * 5}
@@ -86,7 +86,7 @@ class FourLLMAgentsTest(unittest.TestCase):
         agent = GameMatchAgent(catalog=self.catalog, llm=llm)
         reply = agent.chat(
             "four-llm-agents",
-            "Хочу кооперативную игру на ПК, лёгкую, любой бюджет",
+            "Хочу сложную тактическую RPG на ПК с пошаговыми боями",
         )
         self.assertEqual(len(reply.results), 5)
         self.assertEqual(reply.diagnostics["agents"], {
@@ -102,14 +102,14 @@ class FourLLMAgentsTest(unittest.TestCase):
         for prefix in expected:
             self.assertTrue(any(prompt.startswith(prefix) for prompt in llm.calls), prefix)
         self.assertTrue(all(item["id"] in self.catalog.by_id for item in reply.results))
-        self.assertTrue(all("PC" in item["platforms"] for item in reply.results))
+        self.assertTrue(all("PC" in item["platforms"] and item["difficulty"] == "hard" for item in reply.results))
 
     def test_invalid_ranking_ids_are_rejected_and_fallback_is_used(self):
         llm = self.FakeAgentLLM(invalid_ranking=True)
         agent = GameMatchAgent(catalog=self.catalog, llm=llm)
         reply = agent.chat(
             "four-llm-invalid-rank",
-            "Хочу кооперативную игру на ПК, лёгкую, любой бюджет",
+            "Хочу сложную тактическую RPG на ПК с пошаговыми боями",
         )
         self.assertEqual(reply.diagnostics["agents"]["ranking"], "deterministic")
         self.assertTrue(reply.results)
