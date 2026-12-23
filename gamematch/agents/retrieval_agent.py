@@ -57,7 +57,9 @@ class RetrievalAgent:
         queries, source = self._query_variants(query, p, refs)
 
         # The language model proposes phrases; actual results always come from the trusted local catalog.
-        limit = max(300, self.service.settings.top_k * 40)
+        # Search the complete catalog before applying hard filters. A small ANN top-k
+        # can otherwise hide every game on a requested platform or difficulty.
+        limit = len(self.service.catalog.games)
         by_id = {}
         for phrase in queries:
             for candidate in self.service.catalog.search(phrase, refs, k=limit):
