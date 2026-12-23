@@ -1,7 +1,7 @@
 name: GameMatch checks
 on:
   push:
-    branches: [main, gamematch-v6-stabilization]
+    branches: [main, gamematch-v6-stabilization, fix/continue-llm-evaluation]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -49,7 +49,7 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python -m unittest discover -s tests -v
   pilot:
-    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref_name == 'gamematch-v6-stabilization') || ((github.head_ref == 'gamematch-v6-check' || github.head_ref == 'gamematch-v6-stabilization' || github.head_ref == 'fix/four-agent-llm-validation') && github.event.pull_request.head.repo.full_name == github.repository)
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (github.ref_name == 'gamematch-v6-stabilization' || github.ref_name == 'fix/continue-llm-evaluation')) || ((github.head_ref == 'gamematch-v6-check' || github.head_ref == 'gamematch-v6-stabilization' || github.head_ref == 'fix/four-agent-llm-validation' || github.head_ref == 'fix/continue-llm-evaluation') && github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 360
     env:
@@ -81,15 +81,15 @@ jobs:
           done
           echo "Ollama did not become ready within 5 minutes" >&2
           exit 1
-      - name: Run Ollama agent smoke test
-        run: python -u evaluation/local_eval.py --pull --limit 1 --agent-only --out results/pilot.json
+      - name: Run 60-scenario Ollama/Qwen specialist evaluation
+        run: python -u evaluation/local_eval.py --pull --limit 60 --agent-only --out results/qwen-60-agent.json
       - name: Run full 60-scenario LLM and RAGAS evaluation
         if: github.event_name == 'workflow_dispatch' && inputs.run_full
         run: python -u evaluation/local_eval.py --pull --limit 60 --out results/full.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: model-pilot
+          name: qwen-agent-evaluation
           path: results/
   demo:
     if: github.event_name == 'push'
