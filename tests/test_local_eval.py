@@ -2,9 +2,10 @@ import json
 import unittest
 from unittest.mock import patch
 from dataclasses import replace
+from types import SimpleNamespace
 from gamematch.llm import OllamaLLM
 from gamematch.config import get_settings
-from gamematch.explain import guard
+from gamematch.explain import guard, _quality_game_facts
 from gamematch.data import load_games
 from evaluation.local_eval import (summarize, reference, METRICS, classify_agent,
                                    validate_agent_calls)
@@ -53,6 +54,21 @@ class LocalTests(unittest.TestCase):
             with self.subTest(role=role):
                 self.assertEqual(classify_agent(prompt), role)
         self.assertEqual(classify_agent("unknown prompt"), "unknown")
+
+    def test_quality_facts_are_localized_before_llm_call(self):
+        game = SimpleNamespace(
+            id="sample-game",
+            genres=["Dark Fantasy", "4X"],
+            tags=["Action", "Fantasy"],
+        )
+        facts = _quality_game_facts(game)
+        self.assertEqual(facts, {
+            "id": "sample-game",
+            "genres": ["тёмное фэнтези", "глобальная стратегия"],
+            "tags": ["экшен", "фэнтези"],
+        })
+        for value in facts["genres"] + facts["tags"]:
+            self.assertNotRegex(value, r"[A-Za-z]")
 
     def test_four_agent_validation_rejects_missing_or_invalid_calls(self):
         calls = [
