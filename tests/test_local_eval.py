@@ -8,7 +8,7 @@ from gamematch.config import get_settings
 from gamematch.explain import guard, _quality_game_facts
 from gamematch.data import load_games
 from evaluation.local_eval import (summarize, reference, METRICS, classify_agent,
-                                   validate_agent_calls)
+                                   validate_agent_calls, collect_safely)
 
 
 class LocalTests(unittest.TestCase):
@@ -31,6 +31,24 @@ class LocalTests(unittest.TestCase):
         row['scores']={k:0.25 for k in METRICS}
         self.assertFalse(summarize([row],2)['ragas_complete'])
         self.assertEqual(summarize([row],1)['full_llm'],0)
+
+    def test_scenario_error_is_recorded_and_does_not_prevent_next_scenario(self):
+        recorder = SimpleNamespace(calls=[{
+            "agent": "planner", "meta": {"done": False}, "response": None,
+            "error": "temporary timeout",
+        }])
+        first = {"id": "test-01", "query": "first query", "criteria": "PC"}
+        second = {"id": "test-02", "query": "second query", "criteria": "PC"}
+        success = {"id": "test-02", "all_llm": True, "scores": {}}
+        with patch("evaluation.local_eval.collect",
+                   side_effect=[RuntimeError("one scenario failed"), success]):
+            failed_row = collect_safely(object(), first, recorder, {})
+            next_row = collect_safely(object(), second, recorder, {})
+        self.assertFalse(failed_row["all_llm"])
+        self.assertIn("one scenario failed", failed_row["errors"]["agent_pipeline"])
+        self.assertEqual(failed_row["id"], "test-01")
+        self.assertTrue(next_row["all_llm"])
+        self.assertEqual(next_row["id"], "test-02")
 
     def test_alias_guard(self):
         game=load_games(get_settings().data_path)[0]
