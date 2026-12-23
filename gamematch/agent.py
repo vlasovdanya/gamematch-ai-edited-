@@ -19,6 +19,7 @@ from .profile import (
 )
 from .ranking import Ranked, apply_filters, effective_max_hours, rank
 from .text import tokens
+from .agents import AgentCoordinator, PlannerAgent, RetrievalAgent, RankingAgent, QualityAgent
 
 log = logging.getLogger(__name__)
 
@@ -72,14 +73,16 @@ class GameMatchAgent:
         self.sessions: dict[str, Profile] = {}
         self._lock = threading.Lock()
         self.engine = "builtin"
-        self._invoke = self._build_graph()
+        self.planner_agent = PlannerAgent(self)
+        self.retrieval_agent = RetrievalAgent(self)
+        self.ranking_agent = RankingAgent(self)
+        self.quality_agent = QualityAgent(self)
+        self.coordinator = AgentCoordinator(self)
+        self._invoke = self.coordinator.build()
 
 
     def _build_graph(self):
-        nodes = {
-            "understand": self.n_understand, "clarify": self.n_clarify, "retrieve": self.n_retrieve,
-            "rank": self.n_rank, "explain": self.n_explain, "answer": self.n_answer,
-        }
+        nodes = self.coordinator.nodes()
         route = lambda s: s["action"] if s["action"] in ("clarify", "answer") else "retrieve"
         nxt = {"clarify": None, "answer": None, "retrieve": "rank", "rank": "explain", "explain": None}
         try:
