@@ -86,7 +86,7 @@ class FourLLMAgentsTest(unittest.TestCase):
         agent = GameMatchAgent(catalog=self.catalog, llm=llm)
         reply = agent.chat(
             "four-llm-agents",
-            "Хочу спокойную приключенческую игру на ПК, неважно сложность, бюджет и кооператив",
+            "Хочу кооперативную игру на ПК, лёгкую, любой бюджет",
         )
         self.assertEqual(len(reply.results), 5)
         self.assertEqual(reply.diagnostics["agents"], {
@@ -109,7 +109,7 @@ class FourLLMAgentsTest(unittest.TestCase):
         agent = GameMatchAgent(catalog=self.catalog, llm=llm)
         reply = agent.chat(
             "four-llm-invalid-rank",
-            "Хочу спокойную приключенческую игру на ПК, неважно сложность, бюджет и кооператив",
+            "Хочу кооперативную игру на ПК, лёгкую, любой бюджет",
         )
         self.assertEqual(reply.diagnostics["agents"]["ranking"], "deterministic")
         self.assertTrue(reply.results)
