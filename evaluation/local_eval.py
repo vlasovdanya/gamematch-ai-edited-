@@ -185,18 +185,50 @@ def collect(agent,case,rec,db):
         agent_seconds=round(time.perf_counter()-started,3),scores={},errors={})
 
 
+def collect_safely(agent,case,rec,db):
+    """Turn a scenario-level exception into a saved failed row instead of aborting the batch."""
+    started=time.perf_counter()
+    try:
+        return collect(agent,case,rec,db)
+    except Exception as exc:
+        messages=case.get("query","").split(" // ")
+        status=validate_agent_calls(
+            rec.calls,{},expected_planner_calls=max(1,len(messages))
+        )
+        try:
+            expected=reference(case)
+        except Exception:
+            expected=""
+        return dict(
+            id=case.get("id","unknown"),
+            user_input=case.get("query","").replace(" // ","\n"),
+            reference=expected,response="",retrieved_contexts=[],ids=[],
+            precision_at_5=None,diagnostics={},trace=[],all_llm=False,
+            agent_status=status,explanation_source="error",calls=list(rec.calls),
+            agent_seconds=round(time.perf_counter()-started,3),scores={},
+            errors={"agent_pipeline":f"{type(exc).__name__}: {str(exc)[:500]}"},
+        )
+
+
 def summarize(rows,expected):
-    completed=[r for r in rows if all(k in r["scores"] and math.isfinite(r["scores"][k]) for k in METRICS)]
+    completed=[r for r in rows if all(k in r.get("scores",{}) and math.isfinite(r["scores"][k]) for k in METRICS)]
     complete=len(completed)==len(rows)==expected
-    return dict(expected=expected,attempted=len(rows),full_llm=sum(r["all_llm"] for r in rows),
-        input_tokens=sum(c["meta"].get("prompt_eval_count") or 0 for r in rows for c in r.get("calls",[])),
-        output_tokens=sum(c["meta"].get("eval_count") or 0 for r in rows for c in r.get("calls",[])),
+    full_llm=sum(bool(r.get("all_llm")) for r in rows)
+    failed=[r for r in rows if not r.get("all_llm",False)]
+    precision=[r.get("precision_at_5") for r in rows
+               if isinstance(r.get("precision_at_5"),(int,float)) and math.isfinite(r["precision_at_5"])]
+    timings=[r.get("agent_seconds") for r in rows
+             if isinstance(r.get("agent_seconds"),(int,float)) and math.isfinite(r["agent_seconds"])]
+    return dict(expected=expected,attempted=len(rows),full_llm=full_llm,
+        failed_scenarios=len(failed),failed_case_ids=[r.get("id") for r in failed],
+        input_tokens=sum(c.get("meta",{}).get("prompt_eval_count") or 0 for r in rows for c in r.get("calls",[])),
+        output_tokens=sum(c.get("meta",{}).get("eval_count") or 0 for r in rows for c in r.get("calls",[])),
         calls=sum(len(r.get("calls",[])) for r in rows),
         agent_calls={role:sum(c.get("agent")==role for r in rows for c in r.get("calls",[])) for role in AGENT_ROLES},
         agent_scenarios={role:sum(bool(r.get("agent_status",{}).get(role)) for r in rows) for role in AGENT_ROLES},
-        agent_p95_seconds=sorted(r["agent_seconds"] for r in rows)[math.ceil(len(rows)*.95)-1] if rows and all("agent_seconds" in r for r in rows) else None,
+        agent_p95_seconds=sorted(timings)[math.ceil(len(timings)*.95)-1] if timings else None,
         scored=len(completed),ragas_complete=complete,
-        precision_at_5=mean(r["precision_at_5"] for r in rows) if len(rows)==expected else None,
+        precision_at_5=mean(precision) if len(precision)==expected else None,
         ragas_mean={k:mean(r["scores"][k] for r in completed) for k in METRICS} if complete else None)
 
 
@@ -211,6 +243,7 @@ def save(path,report):
            f"Модель агента — {cfg['agent']}",f"Модель оценки — {cfg['judge']}",
            f"Версия RAGAS — {cfg['ragas']}",f"Обработано запросов — {totals['attempted']} из {totals['expected']}",
            f"Полностью модельные ответы — {totals['full_llm']}",
+           f"Сценарии с ошибкой или резервным ответом — {totals['failed_scenarios']}",
            f"Вычислены все четыре метрики — {totals['scored']} из {totals['expected']}"]
     lines.extend([f"Вызовов к модели — {totals['calls']}",
         f"Входные и выходные токены по счётчикам Ollama — {totals['input_tokens']} / {totals['output_tokens']}",
@@ -227,6 +260,9 @@ def save(path,report):
         lines.append("Итоговые оценки RAGAS пока недоступны.")
     if totals["full_llm"] != totals["attempted"]:
         lines.append("Есть ответы с заменами или неполным протоколом. Это проверка всей системы.")
+    for row in report["rows"]:
+        for name,error in row.get("errors",{}).items():
+            lines.append(f"{row.get('id','unknown')} · {name}: {error}")
     lines.append("Эталон задан условиями сценария. Ручной экспертной разметки нет.")
     path.with_suffix(".txt").write_text("\n".join(lines),encoding="utf-8-sig")
 
@@ -279,27 +315,36 @@ async def main():
     report=json.loads(path.read_text(encoding="utf-8")) if path.exists() else dict(config=config,rows=[])
     if report["config"]!=config:
         sys.exit("Конфигурация изменилась. Выберите новый --out для независимого запуска.")
-    if report["rows"] and not report["rows"][0]["all_llm"]:
-        prior=path.with_name(path.stem+f"-failed-{time.time_ns()}.json")
-        prior.write_bytes(path.read_bytes())
-        report["rows"]=[]
     rec=Recorder(llm)
     agent=GameMatchAgent(llm=rec,settings=settings)
     for i,case in enumerate(cases[:args.limit]):
         case["id"]=f"test-{i+1:02}"
-        if len(report["rows"])<=i:
-            row=collect(agent,case,rec,db)
-            report["rows"].append(row)
-            save(path,report)
+        previous=report["rows"][i] if len(report["rows"])>i else None
+        if previous is not None and previous.get("all_llm",False):
+            row=previous
         else:
-            row=report["rows"][i]
+            row=collect_safely(agent,case,rec,db)
+            row["attempt"]=int((previous or {}).get("attempt",0))+1
+            if previous is None:
+                report["rows"].append(row)
+            else:
+                row["previous_errors"]=previous.get("errors",{})
+                report["rows"][i]=row
+            save(path,report)
         print(row["id"],row["explanation_source"],row["all_llm"],flush=True)
-        print("Проверка",row["diagnostics"],"игры",row["ids"],"Precision@5",row["precision_at_5"],flush=True)
-        for call in row["calls"]:
-            print(call["agent"],call["meta"],list((call["response"] or {}).keys()),call["error"],flush=True)
+        print("Проверка",row.get("diagnostics",{}),"игры",row.get("ids",[]),
+              "Precision@5",row.get("precision_at_5"),flush=True)
+        for call in row.get("calls",[]):
+            meta=call.get("meta",{})
+            response=call.get("response") or {}
+            print(call.get("agent"),meta,list(response.keys()) if isinstance(response,dict) else [],
+                  call.get("error"),flush=True)
         if not row["all_llm"]:
-            failed=[role for role,ok in row["agent_status"].items() if not ok]
-            sys.exit("Пилот не пройден. Нет подтверждённого ответа от: "+", ".join(failed)+". Протокол: "+str(path))
+            failed=[role for role,ok in row.get("agent_status",{}).items()
+                    if not ok and role!="unclassified_calls"]
+            reason=row.get("errors",{}).get("agent_pipeline")
+            print("Сценарий не пройден; перехожу к следующему.",
+                  "Роли:",", ".join(failed),reason or "",flush=True)
     if not args.agent_only:
         for row in report["rows"]:
             if not row["retrieved_contexts"] or not row["response"]:
