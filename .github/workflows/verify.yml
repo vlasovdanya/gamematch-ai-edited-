@@ -1,7 +1,7 @@
 name: GameMatch checks
 on:
   push:
-    branches: [main, gamematch-v6-stabilization]
+    branches: [main, gamematch-v6-stabilization, fix/continue-llm-evaluation]
   pull_request:
     branches: [main]
   workflow_dispatch:
