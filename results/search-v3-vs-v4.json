@@ -1,0 +1,26 @@
+{
+  "benchmark": "Unseen/control search comparison",
+  "same_scenarios": true,
+  "scenarios": 60,
+  "v3": {
+    "valid_slots": 246,
+    "slots": 300,
+    "precision_at_5": 0.82,
+    "hit_at_5": 0.9666666666666667,
+    "p95_ms": 287.9,
+    "source": "../evaluation/unseen_v3.json"
+  },
+  "v4": {
+    "valid_slots": 256,
+    "slots": 300,
+    "precision_at_5": 0.8533333333333333,
+    "hit_at_5": 0.9666666666666667,
+    "p95_ms": 276.8,
+    "source": "../evaluation/unseen_v4.json"
+  },
+  "change": {
+    "precision_at_5_percentage_points": 3.3333333333333335,
+    "p95_ms": -11.1
+  },
+  "note": "Both versions were evaluated on the same 60-scenario dataset. This is a version comparison, not a standardized external benchmark."
+}

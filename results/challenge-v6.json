@@ -1,0 +1,20 @@
+{
+  "benchmark": "V6 challenge",
+  "scenarios": 105,
+  "groups": 7,
+  "recommendation_slots": 525,
+  "valid_recommendations": 467,
+  "precision_at_5": 0.8895238095238095,
+  "hit_at_5": 0.9523809523809523,
+  "catalogue_ceiling": 0.9123809523809524,
+  "p95_last_turn_ms": 123.6,
+  "replication_p95_ms": 95.6,
+  "execution": {
+    "mode": "offline",
+    "engine": "builtin",
+    "embedding": "local-tfidf",
+    "index": "numpy"
+  },
+  "source": "../evaluation/challenge_summary.json",
+  "interpretation": "Precision@5 measures catalogue-criteria matches among five positions per scenario. Hit@5 is the fraction of scenarios with at least one valid recommendation."
+}

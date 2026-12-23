@@ -1,0 +1,48 @@
+{
+  "project": "GameMatch AI",
+  "generated_from": "repository evaluation artifacts and GitHub Actions records",
+  "metrics_are": "automated catalogue-constraint checks; not independent human relevance judgments",
+  "benchmarks": {
+    "v6_challenge": {
+      "scenarios": 105,
+      "groups": 7,
+      "recommendation_slots": 525,
+      "valid_slots": 467,
+      "precision_at_5": 0.8895238095,
+      "hit_at_5": 0.9523809524,
+      "p95_last_turn_ms": 123.6,
+      "mode": "offline",
+      "engine": "builtin",
+      "embedding": "local-tfidf",
+      "index": "numpy",
+      "source": "../evaluation/challenge_summary.json"
+    },
+    "search_version_comparison": {
+      "scenarios": 60,
+      "v3_precision_at_5": 0.82,
+      "v4_precision_at_5": 0.8533333333,
+      "v3_hit_at_5": 0.9666666667,
+      "v4_hit_at_5": 0.9666666667,
+      "v3_p95_ms": 287.9,
+      "v4_p95_ms": 276.8,
+      "source_files": [
+        "../evaluation/unseen_v3.json",
+        "../evaluation/unseen_v4.json"
+      ]
+    },
+    "qwen_llm_pilot": {
+      "scenarios": 60,
+      "fully_llm_backed": 48,
+      "not_fully_llm_backed": 12,
+      "ragas_complete": false,
+      "ragas_scores": null,
+      "workflow_run": "https://github.com/vlasovdanya/gamematch-ai-edited-/actions/runs/51346166195"
+    }
+  },
+  "caveats": [
+    "Different scenario sets must not be merged into one score.",
+    "The 105-scenario P95 is last-turn latency, not end-to-end dialogue latency.",
+    "Automated labels are derived from catalogue fields; no independent expert annotation is reported.",
+    "RAGAS scores are intentionally null because a complete scored run is not confirmed."
+  ]
+}

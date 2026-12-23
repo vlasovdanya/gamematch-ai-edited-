@@ -1,0 +1,12 @@
+{
+  "benchmark": "Qwen2.5 local LLM specialist pipeline",
+  "workflow_run": "https://github.com/vlasovdanya/gamematch-ai-edited-/actions/runs/51346166195",
+  "status": "incomplete",
+  "scenarios_expected": 60,
+  "scenarios_attempted": 60,
+  "fully_llm_backed_scenarios": 48,
+  "scenarios_with_failure_or_fallback": 12,
+  "ragas_complete": false,
+  "ragas_metrics": null,
+  "note": "The run did not satisfy the full-LLM requirement for all 60 scenarios. RAGAS values are not available and must not be inferred. Publish new scores only from a completed run with all expected scenarios scored and ragas_complete=true."
+}
