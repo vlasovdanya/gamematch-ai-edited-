@@ -24,10 +24,10 @@ class SpecialistAgentStructureTest(unittest.TestCase):
 
     def test_coordinator_routes_through_each_specialist(self):
         nodes = self.agent.coordinator.nodes()
-        self.assertIs(nodes["understand"], self.agent.planner_agent.run)
-        self.assertIs(nodes["retrieve"], self.agent.retrieval_agent.run)
-        self.assertIs(nodes["rank"], self.agent.ranking_agent.run)
-        self.assertIs(nodes["explain"], self.agent.quality_agent.run)
+        self.assertEqual(nodes["understand"], self.agent.planner_agent.run)
+        self.assertEqual(nodes["retrieve"], self.agent.retrieval_agent.run)
+        self.assertEqual(nodes["rank"], self.agent.ranking_agent.run)
+        self.assertEqual(nodes["explain"], self.agent.quality_agent.run)
         self.assertEqual(AgentCoordinator.route({"action": "clarify"}), "clarify")
         self.assertEqual(AgentCoordinator.route({"action": "answer"}), "answer")
         self.assertEqual(AgentCoordinator.route({"action": "search"}), "retrieve")
