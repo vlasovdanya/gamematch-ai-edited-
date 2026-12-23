@@ -4,7 +4,7 @@ from ..explain import explain
 class QualityAgent:
     name = "quality"
     owner = "Ангелина"
-    responsibility = "evidence-grounded explanations, hallucination guard and response quality"
+    responsibility = "LLM-written evidence-grounded explanations, hallucination guard and response quality"
 
     def __init__(self, service):
         self.service = service
