@@ -3,7 +3,8 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
-from playwright.sync_api import sync_playwright,expect
+from urllib.parse import urlsplit
+from playwright.sync_api import TimeoutError as PlaywrightTimeoutError, sync_playwright, expect
 
 root=Path(__file__).resolve().parents[1]
 out=root/"demo-recording"
@@ -17,13 +18,59 @@ with tempfile.TemporaryDirectory() as cache, sync_playwright() as pw:
         browser=pw.chromium.launch()
         size=dict(width=1440,height=900)
         ctx=browser.new_context(viewport=size,record_video_dir=str(out),record_video_size=size,locale="ru-RU")
-        ctx.route("**/*",lambda route:route.continue_() if route.request.url.startswith(addr+"/") else route.abort())
+        # Only the app and known Steam image CDNs are allowed. The previous
+        # blanket external-request block also blocked every game cover.
+        image_hosts = {
+            "cdn.cloudflare.steamstatic.com",
+            "cdn.akamai.steamstatic.com",
+            "shared.akamai.steamstatic.com",
+            "steamcdn-a.akamaihd.net",
+        }
+        def route_request(route):
+            request = route.request
+            if request.url.startswith(addr + "/"):
+                route.continue_()
+            elif request.resource_type == "image" and urlsplit(request.url).hostname in image_hosts:
+                route.continue_()
+            else:
+                route.abort()
+        ctx.route("**/*", route_request)
         page=ctx.new_page()
         page.set_default_timeout(12000)
         errors=[]
         page.on("pageerror",lambda e:errors.append(str(e)))
         page.goto(addr)
         page.wait_for_timeout(1600)
+
+        def wait_for_covers(timeout_ms=30000):
+            # Trigger lazy images even when their cards are below the fold.
+            page.evaluate("""
+                () => document.querySelectorAll(".cover img").forEach(img => {
+                    img.loading = "eager";
+                    img.fetchPriority = "high";
+                })
+            """)
+            try:
+                page.wait_for_function("""
+                    () => Array.from(document.querySelectorAll(".cover")).every(cover => {
+                        const img = cover.querySelector("img");
+                        // No img means there was no cover URL or every fallback URL failed.
+                        return !img || (img.complete && img.naturalWidth > 0);
+                    })
+                """, timeout=timeout_ms)
+            except PlaywrightTimeoutError:
+                loaded = page.locator(".cover img").evaluate_all(
+                    "(imgs) => imgs.filter(img => img.complete && img.naturalWidth > 0).length"
+                )
+                total = page.locator(".cover").count()
+                print(f"Cover wait timed out: {loaded}/{total} covers loaded; recording continues.")
+            page.evaluate("""
+                async () => Promise.all(
+                    Array.from(document.querySelectorAll(".cover img"))
+                        .filter(img => img.complete && img.naturalWidth > 0)
+                        .map(img => img.decode().catch(() => undefined))
+                )
+            """)
 
         def ask(text):
             box=page.locator("#input")
@@ -33,7 +80,7 @@ with tempfile.TemporaryDirectory() as cache, sync_playwright() as pw:
             data=response.value.json()
             assert len(data["results"])==5
             expect(page.locator(".audit").last).to_be_visible()
-            page.wait_for_timeout(800)
+            wait_for_covers()
             page.locator(".audit").last.evaluate("(el)=>el.scrollIntoView({block:'center',behavior:'smooth'})")
             page.wait_for_timeout(1400)
             return data["results"]
